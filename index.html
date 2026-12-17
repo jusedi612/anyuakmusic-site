@@ -2285,7 +2285,7 @@ function setSeg(id,c){$(id).querySelectorAll('button').forEach(x=>x.setAttribute
 function setLs(c){lsTab=c;setSeg('lsSeg',c);$('lsRadio').hidden=c!=='radio';$('lsLib').hidden=c!=='lib';if(c==='lib'&&openSt)location.hash='listen';lsHeader()}
 function setChat(c){chatTab=c;setSeg('chatSeg',c);$('cMsgs').hidden=c!=='msgs';$('cFriends').hidden=c!=='friends';$('cFind').hidden=c!=='find';renderChat()}
 seg('lsSeg',setLs);seg('libSeg',()=>{libCat='all';renderMusic()});seg('muSeg',c=>muCat=c);seg('stSeg',c=>stCat=c);seg('chatSeg',setChat);
-const tog=(b,f,c)=>{$(b).onclick=()=>{if(!db){AMSignIn('Sign in to take part.');return}$(f).classList.add('open');$(f).querySelector('input,textarea').focus()};$(c).onclick=()=>$(f).classList.remove('open')};
+const tog=(b,f,c)=>{$(b).onclick=()=>{if(!db||!me){AMSignIn('Sign in to take part.');return}$(f).classList.add('open');$(f).querySelector('input,textarea').focus()};$(c).onclick=()=>$(f).classList.remove('open')};
 tog('evNew','evForm','evCancel');$('muCancel').onclick=()=>$('muForm').classList.remove('open');tog('stNew','stForm','stCancel');
 $('pastBtn').onclick=()=>{showPast=!showPast;$('pastBtn').textContent=showPast?'Hide past events':'Show past events';renderEvents()};
 
@@ -2686,7 +2686,7 @@ async function plSave(p){const {id,...r}=p;try{await db.doc('pls/'+id).set(r)}ca
 async function plToggle(pid,sid){const p=myPls.find(x=>x.id===pid);if(!p)return;const songs=[...(p.songs||[])];const i=songs.indexOf(sid);if(i>=0)songs.splice(i,1);else{songs.push(sid);tSong(music.find(m=>m.id===sid),2)}p.songs=songs;renderAddTo();await plSave({...p,songs});msg(i>=0?'Removed from '+p.name:'Added to '+p.name)}
 async function plCreate(name,first){name=(name||'').trim()||'My playlist';if(!need())return null;const id=newId();const doc={name,songs:first?[first]:[],by:me,at:Date.now()};try{await db.doc('pls/'+id).set(doc);myPls.push({id,...doc});return id}catch(e){msg('Could not create the playlist.');return null}}
 function playCat(c){if(c==='liked'){const ls=new Set(sLikes.filter(l=>l.by===me).map(l=>l.song)),L=music.filter(m=>m.asset&&ls.has(m.id)).sort((a,b)=>a.at-b.at);if(!L.length){msg('No liked songs yet.');return}const k=catOf(L[0]);queue=L.filter(m=>catOf(m)===k);if(shuffleOn)queue=shuf(queue);qi=0;playLib();return}const p=music.filter(m=>m.asset&&catOf(m)===c).sort((a,b)=>a.at-b.at);if(!p.length){msg(c==='podcast'?'No episodes yet.':'No '+CATN[c]+' songs yet.');return}queue=shuffleOn?shuf(p):p;qi=0;playLib()}
-function openAdd(c){if(!db){AMSignIn('Sign in to take part.');return}muCat=c;setSeg('muSeg',c);$('muForm').classList.add('open');$('muArt').value='';cropReset();vcReset();covSet('photo')}
+function openAdd(c){if(!db||!me){AMSignIn('Sign in to take part.');return}muCat=c;setSeg('muSeg',c);$('muForm').classList.add('open');$('muArt').value='';cropReset();vcReset();covSet('photo')}
 function lsHeader(){const k=$('lsKicker'),t=$('lsTitle');const top=lsTab==='lib'&&(libCat==='all'||libCat==='library'||libCat==='search');$('lsKicker').parentNode.parentNode.hidden=!((lsTab==='radio'&&!openSt)||top);
    if(lsTab==='radio'){k.textContent='Live talk';t.textContent='Radio'}else if(libCat==='library'){k.textContent='Your music';t.textContent='Library'}else if(libCat==='search'){k.textContent='Find music';t.textContent='Search'}else{k.textContent=new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});t.textContent=greet()}
    $('lsAv').innerHTML=me?av(me).replace('<button','<span').replace('</button>','</span>'):''}
@@ -3033,7 +3033,7 @@ $('evForm').onsubmit=async e=>{e.preventDefault();if(await save('events/'+newId(
 $('dmForm').onsubmit=async e=>{e.preventDefault();if(!need()||!openDm||!isFriend(openDm))return;const t=$('dmIn').value.trim();if(!t)return;$('dmIn').value='';
   try{await put('msgs/'+newId(),{text:t,to:openDm,pair:pairKey(me,openDm)});$('dmMsgs').dataset.init=''}catch(err){msg('Could not send.');$('dmIn').value=t}};
 $('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return;const f=$('muFile').files[0],link=$('muLink').value.trim();
-  if(!db){AMSignIn('Sign in to upload.');return}
+  if(!db||!me){AMSignIn('Sign in to upload.');return}
   if(!$('muTitle').value.trim()){$('muNote').textContent='Add a song title.';$('muTitle').focus();return}
   {const bl=nameTaken($('muArtist').value.trim()||nm(me));if(bl){$('muNote').textContent=bl;$('muArtist').focus();return}}
   if(!f&&!safeUrl(link)){$('muNote').textContent='Choose an audio file, or paste an https:// link.';return}
@@ -3776,7 +3776,7 @@ function plEdPrev(){const p=curPl()||{};if(plEdUrl){URL.revokeObjectURL(plEdUrl)
 function openPlEd(pick){const p=curPl();if(!p)return;if(!need())return;plEdBlob=null;plEdRmCov=false;$('plEdName').value=p.name||'';$('plEdDesc').value=p.desc||'';$('plEdPub').checked=!p.private;plPubSync();$('plEdNote').textContent='';plEdPrev();$('plEd').hidden=false;document.body.classList.add('pled');if(pick)$('plCovFile').click()}
 function openPlEdQuiet(){const p=curPl();if(!p)return false;plEdBlob=null;plEdRmCov=false;$('plEdName').value=p.name||'';$('plEdDesc').value=p.desc||'';$('plEdPub').checked=!p.private;plPubSync();$('plEdNote').textContent='';$('plEd').hidden=false;document.body.classList.add('pled');return true}
 function closePlEd(){$('plEd').hidden=true;document.body.classList.remove('pled')}
-$('plCovFile').onchange=async()=>{const f=$('plCovFile').files[0];$('plCovFile').value='';if(!f)return;if($('plEd').hidden){if(!db){AMSignIn('Sign in to change the cover.');return}if(!openPlEdQuiet())return}$('plEdNote').textContent='';const b=await openCropper(f,{shape:'square',title:'Playlist cover',size:1000});if(!b)return;plEdBlob=b;plEdRmCov=false;plEdPrev()};
+$('plCovFile').onchange=async()=>{const f=$('plCovFile').files[0];$('plCovFile').value='';if(!f)return;if($('plEd').hidden){if(!db||!me){AMSignIn('Sign in to change the cover.');return}if(!openPlEdQuiet())return}$('plEdNote').textContent='';const b=await openCropper(f,{shape:'square',title:'Playlist cover',size:1000});if(!b)return;plEdBlob=b;plEdRmCov=false;plEdPrev()};
 $('plEdRm').onclick=()=>{plEdBlob=null;plEdRmCov=true;plEdPrev()};
 $('plEdX').onclick=closePlEd;$('plEd').onclick=e=>{if(e.target.id==='plEd')closePlEd()};
 $('plEdSave').onclick=async()=>{const p=curPl();if(!p)return;const n=$('plEdName').value.trim(),b=$('plEdSave');if(!n){$('plEdNote').textContent='Give your playlist a name.';$('plEdName').focus();return}
