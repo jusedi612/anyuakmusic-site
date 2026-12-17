@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anyuak Music · Trending songs, gospel, comedy and podcasts</title>
+<meta name="description" content="Anyuak Music is the home of Anyuak artists and listeners. Stream trending songs, gospel, comedy and podcasts, make playlists, and share your own music.">
+<meta name="theme-color" content="#f7f7f7">
+<meta property="og:title" content="Anyuak Music">
+<meta property="og:description" content="Trending songs, gospel, comedy and podcasts from the Anyuak community.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anyuakmusic.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23111'/%3E%3Ccircle cx='20' cy='20' r='3.4' fill='%23fff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14.6 14.6a7.6 7.6 0 0 0 0 10.8M25.4 14.6a7.6 7.6 0 0 1 0 10.8'/%3E%3Cpath d='M10.8 10.8a13 13 0 0 0 0 18.4M29.2 10.8a13 13 0 0 1 0 18.4' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f7;--card:#fff;--ink:#111;--ink2:#3a3a3a;--mute:#8a8a8a;--line:#ececec;--blue:#1d9bf0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(247,247,247,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.sc{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.brand svg{width:32px;height:32px}
+.nav-l{display:flex;align-items:center;gap:26px;font-size:15px;color:var(--ink2)}
+.nav-l a:not(.btn){display:none}
+@media(min-width:720px){.nav-l a:not(.btn){display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:22px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;letter-spacing:-.005em;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.sm{height:38px;padding:0 18px;font-size:14px}
+.btn.ghost{background:#e9e9e9;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+/* hero */
+.hero{padding:64px 0 40px;display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;padding:96px 0 72px}}
+.kick{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:#ececec;font-size:13px;font-weight:500;color:var(--ink2)}
+.kick i{width:7px;height:7px;border-radius:50%;background:#2fbf71}
+h1{font-size:clamp(40px,7.4vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.04em;margin:18px 0 18px}
+.lede{font-size:clamp(17px,2.2vw,20px);color:#5c5c5c;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+/* covers */
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cv{container-type:size;aspect-ratio:1;border-radius:20px;display:grid;align-content:end;padding:12% 11%;background:linear-gradient(145deg,#ececec,#d3d3d3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);overflow:hidden}
+.cv span{font-weight:500;font-size:7cqw;letter-spacing:.32em;color:#7a7a7a;white-space:nowrap}
+.cv b{font-weight:700;font-size:var(--fs,22cqw);line-height:.92;letter-spacing:-.02em;color:#161616;margin-top:3cqw;white-space:nowrap}
+.cv.dark{background:linear-gradient(145deg,#2a2a2a,#111)}.cv.dark b{color:#fff}.cv.dark span{color:#9a9a9a}
+.cv.l2{background:linear-gradient(145deg,#f6f6f6,#e0e0e0)}
+.cv.l3{background:linear-gradient(145deg,#e4e4e4,#c8c8c8)}
+.cv:nth-child(2){transform:translateY(28px)}.cv:nth-child(4){transform:translateY(28px)}
+/* sections */
+section{padding:64px 0}
+.sh{max-width:640px;margin-bottom:34px}
+.sh small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{font-size:clamp(30px,4.6vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.035em;margin-top:10px}
+.sh p{font-size:17px;color:#5c5c5c;margin-top:12px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:#f1f1f1;display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:23px;height:23px}
+.card h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.card p{font-size:15px;color:#6a6a6a;margin-top:6px}
+/* artists band */
+.band{background:#111;color:#fff;border-radius:28px;padding:40px 26px;display:grid;gap:34px}
+@media(min-width:900px){.band{grid-template-columns:1fr 1fr;padding:56px;align-items:center}}
+.band h2{color:#fff}.band .sh p{color:#a3a3a3}.band .sh small{color:#8a8a8a}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:#1c1c1c}
+.step b{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:14px;font-weight:600}
+.step span{display:grid;gap:2px}.step strong{font-weight:600;font-size:16px}.step em{font-style:normal;font-size:14px;color:#a3a3a3}
+.vb{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;margin-left:.2em}
+.band .btn{background:#fff;color:#111}
+/* final */
+.final{text-align:center;padding:84px 0 72px}
+.final h2{max-width:14em;margin:0 auto}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+.foot nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;display:flex;gap:20px}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="Anyuak Music home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111"/><circle cx="20" cy="20" r="3.4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M14.6 14.6a7.6 7.6 0 0 0 0 10.8M25.4 14.6a7.6 7.6 0 0 1 0 10.8"/><path d="M10.8 10.8a13 13 0 0 0 0 18.4M29.2 10.8a13 13 0 0 1 0 18.4" stroke-opacity=".5"/></g></svg>Anyuak Music</a>
+  <div class="nav-l"><a href="#listen">Listen</a><a href="#artists">For artists</a><a class="btn sm" href="https://claude.ai/artifact/AP2XFR8ammiec6M114sVZk">Open the app</a></div>
+</div></nav>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="rv">
+      <span class="kick"><i></i>Now streaming</span>
+      <h1>The home of Anyuak music.</h1>
+      <p class="lede">Trending songs, gospel, comedy and podcasts from Anyuak artists, all in one clean, simple app.</p>
+      <div class="cta"><a class="btn" href="https://claude.ai/artifact/AP2XFR8ammiec6M114sVZk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Listen now</a><a class="btn ghost" href="#artists">I’m an artist</a></div>
+      <p class="fine">Free to listen. Sign in with your Claude account.</p>
+    </div>
+    <div class="covers rv" aria-hidden="true">
+      <div class="cv"><span>ANYUAK</span><b style="--fs:25cqw">HEAT</b></div>
+      <div class="cv dark"><span style="font-size:5.4cqw;letter-spacing:.2em">SONGS RIGHT NOW</span><b style="--fs:14.7cqw">TRENDING</b></div>
+      <div class="cv l2"><span>ANYUAK</span><b style="--fs:19.6cqw">GOSPEL</b></div>
+      <div class="cv l3"><span>ANYUAK</span><b style="--fs:16.8cqw">PODCAST</b></div>
+    </div>
+  </div>
+
+  <section id="listen">
+    <div class="sh rv"><small>For listeners</small><h2>Music that sounds like home.</h2><p>Follow the artists you love, build playlists, and hear what’s trending in the community.</p></div>
+    <div class="grid g3">
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><h3>Four kinds of listening</h3><p>Trending songs, gospel, comedy and podcasts, each kept separate so your queue never mixes.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/></svg></div><h3>Your playlists</h3><p>Make playlists with your own covers, reorder songs, and keep each one public or private.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg></div><h3>Clean, even sound</h3><p>Every upload is checked and leveled, so songs play at a steady volume, with lyrics and credits.</p></div>
+    </div>
+  </section>
+
+  <section id="artists">
+    <div class="band rv">
+      <div class="sh" style="margin:0"><small>For artists</small><h2>Share your music with the community.</h2><p>Upload a single, or release a full album or EP with its own covers, credits and release date.</p><div class="cta"><a class="btn" href="https://claude.ai/artifact/AP2XFR8ammiec6M114sVZk">Start uploading</a></div></div>
+      <div class="steps">
+        <div class="step"><b>1</b><span><strong>Choose Artist when you sign up</strong><em>You can switch any time in Settings.</em></span></div>
+        <div class="step"><b>2</b><span><strong>Claim your artist name</strong><em>No one else can upload as you. Your songs already on the app move to your account.</em></span></div>
+        <div class="step"><b>3</b><span><strong>Get verified automatically<svg class="vb" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9L3.2 15.8l1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.3 12.3l2.5 2.4 4.9-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></strong><em>Reach 50K streams or 5K followers and the blue check is yours.</em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="final rv">
+    <h2>Press play on the Anyuak sound.</h2>
+    <div class="cta"><a class="btn" href="https://claude.ai/artifact/AP2XFR8ammiec6M114sVZk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Open Anyuak Music</a></div>
+  </div>
+</main>
+
+<footer><div class="wrap foot"><span>© <span id="yr">2026</span> Anyuak Music</span><nav><a href="#listen">Listen</a><a href="#artists">For artists</a><a href="mailto:hello@anyuakmusic.com">Contact</a></nav></div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+</script>
+</body>
+</html>
