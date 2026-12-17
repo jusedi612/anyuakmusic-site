@@ -1,0 +1,392 @@
+/* Anyuak Music on Firebase.
+   Gives the app the same small API it used inside Claude (claude.use('db'|'user'|'assets'|'tts'|'dictation'|'room')),
+   backed by Firebase Auth, Firestore and Storage, plus the sign-in sheet. */
+(function () {
+  'use strict';
+  var CONFIG = {
+    apiKey: "AIzaSyDU6jJi8kdEQIFbD0z-Lhv7FlRhzLekxyA",
+    authDomain: "anyuak-music.firebaseapp.com",
+    projectId: "anyuak-music",
+    storageBucket: "anyuak-music.firebasestorage.app",
+    messagingSenderId: "515081010612",
+    appId: "1:515081010612:web:c2c75247d92e30b44906e1"
+  };
+  var BUCKET = CONFIG.storageBucket;
+  firebase.initializeApp(CONFIG);
+  var auth = firebase.auth();
+  var fdb = firebase.firestore();
+  try { fdb.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
+  var store = firebase.storage();
+
+  /* ---------- files ---------- */
+  // Files from the first version of the app live beside the page in /media (id + extension).
+  var LEGACY = {
+    "5e9f2c6c7acdbbbd318d7dcfb32bf118": "jpg", "65c718ef19cb062055493d88bb3bd0e4": "jpg",
+    "6dd226f903a751964fb682bb3cfee785": "jpg", "4ef7bf25a1259d0f6fb9eea275397b41": "jpg",
+    "bc47af9f78a3e1a5913886e31c2c1c1b": "jpg", "c01f80b2f83b90619e3970850c646506": "jpg",
+    "9021b675505a03c3a89a1cad769da263": "mp4", "c71a8b0cb12077a5de861e66bf30e27a": "mp4",
+    "ae7cbf8900fde281aec99a4b77771399": "mp4", "50bef4e26997591d0e8a62106bcf68b1": "mp4"
+  };
+  window.BLOB = function (id) {
+    if (!id) return '';
+    id = String(id);
+    if (/^(https?:|blob:|data:)/.test(id)) return id;
+    if (id.indexOf('/') > -1) return 'https://firebasestorage.googleapis.com/v0/b/' + BUCKET + '/o/' + encodeURIComponent(id) + '?alt=media';
+    return '/media/' + id + (LEGACY[id] ? '.' + LEGACY[id] : '');
+  };
+  var TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
+    jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', heic: 'image/heic' };
+  var assets = {
+    upload: function (file, opt) {
+      var u = auth.currentUser;
+      if (!u) return Promise.reject(new Error('signed_out'));
+      var ext = ((file && file.name || '').split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'bin';
+      var type = (opt && opt.type) || file.type || TYPES[ext] || 'application/octet-stream';
+      var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      var path = 'users/' + u.uid + '/' + id + '.' + ext;
+      return store.ref(path).put(file, { contentType: type, cacheControl: 'public,max-age=31536000' }).then(function () { return { id: path }; });
+    }
+  };
+
+  /* ---------- database ---------- */
+  var me = null, isAdmin = false;
+  function snapOf(parts) {
+    var m = new Map();
+    parts.forEach(function (p) { (p && p.docs || []).forEach(function (d) { m.set(d.id, d); }); });
+    var docs = Array.from(m.values());
+    return { docs: docs, size: docs.length, empty: !docs.length,
+      metadata: { fromCache: parts.some(function (p) { return p && p.metadata && p.metadata.fromCache; }) } };
+  }
+  var EMPTY = { docs: [], size: 0, empty: true, metadata: { fromCache: false } };
+  // Several queries read as one (used where the rules only allow narrower reads).
+  function merged(qs) {
+    return {
+      where: function () { var a = arguments; return merged(qs.map(function (q) { return q.where.apply(q, a); })); },
+      orderBy: function () { var a = arguments; return merged(qs.map(function (q) { return q.orderBy.apply(q, a); })); },
+      limit: function () { var a = arguments; return merged(qs.map(function (q) { return q.limit.apply(q, a); })); },
+      get: function () {
+        return Promise.all(qs.map(function (q) { return q.get().catch(function () { return EMPTY; }); })).then(snapOf);
+      },
+      onSnapshot: function (next, err) {
+        if (!qs.length) { setTimeout(function () { next(EMPTY); }, 0); return function () {}; }
+        var parts = qs.map(function () { return null; });
+        var emit = function () { if (parts.every(Boolean)) next(snapOf(parts)); };
+        var unsubs = qs.map(function (q, i) {
+          return q.onSnapshot(function (s) { parts[i] = s; emit(); }, function () { parts[i] = EMPTY; emit(); });
+        });
+        return function () { unsubs.forEach(function (u) { try { u(); } catch (e) {} }); };
+      },
+      doc: function (id) { return wrapDoc(qs[0].doc(id)); }
+    };
+  }
+  function wrapDoc(ref) {
+    var col = ref.parent && ref.parent.id;
+    return {
+      id: ref.id, path: ref.path,
+      get: function () { return ref.get(); },
+      onSnapshot: function (a, b) { return ref.onSnapshot(a, b); },
+      set: function (data, opt) {
+        if (col === 'pls' && data && data.private === undefined) data = Object.assign({}, data, { private: false });
+        return opt ? ref.set(data, opt) : ref.set(data);
+      },
+      update: function (data) { return ref.update(data); },
+      delete: function () { return ref.delete(); }
+    };
+  }
+  var db = {
+    collection: function (name) {
+      var c = fdb.collection(name);
+      if (name === 'pls') return merged(me ? [c.where('private', '==', false), c.where('by', '==', me)] : [c.where('private', '==', false)]);
+      if (name === 'claims' || name === 'verifs') return merged(isAdmin ? [c] : me ? [c.where('by', '==', me)] : []);
+      if (name === 'reports') return merged(isAdmin ? [c] : []);
+      if (name === 'blocks' || name === 'data') return merged(me ? [c.where('by', '==', me)] : []);
+      return merged([c]);
+    },
+    doc: function (path) { return wrapDoc(fdb.doc(path)); }
+  };
+
+  /* ---------- the signed-in person ---------- */
+  var firstUser = new Promise(function (res) {
+    var off = auth.onAuthStateChanged(function (u) { off(); res(u); });
+  });
+  var ready = firstUser.then(function (u) {
+    me = u ? u.uid : null;
+    auth.onAuthStateChanged(function (x) { if ((x ? x.uid : null) !== me) location.reload(); });
+    if (!u) return;
+    return fdb.doc('admins/' + u.uid).get().then(function (d) { isAdmin = d.exists; }).catch(function () {});
+  });
+  var user = {
+    id: function () { return ready.then(function () { return me; }); },
+    canEdit: function () { return ready.then(function () { return isAdmin; }); },
+    profiles: function (ids) {
+      return Promise.all((ids || []).map(function (i) {
+        return fdb.doc('profiles/' + i).get().then(function (d) { return [i, d.exists ? d.data() : null]; }).catch(function () { return [i, null]; });
+      })).then(function (rows) { var o = {}; rows.forEach(function (r) { if (r[1]) o[r[0]] = r[1]; }); return o; });
+    }
+  };
+
+  /* ---------- voice: read aloud ---------- */
+  function mkTTS() {
+    if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return null;
+    var lineCb = null;
+    return {
+      speak: function (items) {
+        if (typeof items === 'string') items = [{ text: items }];
+        return new Promise(function (res) {
+          var i = 0;
+          var next = function () {
+            if (i >= items.length) return res();
+            var it = items[i++] || {};
+            var u = new SpeechSynthesisUtterance(it.text || '');
+            u.rate = it.rate || 1;
+            u.lang = !it.language || it.language === 'en' ? 'en-US' : it.language;
+            u.onstart = function () { if (lineCb && it.id) try { lineCb({ id: it.id }); } catch (e) {} };
+            u.onend = next;
+            u.onerror = function (e) { if (e && (e.error === 'interrupted' || e.error === 'canceled')) res(); else next(); };
+            speechSynthesis.speak(u);
+          };
+          next();
+        });
+      },
+      stop: function () { speechSynthesis.cancel(); },
+      pause: function () { speechSynthesis.pause(); },
+      resume: function () { speechSynthesis.resume(); },
+      onLine: function (cb) { lineCb = cb; }
+    };
+  }
+
+  /* ---------- voice: dictation ---------- */
+  function mkDict() {
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) return null;
+    var cbs = { partial: [], final: [], state: [] }, rec = null;
+    var fire = function (k, v) { cbs[k].forEach(function (f) { try { f(v); } catch (e) {} }); };
+    return {
+      onPartial: function (f) { cbs.partial.push(f); }, onFinal: function (f) { cbs.final.push(f); }, onState: function (f) { cbs.state.push(f); },
+      start: function () {
+        return new Promise(function (res, rej) {
+          rec = new R(); rec.continuous = true; rec.interimResults = true; rec.lang = 'en-US';
+          rec.onstart = function () { fire('state', { state: 'listening' }); res(); };
+          rec.onresult = function (e) {
+            var interim = '';
+            for (var i = e.resultIndex; i < e.results.length; i++) {
+              var t = e.results[i][0].transcript;
+              if (e.results[i].isFinal) fire('final', { text: t.trim() }); else interim += t;
+            }
+            fire('partial', { text: interim });
+          };
+          rec.onerror = function (e) { var err = new Error(e.error); err.code = e.error === 'not-allowed' ? 'not_granted' : e.error; rej(err); };
+          rec.onend = function () { fire('state', { state: 'idle' }); };
+          try { rec.start(); } catch (e) { rej(e); }
+        });
+      },
+      stop: function () { try { rec && rec.stop(); } catch (e) {} }
+    };
+  }
+
+  /* ---------- who is listening (radio) ---------- */
+  function mkRoom() {
+    var cur = {}, cbs = [], beat = null;
+    var write = function () {
+      if (!me) return;
+      fdb.doc('room/' + me).set({ by: me, at: Date.now(), p: cur }).catch(function () {});
+    };
+    fdb.collection('room').where('at', '>', Date.now() - 3 * 60 * 1000).onSnapshot(function (s) {
+      var cut = Date.now() - 3 * 60 * 1000;
+      var ps = s.docs.map(function (d) { return d.data(); }).filter(function (x) { return x.at > cut; }).map(function (x) { return x.p || {}; });
+      cbs.forEach(function (f) { try { f(ps); } catch (e) {} });
+    }, function () {});
+    return {
+      presence: function (p) { cur = p || {}; write(); if (!beat) beat = setInterval(write, 60 * 1000); },
+      onPeers: function (f) { cbs.push(f); }
+    };
+  }
+
+  /* ---------- what the app calls ---------- */
+  var made = {};
+  window.claude = {
+    use: function (name) {
+      return ready.then(function () {
+        if (name in made) return made[name];
+        var v = null;
+        if (name === 'db') v = db;
+        else if (name === 'user') v = user;
+        else if (name === 'assets') v = me ? assets : null;
+        else if (name === 'tts') v = mkTTS();
+        else if (name === 'dictation') v = mkDict();
+        else if (name === 'room') v = mkRoom();
+        made[name] = v;
+        return v;
+      });
+    }
+  };
+
+  /* ---------- sign in ---------- */
+  var inApp = /AnyuakMusic|wv\)/.test(navigator.userAgent) || (!!(window.webkit && window.webkit.messageHandlers) && !/Safari\//.test(navigator.userAgent));
+  var css = '' +
+    '#amS{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s}' +
+    '#amS.on{opacity:1}#amS[hidden]{display:none}' +
+    '#amS .sh{width:100%;max-width:440px;background:#fff;color:#111;border-radius:26px 26px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.8,.2,1);font-family:Inter,-apple-system,system-ui,sans-serif;box-shadow:0 -12px 40px rgba(0,0,0,.18)}' +
+    '@media(min-width:600px){#amS{align-items:center}#amS .sh{border-radius:26px;padding-bottom:26px}}' +
+    '#amS.on .sh{transform:none}' +
+    '#amS .gr{width:38px;height:5px;border-radius:3px;background:#d9d9d9;margin:0 auto 16px}' +
+    '#amS h2{font:700 26px/1.1 Jost,Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 6px}' +
+    '#amS .why{font-size:14.5px;color:#6b6b6b;margin:0 0 20px;line-height:1.4}' +
+    '#amS button.pv{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:14px;border:1px solid #e3e3e3;background:#fff;color:#111;font:600 15.5px Inter,sans-serif;margin:0 0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#amS button.pv:active{transform:scale(.985)}#amS button.pv svg{width:20px;height:20px;flex:none}' +
+    '#amS button.pv.dk{background:#111;color:#fff;border-color:#111}#amS button.pv.fb{background:#1877F2;color:#fff;border-color:#1877F2}' +
+    '#amS .or{display:flex;align-items:center;gap:12px;color:#9a9a9a;font-size:12.5px;margin:6px 0 14px}#amS .or:before,#amS .or:after{content:"";flex:1;height:1px;background:#ececec}' +
+    '#amS input{width:100%;height:50px;border-radius:13px;border:1px solid #e0e0e0;background:#f7f7f7;padding:0 15px;font:500 16px Inter,sans-serif;color:#111;margin:0 0 10px;box-sizing:border-box;outline:none}' +
+    '#amS input:focus{border-color:#111;background:#fff}' +
+    '#amS .note{min-height:18px;font-size:13.5px;color:#c0392b;margin:2px 0 10px}#amS .note.ok{color:#2e7d32}' +
+    '#amS .lnk{background:none;border:0;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}' +
+    '#amS .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}' +
+    '#amS .fine{font-size:11.5px;color:#9a9a9a;margin:14px 0 0;line-height:1.45;text-align:center}#amS .fine a{color:#6b6b6b}' +
+    '#amS .x{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;border:0;background:#f1f1f1;color:#555;font-size:18px;line-height:32px;cursor:pointer}' +
+    '#amS .sh{position:relative}#amS [data-p]{display:none}#amS[data-step="home"] [data-p="home"],#amS[data-step="email"] [data-p="email"],#amS[data-step="phone"] [data-p="phone"],#amS[data-step="code"] [data-p="code"]{display:block}' +
+    '.am-sign{margin-top:14px;height:42px;padding:0 22px;border-radius:21px;border:0;background:#111;color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer}';
+  var G = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  var F = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
+  var P = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
+  var E = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>';
+  var el = null, conf = null, verifier = null, emailNew = false;
+  function $(s) { return el.querySelector(s); }
+  function note(t, ok) { var n = el.querySelectorAll('.note'); n.forEach(function (x) { x.textContent = t || ''; x.classList.toggle('ok', !!ok); }); }
+  function step(s) { el.dataset.step = s; note(''); var f = el.querySelector('[data-p="' + s + '"] input'); if (f) setTimeout(function () { f.focus(); }, 60); }
+  function niceErr(e) {
+    var c = (e && e.code) || '';
+    if (/popup-closed|cancelled-popup|user-cancelled/.test(c)) return '';
+    if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return 'That email and password don’t match. Try again or reset your password.';
+    if (/email-already-in-use/.test(c)) return 'You already have an account with that email. Sign in instead.';
+    if (/weak-password/.test(c)) return 'Use at least 6 characters for your password.';
+    if (/invalid-email/.test(c)) return 'Enter a valid email address.';
+    if (/invalid-phone/.test(c)) return 'Enter your number with country code, like +1 612 555 0123.';
+    if (/invalid-verification-code/.test(c)) return 'That code isn’t right. Check the text and try again.';
+    if (/too-many-requests|quota/.test(c)) return 'Too many tries. Wait a little and try again.';
+    if (/account-exists-with-different-credential/.test(c)) return 'You signed up another way before. Use that option.';
+    if (/network/.test(c)) return 'No connection. Check your internet and try again.';
+    if (/popup-blocked|operation-not-supported|web-storage/.test(c)) return 'redirect';
+    return 'Something went wrong. Try again.';
+  }
+  function provider(p) {
+    note('');
+    var pr = p === 'google' ? new firebase.auth.GoogleAuthProvider() : new firebase.auth.FacebookAuthProvider();
+    if (p === 'facebook') pr.addScope('email');
+    if (p === 'google') pr.setCustomParameters({ prompt: 'select_account' });
+    if (inApp) return auth.signInWithRedirect(pr).catch(function (e) { note(niceErr(e)); });
+    auth.signInWithPopup(pr).catch(function (e) {
+      var m = niceErr(e);
+      if (m === 'redirect') return auth.signInWithRedirect(pr).catch(function (e2) { note(niceErr(e2)); });
+      note(m);
+    });
+  }
+  function build() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    el = document.createElement('div'); el.id = 'amS'; el.hidden = true; el.dataset.step = 'home';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Sign in');
+    el.innerHTML = '<div class="sh"><div class="gr"></div><button class="x" aria-label="Close" data-a="close">×</button>' +
+      '<h2>Sign in to Anyuak Music</h2><p class="why" id="amWhy">Save songs, follow artists, make playlists and upload your music.</p>' +
+      '<div data-p="home">' +
+        '<button class="pv" data-a="google">' + G + 'Continue with Google</button>' +
+        '<button class="pv fb" data-a="facebook">' + F + 'Continue with Facebook</button>' +
+        '<button class="pv" data-a="phone">' + P + 'Continue with phone</button>' +
+        '<button class="pv dk" data-a="email">' + E + 'Continue with email</button>' +
+        '<div class="note"></div>' +
+      '</div>' +
+      '<div data-p="email">' +
+        '<input id="amEm" type="email" autocomplete="email" inputmode="email" placeholder="Email">' +
+        '<input id="amPw" type="password" autocomplete="current-password" placeholder="Password">' +
+        '<div class="note"></div>' +
+        '<button class="pv dk" data-a="emailGo" id="amEmGo">Sign in</button>' +
+        '<div class="row"><button class="lnk" data-a="emailMode" id="amEmMode">New here? Create an account</button><button class="lnk" data-a="reset">Forgot?</button></div>' +
+        '<div class="row"><button class="lnk" data-a="back">Other ways to sign in</button></div>' +
+      '</div>' +
+      '<div data-p="phone">' +
+        '<input id="amPh" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 612 555 0123">' +
+        '<div class="note"></div>' +
+        '<button class="pv dk" data-a="phoneGo" id="amPhGo">Text me a code</button>' +
+        '<div class="row"><button class="lnk" data-a="back">Other ways to sign in</button></div>' +
+      '</div>' +
+      '<div data-p="code">' +
+        '<input id="amCd" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="6" placeholder="6-digit code">' +
+        '<div class="note"></div>' +
+        '<button class="pv dk" data-a="codeGo" id="amCdGo">Verify</button>' +
+        '<div class="row"><button class="lnk" data-a="phone">Use a different number</button></div>' +
+      '</div>' +
+      '<p class="fine">By continuing you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</p>' +
+      '<div id="amRc"></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      if (e.target === el) return close();
+      var b = e.target.closest('[data-a]'); if (!b) return;
+      var a = b.dataset.a;
+      if (a === 'close') close();
+      else if (a === 'google' || a === 'facebook') provider(a);
+      else if (a === 'email') step('email');
+      else if (a === 'phone') step('phone');
+      else if (a === 'back') step('home');
+      else if (a === 'emailMode') { emailNew = !emailNew; $('#amEmGo').textContent = emailNew ? 'Create account' : 'Sign in'; $('#amEmMode').textContent = emailNew ? 'Have an account? Sign in' : 'New here? Create an account'; $('#amPw').autocomplete = emailNew ? 'new-password' : 'current-password'; note(''); }
+      else if (a === 'emailGo') emailGo();
+      else if (a === 'reset') {
+        var em = $('#amEm').value.trim(); if (!em) { note('Type your email first, then tap Forgot?'); return; }
+        auth.sendPasswordResetEmail(em).then(function () { note('Check your email for a link to reset your password.', true); }, function (e) { note(niceErr(e)); });
+      }
+      else if (a === 'phoneGo') phoneGo();
+      else if (a === 'codeGo') codeGo();
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+      if (e.key !== 'Enter') return;
+      if (e.target.id === 'amEm' || e.target.id === 'amPw') emailGo();
+      if (e.target.id === 'amPh') phoneGo();
+      if (e.target.id === 'amCd') codeGo();
+    });
+  }
+  function busy(id, on, label) { var b = $(id); b.disabled = on; if (label) b.textContent = label; }
+  function emailGo() {
+    var em = $('#amEm').value.trim(), pw = $('#amPw').value;
+    if (!em || !pw) { note('Enter your email and a password.'); return; }
+    var lbl = emailNew ? 'Create account' : 'Sign in';
+    busy('#amEmGo', true, emailNew ? 'Creating…' : 'Signing in…');
+    (emailNew ? auth.createUserWithEmailAndPassword(em, pw) : auth.signInWithEmailAndPassword(em, pw))
+      .catch(function (e) { busy('#amEmGo', false, lbl); note(niceErr(e)); });
+  }
+  function phoneGo() {
+    var n = $('#amPh').value.replace(/[^\d+]/g, '');
+    if (!n) { note('Enter your phone number.'); return; }
+    if (n[0] !== '+') n = (n.length === 10 ? '+1' : '+') + n;
+    busy('#amPhGo', true, 'Sending…');
+    try { if (!verifier) verifier = new firebase.auth.RecaptchaVerifier('amRc', { size: 'invisible' }); } catch (e) {}
+    auth.signInWithPhoneNumber(n, verifier).then(function (c) {
+      conf = c; busy('#amPhGo', false, 'Text me a code'); step('code'); note('We texted a code to ' + n + '.', true);
+    }, function (e) {
+      busy('#amPhGo', false, 'Text me a code'); note(niceErr(e));
+      try { verifier.clear(); } catch (_) {} verifier = null; $('#amRc').innerHTML = '';
+    });
+  }
+  function codeGo() {
+    var c = $('#amCd').value.replace(/\D/g, '');
+    if (!conf) { step('phone'); return; }
+    if (c.length < 6) { note('Enter the 6-digit code.'); return; }
+    busy('#amCdGo', true, 'Verifying…');
+    conf.confirm(c).catch(function (e) { busy('#amCdGo', false, 'Verify'); note(niceErr(e)); });
+  }
+  function open(why) {
+    if (auth.currentUser) return;
+    if (!el) build();
+    $('#amWhy').textContent = why ? why.replace(/\.$/, '') + '.' : 'Save songs, follow artists, make playlists and upload your music.';
+    el.hidden = false; step('home');
+    requestAnimationFrame(function () { el.classList.add('on'); });
+  }
+  function close() { if (!el) return; el.classList.remove('on'); setTimeout(function () { el.hidden = true; }, 220); }
+  window.AMSignIn = open;
+  window.AMAuth = {
+    signOut: function () { return auth.signOut(); },
+    deleteUser: function () { var u = auth.currentUser; return u ? u.delete().catch(function () {}) : Promise.resolve(); },
+    current: function () { return auth.currentUser; }
+  };
+  auth.getRedirectResult().catch(function (e) {
+    var m = niceErr(e);
+    if (m && m !== 'redirect') { open(); note(m); }
+  });
+})();
