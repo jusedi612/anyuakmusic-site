@@ -865,7 +865,7 @@ html.noir .up-row+.up-row,html.noir .up-in+.up-in,html.noir .up-group>*+*{border
 html.noir input,html.noir textarea,html.noir select{color:#f1eee9!important;caret-color:#f1eee9!important;-webkit-text-fill-color:#f1eee9!important}
 html.noir input::placeholder,html.noir textarea::placeholder{color:#6f685f!important;-webkit-text-fill-color:#6f685f!important}
 html.noir .up-row>span,html.noir .up-row label{color:#e6e1d9!important}
-html.noir .up-lbl{color:#8b857d!important}html.noir .up-opt{color:#5f5951!important}
+html.noir .up-lbl{color:#8b857d!important}html.noir .up-opt{color:#7d766d!important}
 /* segmented controls: cream selection */
 html.noir .rel-seg,html.noir #covSeg,html.noir .cov-seg,html.noir .seg:not(.kind){background:#1e1b18!important;box-shadow:none!important}
 html.noir .rel-seg button,html.noir #covSeg button,html.noir .cov-seg button{color:#a39b90!important;background:transparent!important;box-shadow:none!important}
