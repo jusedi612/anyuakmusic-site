@@ -120,7 +120,23 @@
   .player .mp-prog { left: 0 !important; right: 0 !important; top: 0; bottom: auto !important; height: 3px !important; }
 
   /* ---------- now playing: centered on the screen ---------- */
-  .np .np-in { max-width: 560px; margin: 0 auto; }
+  /* Full player on a computer: artwork left, song, controls and credits right — everything on one screen, no scrolling */
+  .np .np-in { max-width: 1180px !important; width: calc(100% - 112px) !important; margin: 0 auto !important; height: 100% !important; min-height: 0 !important;
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); grid-template-rows: auto 1fr auto auto 1fr;
+    column-gap: clamp(40px, 6vw, 96px); align-items: center; padding: 18px 0 !important; box-sizing: border-box; overflow: hidden !important; }
+  .np .np-main { display: contents !important; }
+  .np .np-top { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+  .np .np-stage { grid-column: 1; grid-row: 2 / 6; align-self: center; justify-self: center; transform: scale(1.28); transform-origin: center; }
+  .np .np-bottom { grid-column: 2; grid-row: 3; width: 100%; }
+  .np .np-more { grid-column: 2; grid-row: 4; width: 100%; margin: 14px 0 0 !important; padding: 0 !important; max-height: 36vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; align-self: start; }
+  .np .np-more > * { margin-left: 0 !important; margin-right: 0 !important; }
+  .np { overflow: hidden !important; }
+  .np:not(.hasvid) #npTitle { color: #111 !important; font-size: clamp(28px, 2.6vw, 40px) !important; line-height: 1.1 !important; letter-spacing: -.02em; }
+  .np:not(.hasvid) .np-shade { background: linear-gradient(180deg, rgba(246,246,246,.62) 0%, rgba(246,246,246,.86) 55%, rgba(246,246,246,.94) 100%) !important; }
+  .np:not(.hasvid) #npArtist { color: #555 !important; font-size: 17px !important; margin-top: 6px; }
+  .np:not(.hasvid) #npPlays { color: #666 !important; }
+  .np:not(.hasvid) .npwave .wv-b i { background: rgba(0,0,0,.16) !important; }
+  @media (max-height: 760px) { .np .np-stage { transform: scale(1.12); } .np .np-more { max-height: 30vh; } }
 
   /* ---------- sheets and pop-ups: centered cards, not phone bottom sheets ---------- */
   .sheet-card {
