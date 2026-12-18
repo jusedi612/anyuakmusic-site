@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About Anyuak Music · The home of Anyuak (Anywaa) music</title>
-<meta name="description" content="Anyuak Music is the home of Anyuak artists and listeners. Stream trending songs, gospel, comedy and podcasts, make playlists, and share your own music.">
+<title>About Anyuak Music · Free Anyuak (Anywaa) music streaming</title>
+<meta name="description" content="Anyuak Music (anyuakmusic.com) is a free streaming site for Anyuak (Anywaa) songs, gospel, comedy and podcasts, for Gambella and Anyuak communities worldwide.">
 <meta name="theme-color" content="#f7f7f7">
 <meta property="og:title" content="Anyuak Music">
 <meta property="og:description" content="Trending songs, gospel, comedy and podcasts from the Anyuak community.">
@@ -87,7 +87,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.brand{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif!important;font-weight:400!important;font-size:13.5px!important;letter-spacing:.3em!important;text-transform:uppercase;white-space:nowrap}.brand img{width:32px;height:32px;border-radius:50%;display:block}</style>
+.brand{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif!important;font-weight:400!important;font-size:13.5px!important;letter-spacing:.3em!important;text-transform:uppercase;white-space:nowrap}.brand img{width:32px;height:32px;border-radius:50%;display:block}.about-more,.faq{max-width:760px;margin:88px auto 0}.about-more h2,.faq h2{font:600 clamp(28px,4vw,40px)/1.1 Jost,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.about-more p{font-size:17px;line-height:1.65;color:#444;margin:0 0 14px}
+.faq details{border-top:1px solid #e6e6e6;padding:18px 0}.faq details:last-child{border-bottom:1px solid #e6e6e6}
+.faq summary{list-style:none;cursor:pointer;font:500 17.5px/1.35 Inter,sans-serif;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:22px;line-height:1;color:#888;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}.faq p{margin:10px 0 0;color:#555;line-height:1.6;font-size:16px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://anyuakmusic.com/#org", "name": "Anyuak Music", "alternateName": ["Anywaa Music", "AnyuakMusic"], "url": "https://anyuakmusic.com/", "logo": "https://anyuakmusic.com/icon-512.png", "email": "hello@anyuakmusic.com", "sameAs": ["https://www.instagram.com/anyuakmusics/"]}, {"@type": "AboutPage", "url": "https://anyuakmusic.com/about.html", "name": "About Anyuak Music", "about": {"@id": "https://anyuakmusic.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Anyuak Music?", "acceptedAnswer": {"@type": "Answer", "text": "Anyuak Music is a free music streaming website and app at anyuakmusic.com, made for Anyuak (Anywaa) people. It brings Anyuak songs, gospel, comedy and podcasts together in one place, from artists in Gambella and from Anyuak communities around the world."}}, {"@type": "Question", "name": "Is Anyuak Music free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anyone can listen for free on anyuakmusic.com, on a phone or a computer, without making an account. A free account lets you like songs, follow artists and make your own playlists."}}, {"@type": "Question", "name": "Where can I listen to Anyuak (Anywaa) music?", "acceptedAnswer": {"@type": "Answer", "text": "Open anyuakmusic.com in any browser. You can play new Anyuak songs, gospel and worship, comedy and podcasts, search for artists, and listen to featured playlists like Anyuak Heat."}}, {"@type": "Question", "name": "Who is Anyuak Music for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyuak listeners and artists everywhere: in Gambella, Ethiopia, and across the diaspora in Kenya, South Sudan, the United States, Canada, Australia, the United Kingdom and beyond."}}, {"@type": "Question", "name": "How do artists upload music?", "acceptedAnswer": {"@type": "Answer", "text": "Sign up free, choose Artist, and tap Upload. You can upload a single or release a full album with cover art, credits, lyrics and a release date. Songs, MP3, M4A, WAV and music videos are all supported."}}, {"@type": "Question", "name": "How do artists get verified?", "acceptedAnswer": {"@type": "Answer", "text": "Artists get the verified check automatically when they reach 50,000 streams or 5,000 followers on Anyuak Music."}}, {"@type": "Question", "name": "How do I contact Anyuak Music?", "acceptedAnswer": {"@type": "Answer", "text": "Email hello@anyuakmusic.com."}}]}]}</script>
 </head>
 <body>
 <nav id="nav"><div class="wrap nav-in">
@@ -100,9 +107,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     <div class="rv">
       <span class="kick"><i></i>Now streaming</span>
       <h1>The home of Anyuak music.</h1>
-      <p class="lede">Trending songs, gospel, comedy and podcasts from Anyuak artists, all in one clean, simple app.</p>
+      <p class="lede">Anyuak Music (anyuakmusic.com) is a free streaming website for Anyuak (Anywaa) music: trending songs, gospel, comedy and podcasts from Anyuak artists, all in one clean, simple app.</p>
       <div class="cta"><a class="btn" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Listen now</a><a class="btn ghost" href="#artists">I’m an artist</a></div>
-      <p class="fine">Free to listen. Sign in with your Claude account.</p>
+      <p class="fine">Free to listen at anyuakmusic.com. No account needed to play music.</p>
     </div>
     <div class="covers rv" aria-hidden="true">
       <div class="cv"><span>ANYUAK</span><b style="--fs:25cqw">HEAT</b></div>
@@ -132,6 +139,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     </div>
   </section>
 
+
+  <section class="about-more rv" id="about">
+    <h2>About Anyuak Music</h2>
+    <p>Anyuak Music started with a simple idea: Anyuak music deserves a home of its own. Songs by Anyuak artists are spread across many channels and pages. Anyuak Music gathers them into one clean place where anyone can press play, from Gambella to Nairobi, Juba, Minneapolis, Omaha, Calgary, Melbourne and everywhere Anyuak live.</p>
+    <p>It is built for our community: music in Anyuak (Dha-Anywaa) and the languages our artists sing in, gospel kept separate from secular songs, and fair, clear rules for artists so no one can upload under someone else's name.</p>
+  </section>
+  <section class="faq rv" id="faq">
+    <h2>Questions</h2>
+    <details><summary>What is Anyuak Music?</summary><p>Anyuak Music is a free music streaming website and app at anyuakmusic.com, made for Anyuak (Anywaa) people. It brings Anyuak songs, gospel, comedy and podcasts together in one place, from artists in Gambella and from Anyuak communities around the world.</p></details>
+    <details><summary>Is Anyuak Music free?</summary><p>Yes. Anyone can listen for free on anyuakmusic.com, on a phone or a computer, without making an account. A free account lets you like songs, follow artists and make your own playlists.</p></details>
+    <details><summary>Where can I listen to Anyuak (Anywaa) music?</summary><p>Open anyuakmusic.com in any browser. You can play new Anyuak songs, gospel and worship, comedy and podcasts, search for artists, and listen to featured playlists like Anyuak Heat.</p></details>
+    <details><summary>Who is Anyuak Music for?</summary><p>Anyuak listeners and artists everywhere: in Gambella, Ethiopia, and across the diaspora in Kenya, South Sudan, the United States, Canada, Australia, the United Kingdom and beyond.</p></details>
+    <details><summary>How do artists upload music?</summary><p>Sign up free, choose Artist, and tap Upload. You can upload a single or release a full album with cover art, credits, lyrics and a release date. Songs, MP3, M4A, WAV and music videos are all supported.</p></details>
+    <details><summary>How do artists get verified?</summary><p>Artists get the verified check automatically when they reach 50,000 streams or 5,000 followers on Anyuak Music.</p></details>
+    <details><summary>How do I contact Anyuak Music?</summary><p>Email hello@anyuakmusic.com.</p></details>
+  </section>
   <div class="final rv">
     <h2>Press play on the Anyuak sound.</h2>
     <div class="cta"><a class="btn" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Open Anyuak Music</a></div>
