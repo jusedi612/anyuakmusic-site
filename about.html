@@ -44,6 +44,10 @@ h1{font-size:clamp(40px,7.4vw,68px);line-height:1.02;font-weight:600;letter-spac
 .lede{font-size:clamp(17px,2.2vw,20px);color:#5c5c5c;max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .fine{font-size:13px;color:var(--mute);margin-top:14px}
+/* vinyl photo */
+.vin{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:1;background:#161412;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 40px 80px -30px rgba(0,0,0,.45),0 12px 30px -12px rgba(0,0,0,.25)}
+.vin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.vin:hover img{transform:scale(1.05)}
 /* covers */
 .covers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cv{container-type:size;aspect-ratio:1;border-radius:20px;display:grid;align-content:end;padding:12% 11%;background:linear-gradient(145deg,#ececec,#d3d3d3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);overflow:hidden}
@@ -111,12 +115,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
       <div class="cta"><a class="btn" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Listen now</a><a class="btn ghost" href="#artists">I’m an artist</a></div>
       <p class="fine">Free to listen at anyuakmusic.com. No account needed to play music.</p>
     </div>
-    <div class="covers rv" aria-hidden="true">
-      <div class="cv"><span>TOP</span><b style="--fs:15cqw">TRENDING</b></div>
-      <div class="cv dark"><span style="font-size:5.4cqw;letter-spacing:.2em">SONGS RIGHT NOW</span><b style="--fs:14.7cqw">TRENDING</b></div>
-      <div class="cv l2"><span>ANYUAK</span><b style="--fs:19.6cqw">GOSPEL</b></div>
-      <div class="cv l3"><span>ANYUAK</span><b style="--fs:16.8cqw">PODCAST</b></div>
-    </div>
+    <figure class="vin rv"><picture><source srcset="/img/vinyl-1200.webp" type="image/webp"><img src="/img/vinyl-1200.jpg" width="1200" height="1200" alt="A black vinyl record with an Anyuak Music label, in soft winter light" fetchpriority="high"></picture></figure>
   </div>
 
   <section id="listen">

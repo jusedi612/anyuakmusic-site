@@ -906,7 +906,8 @@ html.noir #amS button.pv[data-a=email]{background:transparent!important;color:#f
 html.noir #amS .lnk{color:#f1eee9!important}
 html.noir #amS .fine{color:#7d766d!important}
 html.noir #amS .fine a{color:#cfc8be!important}
-html.noir #amS .x{background:#24201d!important;color:#cfc8be!important}
+html.noir #amS .x{background:rgba(20,18,16,.55)!important;color:#f1eee9!important}
+html.noir #amS .sh{--shbg:#141210}
 html.noir #amS .or{color:#7d766d!important}
 html.noir #amS .or:before,html.noir #amS .or:after{background:#2a2622!important}
 html.noir #amS input,html.noir #amS select{background:#1d1a17!important;border-color:#2e2a26!important;color:#f1eee9!important;-webkit-text-fill-color:#f1eee9!important}
