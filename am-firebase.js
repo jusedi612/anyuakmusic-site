@@ -385,6 +385,24 @@
     deleteUser: function () { var u = auth.currentUser; return u ? u.delete().catch(function () {}) : Promise.resolve(); },
     current: function () { return auth.currentUser; }
   };
+
+  /* ---------- desktop sidebar extras (shown only on wide screens by am-desktop.css) ---------- */
+  function sideExtras() {
+    var tb = document.querySelector('.tabbar'); if (!tb || tb.querySelector('.am-side-brand')) return;
+    var logo = document.querySelector('header.top svg.logo');
+    var brand = document.createElement('a'); brand.className = 'am-side-brand'; brand.href = '#listen';
+    brand.innerHTML = (logo ? logo.outerHTML : '') + '<span>Anyuak Music</span>';
+    tb.insertBefore(brand, tb.firstChild);
+    var cta = document.createElement('div'); cta.className = 'am-side-cta'; cta.hidden = true;
+    cta.innerHTML = '<b>Listen free</b><p>Sign up to save songs, follow artists and make playlists.</p><button type="button">Sign up free</button>';
+    cta.querySelector('button').onclick = function () { open(); };
+    tb.appendChild(cta);
+    var foot = document.createElement('div'); foot.className = 'am-side-foot';
+    foot.innerHTML = '<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><br>© ' + new Date().getFullYear() + ' Anyuak Music';
+    tb.appendChild(foot);
+    ready.then(function () { cta.hidden = !!me; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sideExtras); else sideExtras();
   auth.getRedirectResult().catch(function (e) {
     var m = niceErr(e);
     if (m && m !== 'redirect') { open(); note(m); }
