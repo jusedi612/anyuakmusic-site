@@ -32,3 +32,21 @@ html body .sec-h button:hover, html body .sec-h a:hover{opacity:1}
 html body .qtile b, html body .trow b, html body .hcard b{font-weight:600!important;letter-spacing:-.01em!important}
 html body #npArtist{font-weight:400!important;letter-spacing:-.01em!important;text-transform:none!important}
 html body .hchips button, html body .tabbar #nav a{letter-spacing:-.01em!important;font-weight:500!important}
+
+/* ===== Chart banner play button (all sizes) ===== */
+html body button.flag .fl-row { display: flex !important; align-items: center !important; gap: 11px; margin-top: 14px; }
+html body button.flag .fl-n { margin: 0 !important; white-space: nowrap !important; }
+html body button.flag span.fl-play { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #f1eee9 !important; color: #0b0a09 !important; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.5); transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s; -webkit-tap-highlight-color: transparent; position: relative; z-index: 3; }
+html:not(.noir) body button.flag span.fl-play { background: #111 !important; color: #fff !important; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
+html body button.flag .fl-play svg { width: 18px; height: 18px; fill: currentColor; }
+html body button.flag .fl-play .i-pl { margin-left: 2px; }
+html body button.flag .fl-play .i-pa { display: none; }
+html body button.flag .fl-play.on .i-pl { display: none; }
+html body button.flag .fl-play.on .i-pa { display: block; }
+html body button.flag .fl-play:hover { transform: scale(1.06); box-shadow: 0 14px 30px -10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.5); }
+html body button.flag .fl-play:active { transform: scale(.94); }
+html body button.flag .fl-play:focus-visible { outline: 2px solid #f1eee9; outline-offset: 3px; }
+html body button.flag .fl-play.on::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .0; }
+html.noir body button.flag .fl-play.on::after { border-color: #f1eee9; opacity: .35; animation: amPulse 2.4s ease-out infinite; }
+@keyframes amPulse { 0% { transform: scale(.92); opacity: .4 } 100% { transform: scale(1.18); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { html.noir body button.flag .fl-play.on::after { animation: none; } }
