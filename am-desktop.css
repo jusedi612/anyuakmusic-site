@@ -1,7 +1,7 @@
 /* Anyuak Music, website on a computer screen.
    Phones and tablets keep the app layout; at 1024px and wider the site becomes a desktop web player:
    a sidebar on the left, wide content in the middle, and a full-width player bar along the bottom. */
-.am-side-brand, .am-side-foot, .am-side-cta { display: none; }
+.tabbar .am-side-brand, .tabbar a.am-side-brand, .tabbar .am-side-foot, .tabbar .am-side-cta { display: none !important; }
 
 @media (min-width: 1024px) {
   :root { --am-side: 248px; --am-bar: 84px; }
@@ -39,19 +39,19 @@
   }
   .tabbar a.am-side-brand span { position: static !important; inset: auto !important; }
   .tabbar a.am-side-brand svg { width: 34px; height: 34px; flex: none; }
-  .am-side-cta {
-    display: block; margin: 4px 0 0; padding: 18px; border-radius: 16px; background: #111; color: #fff !important;
+  .tabbar .am-side-cta {
+    display: block !important; margin: 4px 0 0; padding: 18px; border-radius: 16px; background: #111; color: #fff !important;
     font-family: Inter, system-ui, sans-serif;
   }
   .tabbar .am-side-cta b { color: #fff !important; }
-  .am-side-cta[hidden] { display: none; }
+  .tabbar .am-side-cta[hidden] { display: none !important; }
   .tabbar .am-side-cta b { display: block; font: 600 16px/1.25 Jost, Inter, sans-serif; margin-bottom: 6px; }
   .am-side-cta p { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: #bdbdbd; }
   .am-side-cta button {
     height: 38px; padding: 0 18px; border-radius: 19px; border: 0; background: #fff; color: #111;
     font: 600 14px Inter, sans-serif; cursor: pointer;
   }
-  .am-side-foot { display: block; margin-top: auto; padding: 0 8px; font: 12.5px/1.9 Inter, system-ui, sans-serif; color: #9a9a9a; }
+  .tabbar .am-side-foot { display: block !important; margin-top: auto; padding: 0 8px; font: 12.5px/1.9 Inter, system-ui, sans-serif; color: #9a9a9a; }
   .tabbar .am-side-foot a {
     display: inline !important; padding: 0 !important; position: static !important;
     font: 500 12.5px/1.9 Inter, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important;
