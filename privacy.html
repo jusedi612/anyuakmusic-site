@@ -1,23 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy · Anyuak Music</title><link rel="icon" href="/icon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Anyuak Music</title>
+<meta name="description" content="Anyuak Music is a home for the music of the Anyuak (Anywaa) people, wherever they live. This policy explains, in plain words, what we collect, why we collect it, and how we keep it safe.">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#fafafa;color:#141414;font:16px/1.65 Inter,-apple-system,system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:56px 24px 80px}a{color:#141414}
-.top{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px Jost,sans-serif;margin-bottom:48px}.top img{width:30px;height:30px;border-radius:8px}
-h1{font:700 42px/1.05 Jost,sans-serif;letter-spacing:-.025em;margin:0 0 8px}h2{font:600 21px Jost,sans-serif;margin:38px 0 8px}
-.d{color:#777;font-size:14px;margin:0 0 30px}li{margin:4px 0}</style></head><body><main>
-<a class="top" href="/"><img src="/icon.png" alt="">Anyuak Music</a><h1>Privacy Policy</h1><p class="d">Last updated December 17, 2026</p>
-
-<p>Anyuak Music is a home for Anyuak songs, gospel, podcasts, comedy and radio. This page explains what we collect, why, and how you can remove it.</p>
-<h2>What we collect</h2><ul>
-<li><b>Sign-in details.</b> When you sign in with Google, Facebook, a phone number or email, we receive your account ID and, depending on the method, your name, email address or phone number. We never see your Google or Facebook password.</li>
-<li><b>Your profile.</b> The name, photo, bio, town and account type (listener or artist) you choose to add.</li>
-<li><b>What you post.</b> Songs, covers, credits, lyrics, playlists, posts, comments, events and messages you create.</li>
-<li><b>Activity.</b> Likes, follows, plays and saved songs, used to count streams, show monthly listeners and verify artists.</li></ul>
-<h2>How we use it</h2><p>Only to run the app: to sign you in, show your profile and uploads, count plays, recommend music and keep the community safe. We don’t sell your information and we don’t show ads.</p>
-<h2>Who can see it</h2><p>Your profile, public playlists, songs and posts are visible to everyone using Anyuak Music. Private playlists are visible only to you. Direct messages are visible to you and the person you message; they are not end-to-end encrypted.</p>
-<h2>Where it’s stored</h2><p>Data is stored with Google Firebase in the United States. Sign-in is handled by Firebase Authentication.</p>
-<h2>Deleting your data</h2><p>In the app, open <b>Profile → Settings → Delete account</b>. This deletes your profile, playlists, likes, follows, uploads and your sign-in. You can also email <a href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a> from the address on your account and we’ll delete it within 30 days. If you signed in with Facebook, you can also remove Anyuak Music in Facebook under Settings → Apps and Websites.</p>
-<h2>Children</h2><p>Anyuak Music is not meant for children under 13, and we don’t knowingly collect their information.</p>
-<h2>Contact</h2><p>Questions: <a href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a></p>
-<p style="margin-top:48px"><a href="/">Open Anyuak Music</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></main></body></html>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#f7f7f5;color:#1a1a1a;font:16.5px/1.7 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#111}
+.top{position:sticky;top:0;z-index:5;background:#f7f7f5e6;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid #00000010}
+.top-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px Jost,Inter,sans-serif;letter-spacing:-.01em}
+.brand svg{width:32px;height:32px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
+.top nav a{text-decoration:none;color:#666}.top nav a:hover,.top nav a[aria-current]{color:#111}
+.open{background:#111;color:#fff!important;padding:9px 18px;border-radius:22px;font-weight:600}
+.hero{max-width:1120px;margin:0 auto;padding:72px 24px 36px}
+.kick{font:600 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a;margin:0 0 14px}
+h1{font:700 clamp(40px,6vw,64px)/1.02 Jost,Inter,sans-serif;letter-spacing:-.03em;margin:0 0 18px}
+.lede{max-width:720px;font-size:19px;line-height:1.6;color:#444;margin:0}
+.date{margin:20px 0 0;font-size:13.5px;color:#8a8a8a}
+.layout{max-width:1120px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:96px;font-size:14px;line-height:1.5}
+.toc b{display:block;font:600 11.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a;margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin:0 0 4px}
+.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:9px;text-decoration:none;color:#666}
+.toc a::before{content:counter(t,decimal-leading-zero);color:#b0b0b0;font-variant-numeric:tabular-nums}
+.toc a:hover{background:#00000008;color:#111}
+.doc{min-width:0}
+.short{background:#111;color:#eee;border-radius:24px;padding:30px 32px;margin:0 0 40px}
+.short h2{color:#fff;margin:0 0 14px;font-size:22px}
+.short ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.short li{display:flex;gap:12px;line-height:1.55}
+.short li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;margin-top:10px}
+section{background:#fff;border-radius:22px;padding:30px 34px;margin:0 0 16px;box-shadow:0 0 0 1px #0000000a}
+h2{font:600 23px/1.25 Jost,Inter,sans-serif;letter-spacing:-.015em;margin:0 0 12px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font:500 14px Inter;color:#b0b0b0;font-variant-numeric:tabular-nums}
+section p{margin:0 0 12px;color:#333}section p:last-child{margin-bottom:0}
+section ul{margin:4px 0 0;padding-left:20px;color:#333}section li{margin:0 0 8px}
+strong{color:#111;font-weight:600}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.places li{margin:0;padding:6px 14px;border-radius:20px;background:#f2f2f0;font-size:14px;color:#333}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 20px;border-radius:14px;background:#f2f2f0;text-decoration:none;font-weight:600}
+footer{border-top:1px solid #00000010}
+.foot{max-width:1120px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13.5px;color:#8a8a8a}
+.foot a{color:#666;text-decoration:none}.foot a:hover{color:#111}.foot span{margin-left:auto}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}.hero{padding-top:44px}
+ section{padding:24px 22px;border-radius:18px}.short{padding:24px 22px}.top nav a:not(.open){display:none}.foot span{margin-left:0;width:100%}}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111"/><circle cx="20" cy="20" r="3.4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M14.6 14.6a7.6 7.6 0 0 0 0 10.8M25.4 14.6a7.6 7.6 0 0 1 0 10.8"/><path d="M10.8 10.8a13 13 0 0 0 0 18.4M29.2 10.8a13 13 0 0 1 0 18.4" stroke-opacity=".5"/></g></svg>Anyuak Music</a>
+<nav><a href="/about.html">About</a><a href="/privacy.html" aria-current="page">Privacy</a><a href="/terms.html">Terms</a><a class="open" href="/">Open Anyuak Music</a></nav></div></header>
+<div class="hero"><p class="kick">Anyuak Music · Legal</p><h1>Privacy Policy</h1><p class="lede">Anyuak Music is a home for the music of the Anyuak (Anywaa) people, wherever they live. This policy explains, in plain words, what we collect, why we collect it, and how we keep it safe.</p><p class="date">Last updated December 17, 2026</p></div>
+<div class="layout"><aside class="toc"><b>On this page</b><ol><li><a href="#who">Who we are</a></li><li><a href="#collect">What we collect</a></li><li><a href="#use">How we use it</a></li><li><a href="#see">Who can see it</a></li><li><a href="#safe">How we keep it safe</a></li><li><a href="#rights">Your choices and rights</a></li><li><a href="#kids">Children</a></li><li><a href="#changes">Changes to this policy</a></li><li><a href="#contact">Contact us</a></li></ol></aside>
+<main class="doc"><div class="short"><h2>In short</h2><ul><li><span>We collect only what we need to run the app: your sign-in, your profile and what you share.</span></li><li><span>We never sell your information, and we don’t show ads.</span></li><li><span>Your password stays with Google, Facebook or our sign-in service. We never see it.</span></li><li><span>Your information is encrypted and protected on secure Google Cloud servers.</span></li><li><span>You can delete your account and everything in it at any time.</span></li></ul></div><section id="who"><h2><span class="n">01</span>Who we are</h2><p>Anyuak Music is a music and community app built for Anyuak people at home and abroad: a place to hear our songs, gospel, podcasts and comedy, and to support Anyuak artists. Our listeners and artists live across the world, including:</p><ul class="places"><li>Gambella</li><li>South Sudan</li><li>United States</li><li>Canada</li><li>Australia</li><li>United Kingdom</li><li>Everywhere Anyuak live</li></ul></section><section id="collect"><h2><span class="n">02</span>What we collect</h2><ul>
+<li><strong>Your sign-in.</strong> When you sign in with Google, Facebook, a phone number or email, we receive an account ID and, depending on the method, your name, email address or phone number.</li>
+<li><strong>Your profile.</strong> The name, photo, bio, town and account type (listener or artist) that you choose to add.</li>
+<li><strong>What you share.</strong> Songs, covers, credits, lyrics, playlists, posts, comments, events and messages you create.</li>
+<li><strong>Your activity.</strong> Plays, likes, follows and saved songs. We use these to count streams, show monthly listeners, recommend music and verify artists.</li></ul>
+<p>We don’t collect your contacts, your location or your payment details, and we don’t track you across other websites.</p></section><section id="use"><h2><span class="n">03</span>How we use it</h2><p>Only to run and improve Anyuak Music: to sign you in, show your profile and music, count plays fairly, recommend songs you might like, and keep the community safe from spam, abuse and impersonation.</p>
+<p><strong>We never sell or rent your information</strong>, and we don’t use it for advertising.</p></section><section id="see"><h2><span class="n">04</span>Who can see it</h2><ul>
+<li><strong>Everyone:</strong> your profile, public playlists, songs and posts.</li>
+<li><strong>Only you:</strong> private playlists, your liked songs and your account settings.</li>
+<li><strong>You and the person you message:</strong> direct messages. They are private, but they are not end-to-end encrypted.</li></ul>
+<p>We share information only with the services that run the app for us (below), or when the law requires it.</p></section><section id="safe"><h2><span class="n">05</span>How we keep it safe</h2><p>Like most major apps, Anyuak Music runs on a large, trusted cloud provider rather than on our own computers. We use <strong>Google Cloud (Firebase)</strong>, the same infrastructure that powers many of the world’s biggest apps.</p>
+<ul>
+<li><strong>Encrypted:</strong> your information is encrypted while it travels to and from the app, and while it is stored.</li>
+<li><strong>Locked down:</strong> strict access rules mean people can only change their own account and content, and private items stay private.</li>
+<li><strong>No passwords kept by us:</strong> sign-in is handled by Google’s secure sign-in service, so we never see or store your password.</li>
+<li><strong>Few hands:</strong> only the small Anyuak Music team can reach the admin tools, and only to keep the service running and safe.</li></ul>
+<p>Our servers are in the United States. If you use Anyuak Music from Gambella, Canada, Australia, the UK or anywhere else, your information is sent there, and it is protected in the same way wherever you are.</p></section><section id="rights"><h2><span class="n">06</span>Your choices and rights</h2><ul>
+<li><strong>See and change it:</strong> edit your profile, songs and playlists at any time in the app.</li>
+<li><strong>Make it private:</strong> switch any playlist to private.</li>
+<li><strong>Get a copy:</strong> email us and we’ll send you a copy of your information.</li>
+<li><strong>Delete it:</strong> open <strong>Profile → Settings → Delete account</strong>. This removes your profile, playlists, likes, follows, uploads and your sign-in. You can also email us from the address on your account, and we’ll delete it within 30 days.</li>
+<li><strong>Facebook sign-in:</strong> you can also remove Anyuak Music from Facebook under <strong>Settings → Apps and Websites</strong>.</li></ul>
+<p>These rights apply wherever you live, including under the privacy laws of the UK, the European Union, Canada and Australia.</p></section><section id="kids"><h2><span class="n">07</span>Children</h2><p>Anyuak Music is not meant for children under 13, or under the minimum age in your country. We don’t knowingly collect information from them. If you believe a child has made an account, email us and we’ll remove it.</p></section><section id="changes"><h2><span class="n">08</span>Changes to this policy</h2><p>If we make important changes, we’ll update the date at the top and tell you in the app.</p></section><section id="contact"><h2><span class="n">09</span>Contact us</h2><p>Questions, a copy of your data, or a deletion request:</p><a class="mail" href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a></section></main></div>
+<footer><div class="foot"><a href="/">Open Anyuak Music</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a><span>© 2026 Anyuak Music · Made for the Anyuak (Anywaa) people, everywhere</span></div></footer>
+</body></html>

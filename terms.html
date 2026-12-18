@@ -1,19 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terms of Use · Anyuak Music</title><link rel="icon" href="/icon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Use · Anyuak Music</title>
+<meta name="description" content="These terms keep Anyuak Music a safe, respectful home for Anyuak music. By using the app, you agree to them.">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#fafafa;color:#141414;font:16px/1.65 Inter,-apple-system,system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:56px 24px 80px}a{color:#141414}
-.top{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px Jost,sans-serif;margin-bottom:48px}.top img{width:30px;height:30px;border-radius:8px}
-h1{font:700 42px/1.05 Jost,sans-serif;letter-spacing:-.025em;margin:0 0 8px}h2{font:600 21px Jost,sans-serif;margin:38px 0 8px}
-.d{color:#777;font-size:14px;margin:0 0 30px}li{margin:4px 0}</style></head><body><main>
-<a class="top" href="/"><img src="/icon.png" alt="">Anyuak Music</a><h1>Terms of Use</h1><p class="d">Last updated December 17, 2026</p>
-
-<p>By using Anyuak Music you agree to these terms.</p>
-<h2>Your account</h2><p>Keep your sign-in secure and give accurate information. One person per account. Don’t pretend to be another artist or person; artist names belong to the artist who claims and proves them.</p>
-<h2>Your music and posts</h2><p>You keep ownership of what you upload. You give Anyuak Music permission to store, stream and show it in the app so others can listen. Only upload music, artwork and video that you made or have the rights to share.</p>
-<h2>Community rules</h2><ul><li>No hate, harassment, threats or bullying.</li><li>No sexual content involving minors, and no explicit content outside songs marked Explicit.</li><li>No spam, scams or misleading content.</li><li>No uploads that break copyright.</li></ul>
-<p>You can report songs, posts and accounts, and block people. We may remove content or accounts that break these rules.</p>
-<h2>Money</h2><p>Anyuak Music doesn’t process payments.</p>
-<h2>The service</h2><p>We work to keep Anyuak Music running but can’t promise it will always be available or error-free. We may change or end features. To the extent the law allows, Anyuak Music is provided as is.</p>
-<h2>Contact</h2><p><a href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a></p>
-<p style="margin-top:48px"><a href="/">Open Anyuak Music</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></main></body></html>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#f7f7f5;color:#1a1a1a;font:16.5px/1.7 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#111}
+.top{position:sticky;top:0;z-index:5;background:#f7f7f5e6;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid #00000010}
+.top-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px Jost,Inter,sans-serif;letter-spacing:-.01em}
+.brand svg{width:32px;height:32px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
+.top nav a{text-decoration:none;color:#666}.top nav a:hover,.top nav a[aria-current]{color:#111}
+.open{background:#111;color:#fff!important;padding:9px 18px;border-radius:22px;font-weight:600}
+.hero{max-width:1120px;margin:0 auto;padding:72px 24px 36px}
+.kick{font:600 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a;margin:0 0 14px}
+h1{font:700 clamp(40px,6vw,64px)/1.02 Jost,Inter,sans-serif;letter-spacing:-.03em;margin:0 0 18px}
+.lede{max-width:720px;font-size:19px;line-height:1.6;color:#444;margin:0}
+.date{margin:20px 0 0;font-size:13.5px;color:#8a8a8a}
+.layout{max-width:1120px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:96px;font-size:14px;line-height:1.5}
+.toc b{display:block;font:600 11.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a;margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin:0 0 4px}
+.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:9px;text-decoration:none;color:#666}
+.toc a::before{content:counter(t,decimal-leading-zero);color:#b0b0b0;font-variant-numeric:tabular-nums}
+.toc a:hover{background:#00000008;color:#111}
+.doc{min-width:0}
+.short{background:#111;color:#eee;border-radius:24px;padding:30px 32px;margin:0 0 40px}
+.short h2{color:#fff;margin:0 0 14px;font-size:22px}
+.short ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.short li{display:flex;gap:12px;line-height:1.55}
+.short li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;margin-top:10px}
+section{background:#fff;border-radius:22px;padding:30px 34px;margin:0 0 16px;box-shadow:0 0 0 1px #0000000a}
+h2{font:600 23px/1.25 Jost,Inter,sans-serif;letter-spacing:-.015em;margin:0 0 12px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font:500 14px Inter;color:#b0b0b0;font-variant-numeric:tabular-nums}
+section p{margin:0 0 12px;color:#333}section p:last-child{margin-bottom:0}
+section ul{margin:4px 0 0;padding-left:20px;color:#333}section li{margin:0 0 8px}
+strong{color:#111;font-weight:600}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.places li{margin:0;padding:6px 14px;border-radius:20px;background:#f2f2f0;font-size:14px;color:#333}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 20px;border-radius:14px;background:#f2f2f0;text-decoration:none;font-weight:600}
+footer{border-top:1px solid #00000010}
+.foot{max-width:1120px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13.5px;color:#8a8a8a}
+.foot a{color:#666;text-decoration:none}.foot a:hover{color:#111}.foot span{margin-left:auto}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}.hero{padding-top:44px}
+ section{padding:24px 22px;border-radius:18px}.short{padding:24px 22px}.top nav a:not(.open){display:none}.foot span{margin-left:0;width:100%}}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111"/><circle cx="20" cy="20" r="3.4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M14.6 14.6a7.6 7.6 0 0 0 0 10.8M25.4 14.6a7.6 7.6 0 0 1 0 10.8"/><path d="M10.8 10.8a13 13 0 0 0 0 18.4M29.2 10.8a13 13 0 0 1 0 18.4" stroke-opacity=".5"/></g></svg>Anyuak Music</a>
+<nav><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html" aria-current="page">Terms</a><a class="open" href="/">Open Anyuak Music</a></nav></div></header>
+<div class="hero"><p class="kick">Anyuak Music · Legal</p><h1>Terms of Use</h1><p class="lede">These terms keep Anyuak Music a safe, respectful home for Anyuak music. By using the app, you agree to them.</p><p class="date">Last updated December 17, 2026</p></div>
+<div class="layout"><aside class="toc"><b>On this page</b><ol><li><a href="#account">Your account</a></li><li><a href="#music">Your music and content</a></li><li><a href="#rules">Community rules</a></li><li><a href="#money">Payments</a></li><li><a href="#service">The service</a></li><li><a href="#changes">Changes to these terms</a></li><li><a href="#contact">Contact us</a></li></ol></aside>
+<main class="doc"><div class="short"><h2>In short</h2><ul><li><span>Anyuak Music is free to listen to, with or without an account.</span></li><li><span>You own the music you upload. You let us stream it in the app.</span></li><li><span>Only upload music, artwork and videos you made or have the right to share.</span></li><li><span>Treat everyone with respect: no hate, harassment, scams or impersonation.</span></li><li><span>We may remove content or accounts that break these rules.</span></li></ul></div><section id="account"><h2><span class="n">01</span>Your account</h2><p>You can listen without an account. To like songs, follow artists, make playlists, post or upload, create a free account and keep your sign-in secure. One person per account, please, and give accurate details.</p><p><strong>Artist names belong to the artist.</strong> Don’t pretend to be another artist or person. Artists can claim their name in the app, and verified badges are earned through real streams and followers.</p></section><section id="music"><h2><span class="n">02</span>Your music and content</h2><p>You keep ownership of everything you upload. By uploading, you give Anyuak Music permission to store it, stream it and show it in the app so people can listen, share and add it to playlists. You can remove your songs at any time.</p><p>Only upload music, covers and videos that you made, or that you have permission to share. Give credit to the writers, producers and featured artists who worked on a song.</p></section><section id="rules"><h2><span class="n">03</span>Community rules</h2><p>Anyuak Music is for everyone in the Anyuak community, from Gambella to the diaspora. To keep it that way:</p>
+<ul><li>No hate, harassment, threats or bullying, including against any clan, tribe, faith or nationality.</li>
+<li>No sexual content involving minors, ever. Mark explicit songs as <strong>Explicit</strong>.</li>
+<li>No spam, scams, fake streams or misleading content.</li>
+<li>No uploads that break someone else’s copyright.</li></ul>
+<p>You can report songs, posts and accounts, and block anyone. We review reports and may remove content or accounts that break these rules.</p></section><section id="money"><h2><span class="n">04</span>Payments</h2><p>Anyuak Music doesn’t process payments or handle money. If an artist links to an outside service, that is between you and that service.</p></section><section id="service"><h2><span class="n">05</span>The service</h2><p>We work hard to keep Anyuak Music running smoothly, but we can’t promise it will always be available or free of errors. We may add, change or end features as the app grows. To the extent the law allows, Anyuak Music is provided as is.</p></section><section id="changes"><h2><span class="n">06</span>Changes to these terms</h2><p>If we make important changes, we’ll update the date at the top and tell you in the app. Using Anyuak Music after a change means you accept the new terms.</p></section><section id="contact"><h2><span class="n">07</span>Contact us</h2><p>Questions about these terms or a copyright concern:</p><a class="mail" href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a></section></main></div>
+<footer><div class="foot"><a href="/">Open Anyuak Music</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a><span>© 2026 Anyuak Music · Made for the Anyuak (Anywaa) people, everywhere</span></div></footer>
+</body></html>
