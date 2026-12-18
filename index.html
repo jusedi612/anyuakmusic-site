@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f6f6"><title>Anyuak Music · Listen to Anyuak (Anywaa) songs, gospel, radio and podcasts</title>
 <meta name="description" content="Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy, podcasts and 24/7 radio from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://anyuakmusic.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Anyuak Music">
@@ -3064,8 +3064,8 @@ function tuneTo(id,keepTts){const st=stById(id),n=st&&nowOn(st);if(!n){msg('This
   audio.play().catch(()=>msg('Tap Tune in again to start.'));setPlayer(n.song.title,st.name+' · FM '+freq(id));
   if(room)try{room.presence({st:id})}catch(e){};renderRadio()}
 $('tune').onclick=()=>{if(tuned===openSt&&mode==='st'&&!audio.paused){audio.pause();return}if(djBusy)return;(tts||stVOs(openSt).length)?tuneIn(openSt):(jingle(),tuneTo(openSt))};
-function playLib(){const nx=queue[qi];if(cur&&nx&&cur.id!==nx.id&&mode==='lib'&&Date.now()-lastStart<20000)tSong(cur,-.6);cur=nx;if(!cur)return;tSong(cur,1);lastStart=Date.now();rmixAdd(playCtx&&playCtxQ===queue?playCtx:'s:'+cur.id);try{const r=JSON.parse(lsGet('aciel-recent')||'[]').filter(x=>x!==cur.id);r.unshift(cur.id);lsSet('aciel-recent',JSON.stringify(r.slice(0,12)))}catch(e){}mode='lib';tuned='';fxStart(cur);amLoading(true);if(amNeedsUnw(cur)){playUnwrapped(cur)}else{audio.src=cur.src||UNW[cur.id]||(BLOB(cur.asset));
-  audio.play().catch(()=>{amLoading(false);msg('Tap play to start.')})}document.body.classList.add('isplaying');setTimeout(()=>{try{const n=queue[(qi+1)%queue.length];if(n&&n!==cur)amWarm(n)}catch(e){}},5000);if(cur.vox&&typeof voxStart==='function')voxStart(cur);else if(typeof voxStop==='function')voxStop();if(typeof djOnSong==='function')djOnSong(cur);setPlayer(cur.title,artistOf(cur));amRender()}
+function playLib(){const nx=queue[qi];if(cur&&nx&&cur.id!==nx.id&&mode==='lib'&&Date.now()-lastStart<20000)tSong(cur,-.6);cur=nx;if(!cur)return;tSong(cur,1);lastStart=Date.now();rmixAdd(playCtx&&playCtxQ===queue?playCtx:'s:'+cur.id);try{const r=JSON.parse(lsGet('aciel-recent')||'[]').filter(x=>x!==cur.id);r.unshift(cur.id);lsSet('aciel-recent',JSON.stringify(r.slice(0,12)))}catch(e){}mode='lib';tuned='';fxStart(cur);amLoading(true);if(amNeedsUnw(cur)){playUnwrapped(cur)}else if(!cur.src&&!UNW[cur.id]&&amCached.has(cur.id)){amPlayCached(cur)}else{amNoStream();audio.src=cur.src||UNW[cur.id]||(BLOB(cur.asset));
+  audio.play().catch(()=>{amLoading(false);msg('Tap play to start.')});amKeepLater(cur)}document.body.classList.add('isplaying');setTimeout(()=>{try{const n=queue[(qi+1)%queue.length];if(n&&n!==cur)amWarm(n)}catch(e){}},2500);if(cur.vox&&typeof voxStart==='function')voxStart(cur);else if(typeof voxStop==='function')voxStop();if(typeof djOnSong==='function')djOnSong(cur);setPlayer(cur.title,artistOf(cur));amRender()}
 $('pPlay').onclick=()=>{if(mode==='st'&&audio.paused){if(!djBusy)tuneTo(tuned);return}audio.paused?audio.play().catch(()=>{}):audio.pause()};
 $('pNext').onclick=()=>{if(mode==='st'){audio.pause();tuned='';mode='';$('player').classList.remove('on');$('np').hidden=true;if(room)try{room.presence({st:openSt})}catch(e){};renderRadio();return}
   if(queue.length){if(qi===queue.length-1&&cur&&!repeatOn){const more=recsFor(music.filter(m=>m.asset&&catOf(m)===catOf(cur)&&!queue.some(q=>q.id===m.id)),6);if(more.length){queue.push(...more);msg('Playing songs picked for you')}}lastStart=Date.now()-60000;qi=(qi+1)%queue.length;playLib()}};
@@ -3074,13 +3074,54 @@ audio.onplay=()=>{document.body.classList.add('isplaying');try{if($('np').classL
 audio.addEventListener('playing',()=>amLoading(false));audio.addEventListener('error',()=>amLoading(false));
 /* ===== instant play: warm the next song, start fetching on touch, draw the screen after the music starts ===== */
 function amNeedsUnw(s){return !!(s&&!s.src&&s.asset&&!UNW[s.id]&&(s.fmt==='mp3mp4'||(!s.fmt&&!s.vcov&&(s.edited||s.at||0)>=Date.UTC(2026,11,17,15,0)&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document)))}
-const amWarmed={};
-function amWarm(s){if(!s||!s.asset||s.src||amWarmed[s.id])return;amWarmed[s.id]=1;if(amNeedsUnw(s)){unwrapMp3(s).catch(()=>{});return}
-  try{fetch(BLOB(s.asset),{headers:{Range:'bytes=0-262143'},mode:'cors',credentials:'omit'}).then(r=>r.body&&r.body.cancel&&r.body.cancel()).catch(()=>{})}catch(e){}}
+const amWarmed={},AMC='am-songs-v1',AMMAX=40;
+const amCached=new Set((()=>{try{return JSON.parse(lsGet('am-cached')||'[]')}catch(e){return []}})());
+const amSrcOf=s=>BLOB(s.asset);
+const amSlow=()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))}catch(e){return false}};
+function amCSave(){try{lsSet('am-cached',JSON.stringify([...amCached].slice(-AMMAX)))}catch(e){}}
+async function amCacheGet(s){if(!('caches' in window)||!amCached.has(s.id))return null;try{const c=await caches.open(AMC);const r=await c.match(amSrcOf(s));if(!r){amCached.delete(s.id);amCSave();return null}return await r.blob()}catch(e){return null}}
+async function amCachePut(s,blob){if(!('caches' in window)||!blob||blob.size<1000)return;try{const c=await caches.open(AMC);await c.put(amSrcOf(s),new Response(blob,{headers:{'content-type':blob.type||'audio/mpeg'}}));amCached.delete(s.id);amCached.add(s.id);
+  while(amCached.size>AMMAX){const old=[...amCached][0];amCached.delete(old);const o=music.find(m=>m.id===old);if(o)c.delete(amSrcOf(o)).catch(()=>{})}amCSave()}catch(e){}}
+const amFull={};
+function amFetchFull(s){if(amFull[s.id])return amFull[s.id];return amFull[s.id]=(async()=>{const b=await amCacheGet(s);if(b)return b;const r=await fetch(amSrcOf(s),{mode:'cors',credentials:'omit'});if(!r.ok)throw new Error('fetch');const bl=await r.blob();amCachePut(s,bl);return bl})().finally(()=>{setTimeout(()=>{delete amFull[s.id]},1000)})}
+let amObj='';function amSetObj(u){if(amObj&&amObj!==u&&!Object.values(UNW).includes(amObj))try{URL.revokeObjectURL(amObj)}catch(e){}amObj=u}
+function amPlayCached(s){amNoStream();amCacheGet(s).then(b=>{if(!cur||cur.id!==s.id)return;if(!b){audio.src=amSrcOf(s);audio.play().catch(()=>{});return}const u=URL.createObjectURL(b);amSetObj(u);audio.src=u;audio.play().catch(()=>{amLoading(false);msg('Tap play to start.')})})}
+let amKT=0;function amKeepLater(s){clearTimeout(amKT);if(!s||s.src||amSlow())return;amKT=setTimeout(()=>{if(cur&&cur.id===s.id&&!audio.paused)amFetchFull(s).catch(()=>{})},20000)}
+/* next song: get the whole file ready so skipping is instant */
+function amWarm(s){if(!s||!s.asset||s.src||amWarmed[s.id]||amCached.has(s.id)||amSlow())return;amWarmed[s.id]=1;(amNeedsUnw(s)?unwrapMp3(s):amFetchFull(s)).catch(()=>{delete amWarmed[s.id]})}
+/* touch or hover: open the connection and fetch the first bytes */
+const amPeeked={};function amPeek(s){if(!s||!s.asset||s.src||amPeeked[s.id]||amCached.has(s.id))return;amPeeked[s.id]=1;try{fetch(amSrcOf(s),{headers:{Range:'bytes=0-131071'},mode:'cors',credentials:'omit'}).then(r=>r.arrayBuffer()).catch(()=>{})}catch(e){}}
+/* phones that need the MP3 taken out of its MP4 wrapper: stream it, so it starts after the first few seconds of data, not the whole file */
+const amMS=()=>window.ManagedMediaSource||window.MediaSource;
+function amStreamOK(){try{const M=amMS();return !!(M&&M.isTypeSupported&&M.isTypeSupported('audio/mpeg')&&window.ReadableStream)}catch(e){return false}}
+let amStreamTok=0;function amNoStream(){amStreamTok++;try{audio.disableRemotePlayback=false}catch(e){}}
+function amStreamPlay(s){const tok=++amStreamTok,M=amMS(),ms=new M(),url=URL.createObjectURL(ms);let started=false,failed=false;
+  const fall=()=>{if(failed||tok!==amStreamTok)return;failed=true;amNoStream();if(cur&&cur.id===s.id)playUnwrappedFull(s)};
+  if(window.ManagedMediaSource&&M===window.ManagedMediaSource)try{audio.disableRemotePlayback=true}catch(e){}
+  const onPlaying=()=>{started=true;audio.removeEventListener('playing',onPlaying)};audio.addEventListener('playing',onPlaying);
+  setTimeout(()=>{if(!started&&tok===amStreamTok)fall()},6000);
+  ms.addEventListener('sourceopen',async()=>{let sb;try{sb=ms.addSourceBuffer('audio/mpeg');try{sb.mode='sequence'}catch(e){}}catch(e){fall();return}
+    const q=[];let done=false;const pump=()=>{if(tok!==amStreamTok||sb.updating)return;if(q.length){try{sb.appendBuffer(q.shift())}catch(e){fall()}}else if(done&&ms.readyState==='open'){try{ms.endOfStream()}catch(e){}}};sb.addEventListener('updateend',pump);
+    const all=[];let buf=new Uint8Array(0),inMdat=false,left=Infinity,chk=false,pend=[],pendN=0;
+    const push=(b)=>{pend.push(b);pendN+=b.length;if(pendN>=65536||!started){let o=new Uint8Array(pendN),k=0;for(const x of pend){o.set(x,k);k+=x.length}pend=[];pendN=0;q.push(o);pump()}};
+    try{const r=await fetch(amSrcOf(s),{mode:'cors',credentials:'omit'});if(!r.ok||!r.body)throw 0;const rd=r.body.getReader();
+      for(;;){const {value,done:d}=await rd.read();if(tok!==amStreamTok){try{rd.cancel()}catch(e){}return}if(d)break;all.push(value);
+        if(inMdat){if(left<=0)continue;let v=value;if(v.length>left)v=v.subarray(0,left);left-=v.length;push(v);continue}
+        const nb=new Uint8Array(buf.length+value.length);nb.set(buf);nb.set(value,buf.length);buf=nb;
+        for(;;){if(buf.length<16)break;let sz=((buf[0]<<24)>>>0)+(buf[1]<<16)+(buf[2]<<8)+buf[3],hd=8;const t=String.fromCharCode(buf[4],buf[5],buf[6],buf[7]);
+          if(sz===1){sz=((buf[8]<<24>>>0)+(buf[9]<<16)+(buf[10]<<8)+buf[11])*4294967296+((buf[12]<<24>>>0)+(buf[13]<<16)+(buf[14]<<8)+buf[15]);hd=16}
+          if(t==='mdat'){inMdat=true;left=sz===0?Infinity:sz-hd;let v=buf.subarray(hd);if(v.length>left)v=v.subarray(0,left);
+            if(v.length<2||v[0]!==0xFF||(v[1]&0xE0)!==0xE0)throw 0;chk=true;left-=v.length;push(v);buf=new Uint8Array(0);break}
+          if(sz<8)throw 0;if(buf.length<sz)break;buf=buf.slice(sz)}}
+      if(!chk)throw 0;if(pendN){let o=new Uint8Array(pendN),k=0;for(const x of pend){o.set(x,k);k+=x.length}q.push(o)}done=true;pump();
+      amCachePut(s,new Blob(all,{type:'video/mp4'}))}catch(e){fall()}});
+  audio.src=url;audio.play().catch(()=>{});amSetObj(url)}
 let amRT=0;function amRender(){if(amRT)return;amRT=requestAnimationFrame(()=>{amRT=0;try{renderMusic()}catch(e){}try{renderRadio()}catch(e){}})}
 let amLT=0;function amLoading(on){clearTimeout(amLT);if(on){amLT=setTimeout(()=>document.body.classList.add('isloading'),160);amLT2=setTimeout(()=>document.body.classList.remove('isloading'),15000)}else document.body.classList.remove('isloading')}
 var amLT2=0;
-document.addEventListener('pointerdown',e=>{try{let el=e.target.closest('[data-play],button,[role=button]');for(let k=0;el&&k<3;k++,el=el.parentElement){for(const v of Object.values(el.dataset||{})){const sg=v&&music.find(m=>m.id===v);if(sg){amWarm(sg);return}}}}catch(x){}},{capture:true,passive:true});
+const amSongAt=t=>{try{let el=t&&t.closest&&t.closest('[data-play],button,[role=button]');for(let k=0;el&&k<3;k++,el=el.parentElement){for(const v of Object.values(el.dataset||{})){const sg=v&&music.find(m=>m.id===v);if(sg)return sg}}}catch(x){}return null};
+document.addEventListener('pointerdown',e=>{const sg=amSongAt(e.target);if(sg){if(amNeedsUnw(sg)&&!amStreamOK())unwrapMp3(sg).catch(()=>{});else amPeek(sg)}},{capture:true,passive:true});
+let amHT=0;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;clearTimeout(amHT);const sg=amSongAt(e.target);if(sg)amHT=setTimeout(()=>amPeek(sg),120)},{passive:true});
 audio.ontimeupdate=()=>{const pc=audio.duration?audio.currentTime/audio.duration*100:0;$('pBar').style.width=pc+'%';if(!$('np').hidden){$('npSeek').value=pc*10;$('npSeek').style.setProperty('--p',pc+'%');if(!(window.__scrubbing&&window.__scrubbing())){const D=npD();$('npCur').textContent=fmt(audio.currentTime);$('npDur').textContent='-'+fmt(Math.max(0,D-audio.currentTime))}}};
 audio.onloadedmetadata=()=>{if(db&&cur&&!cur.dur&&audio.duration&&isFinite(audio.duration)){const {id,...r}=cur;db.doc('music/'+id).set({...r,dur:Math.round(audio.duration)}).catch(()=>{})}};
 
@@ -3758,13 +3799,14 @@ function guessFromName(n){let k=0,b=String(n||'').replace(/\.[^.]+$/,'');
   return {artist:artist.trim(),title:title,feat:feat.replace(/[\s\-–|.,]+$/,'').trim(),genre}}
 /* ===== MP3 playback: songs stored as MP3-in-MP4 are unpacked back to plain MP3 for iPhone ===== */
 var UNW={},unwTried={},upFmt='';const SILENT='data:audio/mpeg;base64,//NAxAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEWwAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
-async function unwrapMp3(s){if(UNW[s.id])return UNW[s.id];const r=await fetch(BLOB(s.asset));if(!r.ok)throw new Error('fetch');const u=new Uint8Array(await r.arrayBuffer());
+async function unwrapMp3(s){if(UNW[s.id])return UNW[s.id];const u=new Uint8Array(await (await amFetchFull(s)).arrayBuffer());
   let p=0,mdat=null;while(p+8<=u.length){let sz=((u[p]<<24)>>>0)+(u[p+1]<<16)+(u[p+2]<<8)+u[p+3],hd=8;const t=String.fromCharCode(u[p+4],u[p+5],u[p+6],u[p+7]);
     if(sz===1){sz=Number((BigInt(u[p+12])<<24n)|(BigInt(u[p+13])<<16n)|(BigInt(u[p+14])<<8n)|BigInt(u[p+15]))+((u[p+8]<<24>>>0)+(u[p+9]<<16)+(u[p+10]<<8)+u[p+11])*4294967296;hd=16}if(sz===0)sz=u.length-p;
     if(t==='mdat'){mdat=u.subarray(p+hd,p+sz);break}if(sz<8)break;p+=sz}
   if(!mdat||mdat.length<4||mdat[0]!==0xFF||(mdat[1]&0xE0)!==0xE0)throw new Error('not_mp3');
   return UNW[s.id]=URL.createObjectURL(new Blob([mdat],{type:'audio/mpeg'}))}
-function playUnwrapped(s){audio.src=SILENT;audio.play().catch(()=>{});$('npCur')&&($('npCur').textContent='…');
+function playUnwrapped(s){if(!UNW[s.id]&&!amCached.has(s.id)&&amStreamOK()){amStreamPlay(s);return}playUnwrappedFull(s)}
+function playUnwrappedFull(s){audio.src=SILENT;audio.play().catch(()=>{});$('npCur')&&($('npCur').textContent='…');
   unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>{if(!cur||cur.id!==s.id)return;audio.src=BLOB(s.asset);audio.play().catch(()=>msg('This song can’t play on this device.'))})}
 audio.addEventListener('error',()=>{if(mode!=='lib'||!cur||cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id])return;unwTried[cur.id]=1;const s=cur;
   unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>msg('This song can’t play on this device. Try re-uploading it.'))});
