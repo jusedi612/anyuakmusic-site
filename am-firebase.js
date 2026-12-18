@@ -238,6 +238,8 @@
     '#amS .or{display:flex;align-items:center;gap:12px;color:#9a9a9a;font-size:12.5px;margin:6px 0 14px}#amS .or:before,#amS .or:after{content:"";flex:1;height:1px;background:#ececec}' +
     '#amS input{width:100%;height:50px;border-radius:13px;border:1px solid #e0e0e0;background:#f7f7f7;padding:0 15px;font:500 16px Inter,sans-serif;color:#111;margin:0 0 10px;box-sizing:border-box;outline:none}' +
     '#amS input:focus{border-color:#111;background:#fff}' +
+    '#amS .amPhRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}#amS .amPhRow input{margin:0 0 10px}' +
+    '#amS select{height:50px;border-radius:13px;border:1px solid #e0e0e0;background:#f7f7f7;padding:0 10px;font:500 15px Inter,sans-serif;color:#111;max-width:170px}' +
     '#amS .note{min-height:18px;font-size:13.5px;color:#c0392b;margin:2px 0 10px}#amS .note.ok{color:#2e7d32}' +
     '#amS .lnk{background:none;border:0;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}' +
     '#amS .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}' +
@@ -250,6 +252,14 @@
   var P = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
   var E = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>';
   var el = null, conf = null, verifier = null, emailNew = false;
+  // Countries where Anyuak Music can send sign-in texts (must match Firebase's SMS region policy).
+  var CC = [['United States', '1'], ['Canada', '1'], ['Ethiopia', '251'], ['Kenya', '254'], ['South Sudan', '211'], ['Australia', '61'], ['United Kingdom', '44']];
+  function guessCc() {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/Addis_Ababa/.test(tz)) return 2; if (/Nairobi/.test(tz)) return 3; if (/Juba/.test(tz)) return 4;
+    if (/^Australia\//.test(tz)) return 5; if (/London/.test(tz)) return 6;
+    if (/Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz)) return 1; return 0;
+  }
   function $(s) { return el.querySelector(s); }
   function note(t, ok) { var n = el.querySelectorAll('.note'); n.forEach(function (x) { x.textContent = t || ''; x.classList.toggle('ok', !!ok); }); }
   function step(s) { el.dataset.step = s; note(''); var f = el.querySelector('[data-p="' + s + '"] input'); if (f) setTimeout(function () { f.focus(); }, 60); }
@@ -260,13 +270,15 @@
     if (/email-already-in-use/.test(c)) return 'You already have an account with that email. Sign in instead.';
     if (/weak-password/.test(c)) return 'Use at least 6 characters for your password.';
     if (/invalid-email/.test(c)) return 'Enter a valid email address.';
-    if (/invalid-phone/.test(c)) return 'Enter your number with country code, like +1 612 555 0123.';
+    if (/invalid-phone/.test(c)) return 'That number doesn’t look right. Check the country and the number.';
+    if (/operation-not-allowed/.test(c)) return 'Texts can’t be sent to this country yet. Sign in with Google, Facebook or email instead.';
+    if (/captcha|app-credential/.test(c)) return 'We couldn’t check your browser. Refresh the page and try again.';
     if (/invalid-verification-code/.test(c)) return 'That code isn’t right. Check the text and try again.';
     if (/too-many-requests|quota/.test(c)) return 'Too many tries. Wait a little and try again.';
     if (/account-exists-with-different-credential/.test(c)) return 'You signed up another way before. Use that option.';
     if (/network/.test(c)) return 'No connection. Check your internet and try again.';
     if (/popup-blocked|operation-not-supported|web-storage/.test(c)) return 'redirect';
-    return 'Something went wrong. Try again.';
+    return 'Something went wrong (' + (c.replace('auth/', '') || 'unknown') + '). Try again or use another way to sign in.';
   }
   function provider(p) {
     note('');
@@ -303,7 +315,8 @@
         '<div class="row"><button class="lnk" data-a="back">Other ways to sign in</button></div>' +
       '</div>' +
       '<div data-p="phone">' +
-        '<input id="amPh" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 612 555 0123">' +
+        '<div class="amPhRow"><select id="amCc" aria-label="Country code">' + CC.map(function (c) { return '<option value="' + c[1] + '">' + c[0] + ' +' + c[1] + '</option>'; }).join('') + '</select>' +
+        '<input id="amPh" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Phone number"></div>' +
         '<div class="note"></div>' +
         '<button class="pv dk" data-a="phoneGo" id="amPhGo">Text me a code</button>' +
         '<div class="row"><button class="lnk" data-a="back">Other ways to sign in</button></div>' +
@@ -355,7 +368,7 @@
   function phoneGo() {
     var n = $('#amPh').value.replace(/[^\d+]/g, '');
     if (!n) { note('Enter your phone number.'); return; }
-    if (n[0] !== '+') n = (n.length === 10 ? '+1' : '+') + n;
+    if (n[0] !== '+') n = '+' + $('#amCc').value + n.replace(/^0+/, '');
     busy('#amPhGo', true, 'Sending…');
     try { if (!verifier) verifier = new firebase.auth.RecaptchaVerifier('amRc', { size: 'invisible' }); } catch (e) {}
     auth.signInWithPhoneNumber(n, verifier).then(function (c) {
@@ -375,6 +388,7 @@
   function open(why) {
     if (auth.currentUser) return;
     if (!el) build();
+    try { $('#amCc').selectedIndex = guessCc(); } catch (e) {}
     $('#amWhy').textContent = why ? why.replace(/\.$/, '') + '.' : 'Save songs, follow artists, make playlists and upload your music.';
     el.hidden = false; step('home');
     requestAnimationFrame(function () { el.classList.add('on'); });
