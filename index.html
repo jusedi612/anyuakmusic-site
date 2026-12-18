@@ -2730,7 +2730,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
       if(R.pls.length)html+=`<div class="sec-h"><h3>Playlists</h3></div>`+R.pls.map(p=>`<button class="librow" data-pl="${p.k}" data-from="search" data-rs="${esc(raw)}"><span class="lc">${p.cov}</span><span style="min-width:0"><b>${p.name}</b><span class="small">Playlist · ${p.n} song${p.n===1?'':'s'}</span></span><span class="chev">›</span></button>`).join('');
       $('muList').innerHTML=html;return}
     let recent=[];try{recent=JSON.parse(lsGet('aciel-rs')||'[]')}catch(e){}
-    const tile=(k,t,col,icon)=>`<button class="btile${TCOV[k]?' tc':''}" data-pl="${k}" data-from="search" style="background:${col}">${TCOV[k]?`<span class="bt-cv" aria-hidden="true">${tCov(k)}</span><span class="vh">${t}</span>`:`<span class="bart" aria-hidden="true">${BART[k]||''}</span><b>${t}</b>`}</button>`;
+    const tile=(k,t,col,icon)=>`<button class="btile${TCOV[k]?' tc':''}" data-pl="${k}" data-from="search" style="background:${col}">${TCOV[k]?`<span class="bt-cv" aria-hidden="true">${tCov(k)}</span><span class="vh">${t}</span>`:`<span class="bart" aria-hidden="true">${(()=>{try{return BART[k]||''}catch(e){return ''}})()}</span><b>${t}</b>`}</button>`;
     const artists=[...new Map(music.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].slice(0,12);
     $('muList').innerHTML=(recent.length?`<div class="sec-h"><h3>Recent searches</h3><button data-rsclear="1">Clear</button></div><div class="chips" style="flex-wrap:wrap;margin-bottom:24px">`+recent.map(r=>`<button data-rsq="${esc(r)}">${esc(r)}</button>`).join('')+`</div>`:'')
       +`<div class="sec-h"><h3>Browse all</h3></div><div class="btiles">`
