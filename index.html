@@ -99,6 +99,13 @@ html.noir .thm-auto{background:linear-gradient(135deg,#f6f6f6 50%,#0b0a09 50%)!i
 .vol-n{padding:10px 2px 14px!important;font-size:13px!important}
 html.noir .vol-seg{background:#1e1b18!important}html.noir .vol-seg button{color:#b9b2a8!important;background:transparent!important}
 html.noir .vol-seg button[aria-pressed=true]{background:#f1eee9!important;color:#0b0a09!important}
+
+/* ===== instant play feedback: a soft ring while the first notes load ===== */
+@keyframes amSpin{to{transform:rotate(360deg)}}
+body.isloading #pPlay,body.isloading #npPlay{position:relative}
+body.isloading #pPlay::after,body.isloading #npPlay::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:currentColor;border-right-color:currentColor;opacity:.55;animation:amSpin .8s linear infinite;pointer-events:none}
+html.noir body.isloading #npPlay::after{border-top-color:#f1eee9;border-right-color:#f1eee9}
+@media (prefers-reduced-motion:reduce){body.isloading #pPlay::after,body.isloading #npPlay::after{animation-duration:2.4s}}
 </style>
 </head>
 <body>
@@ -3057,13 +3064,23 @@ function tuneTo(id,keepTts){const st=stById(id),n=st&&nowOn(st);if(!n){msg('This
   audio.play().catch(()=>msg('Tap Tune in again to start.'));setPlayer(n.song.title,st.name+' · FM '+freq(id));
   if(room)try{room.presence({st:id})}catch(e){};renderRadio()}
 $('tune').onclick=()=>{if(tuned===openSt&&mode==='st'&&!audio.paused){audio.pause();return}if(djBusy)return;(tts||stVOs(openSt).length)?tuneIn(openSt):(jingle(),tuneTo(openSt))};
-function playLib(){const nx=queue[qi];if(cur&&nx&&cur.id!==nx.id&&mode==='lib'&&Date.now()-lastStart<20000)tSong(cur,-.6);cur=nx;if(!cur)return;tSong(cur,1);lastStart=Date.now();rmixAdd(playCtx&&playCtxQ===queue?playCtx:'s:'+cur.id);try{const r=JSON.parse(lsGet('aciel-recent')||'[]').filter(x=>x!==cur.id);r.unshift(cur.id);lsSet('aciel-recent',JSON.stringify(r.slice(0,12)))}catch(e){}mode='lib';tuned='';fxStart(cur);if(!cur.src&&cur.asset&&!UNW[cur.id]&&(cur.fmt==='mp3mp4'||(!cur.fmt&&!cur.vcov&&(cur.edited||cur.at||0)>=Date.UTC(2026,11,17,15,0)&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document))){playUnwrapped(cur)}else{audio.src=cur.src||UNW[cur.id]||(BLOB(cur.asset));
-  audio.play().catch(()=>msg('Tap play to start.'))}if(cur.vox&&typeof voxStart==='function')voxStart(cur);else if(typeof voxStop==='function')voxStop();if(typeof djOnSong==='function')djOnSong(cur);setPlayer(cur.title,artistOf(cur));renderMusic();renderRadio()}
+function playLib(){const nx=queue[qi];if(cur&&nx&&cur.id!==nx.id&&mode==='lib'&&Date.now()-lastStart<20000)tSong(cur,-.6);cur=nx;if(!cur)return;tSong(cur,1);lastStart=Date.now();rmixAdd(playCtx&&playCtxQ===queue?playCtx:'s:'+cur.id);try{const r=JSON.parse(lsGet('aciel-recent')||'[]').filter(x=>x!==cur.id);r.unshift(cur.id);lsSet('aciel-recent',JSON.stringify(r.slice(0,12)))}catch(e){}mode='lib';tuned='';fxStart(cur);amLoading(true);if(amNeedsUnw(cur)){playUnwrapped(cur)}else{audio.src=cur.src||UNW[cur.id]||(BLOB(cur.asset));
+  audio.play().catch(()=>{amLoading(false);msg('Tap play to start.')})}document.body.classList.add('isplaying');setTimeout(()=>{try{const n=queue[(qi+1)%queue.length];if(n&&n!==cur)amWarm(n)}catch(e){}},5000);if(cur.vox&&typeof voxStart==='function')voxStart(cur);else if(typeof voxStop==='function')voxStop();if(typeof djOnSong==='function')djOnSong(cur);setPlayer(cur.title,artistOf(cur));amRender()}
 $('pPlay').onclick=()=>{if(mode==='st'&&audio.paused){if(!djBusy)tuneTo(tuned);return}audio.paused?audio.play().catch(()=>{}):audio.pause()};
 $('pNext').onclick=()=>{if(mode==='st'){audio.pause();tuned='';mode='';$('player').classList.remove('on');$('np').hidden=true;if(room)try{room.presence({st:openSt})}catch(e){};renderRadio();return}
   if(queue.length){if(qi===queue.length-1&&cur&&!repeatOn){const more=recsFor(music.filter(m=>m.asset&&catOf(m)===catOf(cur)&&!queue.some(q=>q.id===m.id)),6);if(more.length){queue.push(...more);msg('Playing songs picked for you')}}lastStart=Date.now()-60000;qi=(qi+1)%queue.length;playLib()}};
 audio.onended=()=>{if(mode==='lib'&&cur){tSong(cur,1.5);lastStart=0}if(mode==='st')betweenSongs();else if(repeatOn){audio.currentTime=0;audio.play().catch(()=>{})}else $('pNext').click()};
-audio.onplay=()=>{document.body.classList.add('isplaying');try{if($('np').classList.contains('hasvid'))$('npVid').play().catch(()=>{})}catch(e){}if(fx&&fx.ctx.state!=='running')fx.ctx.resume().catch(()=>{});syncNP();renderRadio();renderMusic()};audio.onpause=()=>{document.body.classList.remove('isplaying');try{$('npVid').pause()}catch(e){}syncNP();renderRadio();renderMusic()};
+audio.onplay=()=>{document.body.classList.add('isplaying');try{if($('np').classList.contains('hasvid'))$('npVid').play().catch(()=>{})}catch(e){}if(fx&&fx.ctx.state!=='running')fx.ctx.resume().catch(()=>{});syncNP();amRender()};audio.onpause=()=>{if(document.body.classList.contains('isloading'))return;document.body.classList.remove('isplaying');try{$('npVid').pause()}catch(e){}syncNP();amRender()};
+audio.addEventListener('playing',()=>amLoading(false));audio.addEventListener('error',()=>amLoading(false));
+/* ===== instant play: warm the next song, start fetching on touch, draw the screen after the music starts ===== */
+function amNeedsUnw(s){return !!(s&&!s.src&&s.asset&&!UNW[s.id]&&(s.fmt==='mp3mp4'||(!s.fmt&&!s.vcov&&(s.edited||s.at||0)>=Date.UTC(2026,11,17,15,0)&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document)))}
+const amWarmed={};
+function amWarm(s){if(!s||!s.asset||s.src||amWarmed[s.id])return;amWarmed[s.id]=1;if(amNeedsUnw(s)){unwrapMp3(s).catch(()=>{});return}
+  try{fetch(BLOB(s.asset),{headers:{Range:'bytes=0-262143'},mode:'cors',credentials:'omit'}).then(r=>r.body&&r.body.cancel&&r.body.cancel()).catch(()=>{})}catch(e){}}
+let amRT=0;function amRender(){if(amRT)return;amRT=requestAnimationFrame(()=>{amRT=0;try{renderMusic()}catch(e){}try{renderRadio()}catch(e){}})}
+let amLT=0;function amLoading(on){clearTimeout(amLT);if(on){amLT=setTimeout(()=>document.body.classList.add('isloading'),160);amLT2=setTimeout(()=>document.body.classList.remove('isloading'),15000)}else document.body.classList.remove('isloading')}
+var amLT2=0;
+document.addEventListener('pointerdown',e=>{try{let el=e.target.closest('[data-play],button,[role=button]');for(let k=0;el&&k<3;k++,el=el.parentElement){for(const v of Object.values(el.dataset||{})){const sg=v&&music.find(m=>m.id===v);if(sg){amWarm(sg);return}}}}catch(x){}},{capture:true,passive:true});
 audio.ontimeupdate=()=>{const pc=audio.duration?audio.currentTime/audio.duration*100:0;$('pBar').style.width=pc+'%';if(!$('np').hidden){$('npSeek').value=pc*10;$('npSeek').style.setProperty('--p',pc+'%');if(!(window.__scrubbing&&window.__scrubbing())){const D=npD();$('npCur').textContent=fmt(audio.currentTime);$('npDur').textContent='-'+fmt(Math.max(0,D-audio.currentTime))}}};
 audio.onloadedmetadata=()=>{if(db&&cur&&!cur.dur&&audio.duration&&isFinite(audio.duration)){const {id,...r}=cur;db.doc('music/'+id).set({...r,dur:Math.round(audio.duration)}).catch(()=>{})}};
 
