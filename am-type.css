@@ -1,5 +1,6 @@
 /* ===== Type system: clean editorial sans (Inter) + condensed uppercase display (Barlow Condensed) ===== */
-html body, html body button, html body input, html body textarea, html body select{font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif}
+html body, html body *{font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif!important}
+html body .tabbar #nav a, html body .chip, html body .chips button, html body .seg button{letter-spacing:0!important}
 html body{font-weight:400;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 
 /* display: headings, page titles, now playing, chart and playlist covers */
