@@ -33,25 +33,31 @@
   .tabbar #nav a[aria-current=page] { background: #fff; color: #111 !important; box-shadow: 0 1px 2px #0000000d, 0 0 0 1px #0000000a; }
   .tabbar .badge { position: static !important; margin-left: auto; }
 
-  .am-side-brand {
-    display: flex; align-items: center; gap: 11px; padding: 0 8px; text-decoration: none; color: #111;
+  .tabbar a.am-side-brand {
+    display: flex !important; justify-items: initial; font-size: 19px !important; text-transform: none !important; position: static !important; align-items: center; gap: 11px; padding: 0 8px; text-decoration: none; color: #111;
     font: 700 19px/1 Jost, Inter, system-ui, sans-serif; letter-spacing: -.01em;
   }
-  .am-side-brand svg { width: 34px; height: 34px; flex: none; }
+  .tabbar a.am-side-brand span { position: static !important; inset: auto !important; }
+  .tabbar a.am-side-brand svg { width: 34px; height: 34px; flex: none; }
   .am-side-cta {
-    display: block; margin: 4px 0 0; padding: 18px; border-radius: 16px; background: #111; color: #fff;
+    display: block; margin: 4px 0 0; padding: 18px; border-radius: 16px; background: #111; color: #fff !important;
     font-family: Inter, system-ui, sans-serif;
   }
+  .tabbar .am-side-cta b { color: #fff !important; }
   .am-side-cta[hidden] { display: none; }
-  .am-side-cta b { display: block; font: 600 16px/1.25 Jost, Inter, sans-serif; margin-bottom: 6px; }
+  .tabbar .am-side-cta b { display: block; font: 600 16px/1.25 Jost, Inter, sans-serif; margin-bottom: 6px; }
   .am-side-cta p { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: #bdbdbd; }
   .am-side-cta button {
     height: 38px; padding: 0 18px; border-radius: 19px; border: 0; background: #fff; color: #111;
     font: 600 14px Inter, sans-serif; cursor: pointer;
   }
   .am-side-foot { display: block; margin-top: auto; padding: 0 8px; font: 12.5px/1.9 Inter, system-ui, sans-serif; color: #9a9a9a; }
-  .am-side-foot a { color: #7a7a7a; text-decoration: none; margin-right: 12px; }
-  .am-side-foot a:hover { color: #111; }
+  .tabbar .am-side-foot a {
+    display: inline !important; padding: 0 !important; position: static !important;
+    font: 500 12.5px/1.9 Inter, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important;
+    color: #7a7a7a !important; text-decoration: none; margin-right: 12px;
+  }
+  .tabbar .am-side-foot a:hover { color: #111 !important; }
 
   /* ---------- page ---------- */
   main.wrap, main {
@@ -78,6 +84,16 @@
 
   /* search: browse tiles in a wide grid */
   .btiles, .browse, .bgrid, .cgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px !important; }
+
+  .btiles .btile { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 16 / 10 !important; height: auto !important; min-height: 0 !important; }
+  .btiles .btile:hover { transform: translateY(-2px); }
+
+  /* signed-out pages: a proper welcome instead of a small grey box */
+  .empty:has(.am-sign) {
+    max-width: 460px; margin: 80px auto !important; padding: 44px 36px !important; border-radius: 24px !important;
+    background: #fff !important; box-shadow: 0 0 0 1px #0000000a, 0 12px 40px #0000000d; text-align: center;
+    font: 400 16px/1.5 Inter, system-ui, sans-serif !important; color: #555 !important;
+  }
 
   /* song lists breathe */
   .srow { padding: 10px 12px !important; }
