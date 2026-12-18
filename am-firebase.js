@@ -391,7 +391,8 @@
     try { $('#amCc').selectedIndex = guessCc(); } catch (e) {}
     $('#amWhy').textContent = why ? why.replace(/\.$/, '') + '.' : 'Save songs, follow artists, make playlists and upload your music.';
     el.hidden = false; step('home');
-    requestAnimationFrame(function () { el.classList.add('on'); });
+    var on = function () { el.classList.add('on'); };
+    requestAnimationFrame(on); setTimeout(on, 60);
   }
   function close() { if (!el) return; el.classList.remove('on'); setTimeout(function () { el.hidden = true; }, 220); }
   window.AMSignIn = open;
