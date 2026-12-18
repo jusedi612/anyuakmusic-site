@@ -34,17 +34,22 @@
     if (id.indexOf('/') > -1) return 'https://firebasestorage.googleapis.com/v0/b/' + BUCKET + '/o/' + encodeURIComponent(id) + '?alt=media';
     return '/media/' + id + (LEGACY[id] ? '.' + LEGACY[id] : '');
   };
-  var TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
+  var TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', flac: 'audio/flac', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', '3gp': 'video/3gpp',
     jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', heic: 'image/heic' };
   var assets = {
     upload: function (file, opt) {
       var u = auth.currentUser;
       if (!u) return Promise.reject(new Error('signed_out'));
       var ext = ((file && file.name || '').split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'bin';
-      var type = (opt && opt.type) || file.type || TYPES[ext] || 'application/octet-stream';
+      var ft = /^(audio|video|image)\//.test(file.type || '') ? file.type : '';
+      var type = (opt && opt.type) || ft || TYPES[ext] || 'application/octet-stream';
       var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       var path = 'users/' + u.uid + '/' + id + '.' + ext;
-      return store.ref(path).put(file, { contentType: type, cacheControl: 'public,max-age=31536000' }).then(function () { return { id: path }; });
+      var task = store.ref(path).put(file, { contentType: type, cacheControl: 'public,max-age=31536000' });
+      if (opt && typeof opt.onProgress === 'function') {
+        task.on('state_changed', function (snap) { try { if (snap.totalBytes) opt.onProgress(snap.bytesTransferred / snap.totalBytes); } catch (e) {} });
+      }
+      return task.then(function () { return { id: path }; });
     }
   };
 

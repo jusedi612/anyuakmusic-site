@@ -21,7 +21,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="/am-firebase.js?v=c26e6269"></script>
+<script src="/am-firebase.js?v=61c65054"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -494,7 +494,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
         <div class="up-lbl">Type</div>
         <div class="seg kind" id="muSeg"><button type="button" data-c="music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Trending Songs</button><button type="button" data-c="gospel" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Gospel</button><button type="button" data-c="comedy" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.2c1 1.6 2.3 2.4 4 2.4s3-.8 4-2.4"/><path d="M8.6 9.6h.01M15.4 9.6h.01" stroke-width="2.6"/></svg>Comedy</button><button type="button" data-c="podcast" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Podcast</button></div>
         <div class="up-lbl">Audio</div>
-        <label class="up-file"><span class="up-fic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="up-fname" id="muFileName">Choose audio file<span class="small">MP3, M4A or video · up to 32 MB</span></span><svg class="up-chev2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input id="muFile" type="file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,.mp3,.m4a,.aac,video/mp4,video/webm" hidden></label>
+        <label class="up-file"><span class="up-fic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="up-fname" id="muFileName">Choose audio file<span class="small">MP3, M4A, WAV or music video</span></span><svg class="up-chev2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input id="muFile" type="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.mp4,.m4v,.mov" hidden></label>
         <div class="mx-card" id="muMx" hidden></div>
         <details class="up-link"><summary>Or add a link instead</summary><input id="muLink" class="up-in" placeholder="https://… (plays outside the app)" maxlength="400"></details>
         </div>
@@ -2205,7 +2205,7 @@ button.flag.heat,button.flag.glory,.flagrow button.flag{background:#fff!importan
   <div class="pls-body se-body">
     <div class="up-group"><label class="up-row"><span>Title</span><input id="seTitle" maxlength="120" autocomplete="off" placeholder="Song title"></label><label class="up-row"><span>Artist</span><input id="seArtist" maxlength="120" autocomplete="off" placeholder="Your name"></label></div>
     <div class="up-lbl">Song file</div>
-    <div class="up-group"><div class="up-row se-file"><span class="se-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="se-fm"><b id="seFName">Current file</b><small id="seFMeta"></small></span><label class="se-rep" for="seFile">Replace</label></div><input type="file" id="seFile" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,.mp3,.m4a,.aac,video/mp4,video/webm" hidden></div>
+    <div class="up-group"><div class="up-row se-file"><span class="se-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="se-fm"><b id="seFName">Current file</b><small id="seFMeta"></small></span><label class="se-rep" for="seFile">Replace</label></div><input type="file" id="seFile" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.mp4,.m4v,.mov" hidden></div>
     <div class="up-lbl">Credits</div>
     <div class="up-group"><label class="up-row"><span>Featuring</span><input id="seFeat" maxlength="120" autocomplete="off" placeholder="Add artist"></label><label class="up-row"><span>Producer</span><input id="seProd" maxlength="120" autocomplete="off" placeholder="Add name"></label><label class="up-row"><span>Sound engineer</span><input id="seEng" maxlength="120" autocomplete="off" placeholder="Add name"></label></div>
     <div class="up-lbl">Details</div>
@@ -2229,7 +2229,7 @@ button.flag.heat,button.flag.glory,.flagrow button.flag{background:#fff!importan
     <div class="up-lbl">Tracklist <span class="up-opt" id="alCount"></span></div>
     <div class="al-list2" id="alList"></div>
     <div class="al-add"><label class="al-addb" for="alFiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add songs</label><button type="button" class="al-addb ghost" data-alpick="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/></svg>From your uploads</button></div>
-    <input type="file" id="alFiles" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,.mp3,.m4a,.aac,video/mp4,video/webm" multiple hidden>
+    <input type="file" id="alFiles" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.mp4,.m4v,.mov" multiple hidden>
     <input type="file" id="alTrCov" accept="image/*" hidden>
     <div class="up-group al-pick" id="alPick" hidden></div>
     <button type="button" class="al-del" id="alDel" hidden>Delete release</button>
@@ -3005,10 +3005,11 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const put=(path,data)=>db.doc(path).set({...data,by:me,at:Date.now()});
 const need=()=>{if(!db||!me){AMSignIn('Sign in to take part.');return false}return true};
 async function save(path,data,form){try{await put(path,data);if(form){$(form).reset();$(form).classList.remove('open')}return true}
-  catch(err){msg('Could not save. Ask the app owner for “can contribute” access.');return false}}
+  catch(err){const c=String(err&&(err.code||err.message)||'');msg(/permission/.test(c)?'Couldn’t save — sign out and back in, then try again.':'Couldn’t save'+(c?' ('+c+')':'')+'. Check your connection and try again.');return false}}
 const fileDur=f=>new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';
   a.onloadedmetadata=()=>{res(isFinite(a.duration)?Math.round(a.duration):0);URL.revokeObjectURL(u)};a.onerror=()=>res(0);setTimeout(()=>res(0),8000);a.src=u});
-$('muFile').onchange=()=>{const f=$('muFile').files[0];$('muFileName').innerHTML=f?esc(f.name)+'<span class="small">'+(f.size/1048576).toFixed(1)+' MB · ready</span>':'Choose audio file<span class="small">MP3, M4A or video · up to 32 MB</span>';muMx=null;if(f)mxRun(f,'muMx',r=>{muMx=r});else{$('muMx').hidden=true}if(f&&!$('muTitle').value){const g=guessFromName(f.name);$('muTitle').value=g.title;if(g.artist&&!$('muArtist').value)$('muArtist').value=g.artist}};
+$('muFile').onchange=()=>{const f=$('muFile').files[0];$('muFileName').innerHTML=f?esc(f.name)+'<span class="small">'+(f.size/1048576).toFixed(1)+' MB · ready</span>':'Choose audio file<span class="small">MP3, M4A, WAV or music video</span>';muMx=null;if(f)mxRun(f,'muMx',r=>{muMx=r});else{$('muMx').hidden=true}if(f){const g=guessFromName(f.name),A=window.__muAuto||{};[['muTitle','title'],['muArtist','artist'],['muFeat','feat'],['muGenre','genre']].forEach(([el,k])=>{const v=$(el).value;if(!v||v===A[k])$(el).value=g[k]||''});window.__muAuto=g;if(!$('muTitle').value){$('muNote').textContent='Add the song’s title.';try{$('muTitle').focus()}catch(e){}}else $('muNote').textContent=''}};
+$('muTitle').addEventListener('input',()=>{const n=$('muNote');if(/^Add (the song’s|a song) title\.$/.test(n.textContent))n.textContent=''});
 $('libQ').oninput=()=>{cancelAnimationFrame(qRaf);qRaf=requestAnimationFrame(()=>{renderMusic();const l=$('libQ');if(document.activeElement!==l)l.focus()})};let qRaf=0;
 $('libQ').onkeydown=e=>{if(e.key==='Enter'){saveRS($('libQ').value);$('libQ').blur()}};
 $('qClear').onclick=()=>{$('libQ').value='';renderMusic();$('libQ').focus()};
@@ -3061,18 +3062,19 @@ $('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return
   if(!$('muTitle').value.trim()){$('muNote').textContent='Add a song title.';$('muTitle').focus();return}
   {const bl=nameTaken($('muArtist').value.trim()||nm(me));if(bl){$('muNote').textContent=bl;$('muArtist').focus();return}}
   if(!f&&!safeUrl(link)){$('muNote').textContent='Choose an audio file, or paste an https:// link.';return}
-  if(f&&f.size>32*1048576){$('muNote').textContent='That file is over 32 MB. Choose a smaller one.';return}
-  if(f&&(/\.(wav|flac|ogg|aiff?)$/i.test(f.name)||/audio\/(wav|x-wav|flac|ogg|aiff)/.test(f.type))){$('muNote').textContent='Use an MP3 or M4A file — WAV, FLAC and OGG aren’t supported yet.';return}
+  if(upTooBig(f)){$('muNote').textContent=UPBIG;return}
+  if(f&&upBadType(f)){$('muNote').textContent=UPBAD;return}
   let asset='',dur=0;if(f){if(!assets){$('muNote').textContent='Uploading isn’t available for your access — paste a link instead.';return}
     $('muSave').disabled=true;dur=await fileDur(f);$('muNote').textContent='Uploading '+(f.size/1048576).toFixed(1)+' MB…';$('muSave').textContent='Uploading…';
     upFmt='';try{let up=f,opt;const isMp3=/\.mp3$/i.test(f.name)||/audio\/(mpeg|mp3)/.test(f.type),isM4a=/\.(m4a|aac|mp4a)$/i.test(f.name)||/audio\/(mp4|x-m4a|aac)/.test(f.type);
       if(isMp3){upFmt='mp3mp4';$('muNote').textContent='Preparing your MP3…';const r=mp3ToMp4(await f.arrayBuffer());up=new File([r.bytes],f.name.replace(/\.mp3$/i,'')+'.mp4',{type:'video/mp4'});if(!dur)dur=Math.round(r.duration);$('muNote').textContent='Uploading '+(up.size/1048576).toFixed(1)+' MB…'}
       else if(isM4a){opt={type:'video/mp4'}}
-      asset=(await assets.upload(up,opt)).id;$('muNote').textContent=''}catch(err){if(err&&err.message==='not_mp3'){$('muNote').textContent='That MP3 couldn’t be read. Try exporting it again, or use M4A.';$('muSave').disabled=false;$('muSave').textContent='Upload';return}const c=err&&err.code;$('muNote').textContent=c==='unsupported_type'?(err.message||'This file type can’t be stored.'):c==='too_large'?'That file is over 32 MB. Choose a smaller one.':c==='quota_or_state'?'The app’s storage is full right now.':c==='rate_limited'?'Too many uploads at once — wait a moment and try again.':c==='store_unavailable'?'Storage is busy — try again in a moment.':'Upload didn’t go through. Check your connection and try again.';$('muSave').disabled=false;$('muSave').textContent='Upload';return}}
+      const upSz=(up.size/1048576).toFixed(1);opt={...(opt||{}),onProgress:p=>{const q=Math.round(p*100);$('muNote').textContent='Uploading '+upSz+' MB · '+q+'% · keep this screen open';$('muSave').textContent=q<100?'Uploading '+q+'%':'Finishing…'}};
+      try{asset=(await assets.upload(up,opt)).id}catch(e1){if(/signed_out|unauthorized|quota|canceled/.test(String(e1&&(e1.code||e1.message))))throw e1;$('muNote').textContent='Connection hiccup — trying again…';await new Promise(r=>setTimeout(r,1500));asset=(await assets.upload(up,opt)).id}$('muNote').textContent=''}catch(err){if(err&&err.message==='not_mp3'){$('muNote').textContent='That MP3 couldn’t be read. Try exporting it again, or use M4A.';$('muSave').disabled=false;$('muSave').textContent='Upload';return}const c=err&&err.code;$('muNote').textContent=c==='unsupported_type'?(err.message||'This file type can’t be stored.'):c==='too_large'?UPBIG:c==='quota_or_state'?'The app’s storage is full right now.':c==='rate_limited'?'Too many uploads at once — wait a moment and try again.':c==='store_unavailable'?'Storage is busy — try again in a moment.':upErr(err);$('muSave').disabled=false;$('muSave').textContent='Upload';return}}
   let art='';const vfile=covMode==='video'?$('muVid').files[0]:null;const af=vfile?await vcPoster():muArtBlob?new File([muArtBlob],'cover.jpg',{type:'image/jpeg'}):crop?(await cropBlob()||$('muArt').files[0]):$('muArt').files[0];let af2=af;if(!af2&&f&&/^video\//.test(f.type)){$('muNote').textContent='Making a cover from your video…';af2=await frameCover(f)}
   let covFail=false;if(af2&&assets){$('muNote').textContent='Uploading cover…';try{art=(await assets.upload(af2)).id}catch(e){try{await new Promise(r=>setTimeout(r,900));art=(await assets.upload(af2)).id}catch(e2){covFail=true}}$('muNote').textContent=''}
   let vcov='';const vf=vfile;if(vf&&assets){$('muNote').textContent='Uploading video cover…';try{vcov=(await assets.upload(vf)).id}catch(e){}$('muNote').textContent=''}
-  $('muSave').disabled=true;$('muSave').textContent='Posting…';const cat=muCat;const okS=await save('music/'+newId(),{cat,title:$('muTitle').value.trim(),artist:$('muArtist').value.trim(),feat:$('muFeat').value.trim(),genre:$('muGenre').value.trim(),explicit:$('muExp').checked,lyrics:$('muLyr').value.trim(),...(upFmt?{fmt:upFmt}:{}),...(relLater('#muForm')?{releaseAt:relLater('#muForm')}:{}),...(muMx?{mx:muMx}:{}),prod:$('muProd').value.trim(),eng:$('muEng').value.trim(),asset,dur,art,vcov,...(vcov?{vcovStart:+vc.start.toFixed(1),vcovLen:vc.len,vcovPos:Math.round(vc.pos)}:{}),link:asset?'':link},'muForm');$('muSave').disabled=false;$('muSave').textContent='Upload';$('muNote').textContent='';if(okS){if(libCat!=='all'){libCat=cat;setSeg('libSeg',cat)}$('muFile').onchange();$('muArt').onchange();renderMusic();{const ra=relLater('#muForm');relReset('#muForm');msg(ra?'Scheduled · goes live '+relWhen(ra).replace(/^Scheduled · /,''):covFail?'Your song is live — the cover didn’t upload. Add it from the song’s ⋯ menu.':'Your song is live')}}else $('muNote').textContent='Could not post. Check your connection and try again.'};
+  $('muSave').disabled=true;$('muSave').textContent='Posting…';const cat=muCat;const okS=await save('music/'+newId(),{cat,title:cleanTitle($('muTitle').value.trim()),artist:$('muArtist').value.trim().replace(/\s+(?:ft\.?|feat\.?|featuring)\s+.+$/i,''),feat:$('muFeat').value.trim()||((($('muArtist').value.trim().match(/\s+(?:ft\.?|feat\.?|featuring)\s+(.+)$/i))||[])[1]||''),genre:$('muGenre').value.trim(),explicit:$('muExp').checked,lyrics:$('muLyr').value.trim(),...(upFmt?{fmt:upFmt}:{}),...(relLater('#muForm')?{releaseAt:relLater('#muForm')}:{}),...(muMx?{mx:muMx}:{}),prod:$('muProd').value.trim(),eng:$('muEng').value.trim(),asset,dur,art,vcov,...(vcov?{vcovStart:+vc.start.toFixed(1),vcovLen:vc.len,vcovPos:Math.round(vc.pos)}:{}),link:asset?'':link},'muForm');$('muSave').disabled=false;$('muSave').textContent='Upload';$('muNote').textContent='';if(okS){if(libCat!=='all'){libCat=cat;setSeg('libSeg',cat)}$('muFile').onchange();$('muArt').onchange();renderMusic();{const ra=relLater('#muForm');relReset('#muForm');msg(ra?'Scheduled · goes live '+relWhen(ra).replace(/^Scheduled · /,''):covFail?'Your song is live — the cover didn’t upload. Add it from the song’s ⋯ menu.':'Your song is live')}}else $('muNote').textContent='Could not post. Check your connection and try again.'};
 $('stForm').onsubmit=async e=>{e.preventDefault();const id=newId();if(await save('stations/'+id,{name:$('stName').value.trim(),cat:stCat,desc:$('stDesc').value.trim(),songs:[],url:''},'stForm'))location.hash='st-'+id};
 $('ownSave').onclick=async()=>{const st=stById(openSt);if(!st||st.main)return;const u=$('ownUrl').value.trim();if(u&&!safeUrl(u)){msg('The live link must start with https://');return}
   const songs=[...$('ownPick').querySelectorAll('input:checked')].map(i=>i.value).filter(i=>{const m=music.find(x=>x.id===i);return m&&catOf(m)===st.cat});
@@ -3239,7 +3241,7 @@ $('onbQ').addEventListener('input',onbRenderA);
 setTimeout(()=>{try{if(me&&!lsGet('aciel-onb')&&music.length&&!location.hash.startsWith('#setup'))openOnb(false)}catch(e){}},900);
 /* a cover frame from a song video, when the artist adds no cover */
 function frameCover(file){return new Promise(res=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;let done=false;const fin=b=>{if(done)return;done=true;URL.revokeObjectURL(u);res(b)};
-  setTimeout(()=>fin(null),8000);v.onloadedmetadata=()=>{try{v.currentTime=Math.min(1.5,(v.duration||2)*.2)}catch(e){fin(null)}};
+  setTimeout(()=>fin(null),8000);v.onloadedmetadata=()=>{try{v.currentTime=Math.min(9,(v.duration||2)*.25)}catch(e){fin(null)}};
   v.onseeked=()=>{try{const N=1000,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),vw=v.videoWidth,vh=v.videoHeight;if(!vw)return fin(null);const s=Math.min(vw,vh);g.drawImage(v,(vw-s)/2,(vh-s)/2,s,s,0,0,N,N);c.toBlob(b=>fin(b?new File([b],'cover.jpg',{type:'image/jpeg'}):null),'image/jpeg',.9)}catch(e){fin(null)}};v.onerror=()=>fin(null)})}
 /* MP3 -> MP4 (no re-encode): wraps the MP3 frames in an MP4 file */
 function mp3ToMp4(buf){const u=new Uint8Array(buf);let p=0;
@@ -3294,11 +3296,11 @@ function openSongEd(id){const s=music.find(m=>m.id===id);if(!s||s.demo||!mine(s)
   seCat=catOf(s);document.querySelectorAll('[data-secat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.secat===seCat));$('seNote').textContent='';openTrackMenu='';
   $('songEd').hidden=false;document.body.classList.add('pled')}
 function closeSongEd(){$('songEd').hidden=true;document.body.classList.remove('pled');renderMusic()}
-$('seFile').onchange=()=>{const f=$('seFile').files[0];$('seFile').value='';if(!f)return;if(/\.(wav|flac|ogg|aiff?)$/i.test(f.name)){$('seNote').textContent='Use an MP3 or M4A file.';return}seNewFile=f;$('seFName').textContent=f.name;$('seFMeta').textContent=(f.size/1048576).toFixed(1)+' MB · replaces the current file when you tap Save';$('seNote').textContent=''};
+$('seFile').onchange=()=>{const f=$('seFile').files[0];$('seFile').value='';if(!f)return;if(upBadType(f)){$('seNote').textContent=UPBAD;return}seNewFile=f;$('seFName').textContent=f.name;$('seFMeta').textContent=(f.size/1048576).toFixed(1)+' MB · replaces the current file when you tap Save';$('seNote').textContent=''};
 $('seX').onclick=closeSongEd;$('songEd').onclick=e=>{if(e.target.id==='songEd')closeSongEd()};
 $('seSave').onclick=async()=>{const s=music.find(m=>m.id===seId);if(!s)return closeSongEd();const t=$('seTitle').value.trim();if(!t){$('seNote').textContent='Add a song title.';$('seTitle').focus();return}{const bl=nameTaken($('seArtist').value.trim()||nm(s.by));if(bl){$('seNote').textContent=bl;$('seArtist').focus();return}}
   const b=$('seSave');b.disabled=true;const {id,...r}=s;let fileUpd={};
-  if(seNewFile){const f=seNewFile;if(f.size>32*1048576){$('seNote').textContent='That file is over 32 MB.';b.disabled=false;return}if(!assets){$('seNote').textContent='Uploading isn’t available for your access.';b.disabled=false;return}
+  if(seNewFile){const f=seNewFile;if(upTooBig(f)){$('seNote').textContent=UPBIG;b.disabled=false;return}if(!assets){$('seNote').textContent='Uploading isn’t available for your access.';b.disabled=false;return}
     try{let up=f,opt,dur=await fileDur(f);const isMp3=/\.mp3$/i.test(f.name)||/audio\/(mpeg|mp3)/.test(f.type),isM4a=/\.(m4a|aac)$/i.test(f.name)||/audio\/(mp4|x-m4a|aac)/.test(f.type);
       let fmt='';if(isMp3){fmt='mp3mp4';$('seNote').textContent='Preparing your MP3…';const cv=mp3ToMp4(await f.arrayBuffer());up=new File([cv.bytes],'song.mp4',{type:'video/mp4'});if(!dur)dur=Math.round(cv.duration)}else if(isM4a)opt={type:'video/mp4'};
       $('seNote').textContent='Uploading '+(up.size/1048576).toFixed(1)+' MB…';const a=(await assets.upload(up,opt)).id;let mxr=null;try{$('seNote').textContent='Studio check…';mxr=await mxAnalyze(f)}catch(e){}fileUpd={asset:a,dur:dur||s.dur||0,fmt,...(mxr?{mx:mxr}:{})}}
@@ -3315,7 +3317,7 @@ function bqC(type,f,sr,q,gdb){const A=Math.pow(10,(gdb||0)/40),w=2*Math.PI*f/sr,
   return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0]}
 function bqRun(x,c){const y=new Float32Array(x.length);let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){const v=x[i],o=c[0]*v+c[1]*x1+c[2]*x2-c[3]*y1-c[4]*y2;x2=x1;x1=v;y2=y1;y1=o;y[i]=o}return y}
 const ms2=(x)=>{let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];return s/Math.max(1,x.length)};
-async function mxAnalyze(file){const SR=22050,ab=await file.arrayBuffer();const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)throw new Error('no_ctx');
+async function mxAnalyze(file){if(matchMedia('(pointer:coarse)').matches){const d=await fileDur(file);if(d>420||(!d&&file.size>40*1048576))throw new Error('too_long_here')}const SR=22050,ab=await file.arrayBuffer();const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)throw new Error('no_ctx');
   const oc=new C(1,1,SR);const buf=await new Promise((res,rej)=>{const p=oc.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});
   const n=buf.length,chs=Math.min(2,buf.numberOfChannels),L=buf.getChannelData(0),Rr=chs>1?buf.getChannelData(1):L;
   const mono=new Float32Array(n);let peak=0,clip=0;for(let i=0;i<n;i++){const a=L[i],b=Rr[i];mono[i]=(a+b)/2;const m=Math.max(Math.abs(a),Math.abs(b));if(m>peak)peak=m;if(m>.995)clip++}
@@ -3401,7 +3403,7 @@ function openAlEd(id){if(!need())return;const a=albums.find(x=>x.id===id)||album
   document.querySelectorAll('[data-altype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.altype===alType));document.querySelectorAll('[data-alcat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.alcat===alCat));
   relLoad('#alEd',a&&a.releaseAt);alRenderList();alPrev();$('alEd').hidden=false;document.body.classList.add('pled');$('alEd').querySelector('.pls-card').scrollTop=0}
 function closeAlEd(){$('alEd').hidden=true;document.body.classList.remove('pled');alTr.forEach(t=>{if(t.covUrl)URL.revokeObjectURL(t.covUrl)})}
-$('alFiles').onchange=()=>{const fs=[...$('alFiles').files];$('alFiles').value='';fs.forEach(f=>{if(/\.(wav|flac|ogg|aiff?)$/i.test(f.name)){msg('Skipped '+f.name+' — use MP3 or M4A');return}const g=guessFromName(f.name);alTr.push({file:f,title:g.title,feat:'',explicit:false});if(g.artist&&!$('alArtist').value)$('alArtist').value=g.artist});alRenderList();
+$('alFiles').onchange=()=>{const fs=[...$('alFiles').files];$('alFiles').value='';fs.forEach(f=>{if(upBadType(f)){msg('Skipped '+f.name+' — '+UPBAD);return}const g=guessFromName(f.name);alTr.push({file:f,title:g.title,feat:g.feat||'',explicit:false});if(g.artist&&!$('alArtist').value)$('alArtist').value=g.artist});alRenderList();
   if(fs.length)setTimeout(()=>{const L=$('alList').lastElementChild;L&&L.scrollIntoView({block:'nearest',behavior:'smooth'})},50)};
 $('alList').addEventListener('input',e=>{const t=e.target;if(t.dataset.altitle!=null)alTr[+t.dataset.altitle].title=t.value;if(t.dataset.alfeat!=null)alTr[+t.dataset.alfeat].feat=t.value});
 $('alList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -3416,7 +3418,7 @@ $('alCovFile').onchange=async()=>{const f=$('alCovFile').files[0];$('alCovFile')
 $('alSave').onclick=async()=>{const t=$('alTitle').value.trim(),note=$('alNote');if(!t){note.textContent='Give your release a title.';$('alTitle').focus();return}if(!alTr.length){note.textContent='Add at least one track.';return}
   if(alType==='Single'&&alTr.length>3){note.textContent='A single has 1–3 tracks. Choose EP or Album for more.';return}
   const miss=alTr.findIndex(x=>!x.up&&!String(x.title||'').trim());if(miss>-1){note.textContent='Track '+(miss+1)+' needs a title.';return}
-  const big=alTr.findIndex(x=>x.file&&x.file.size>32*1048576);if(big>-1){note.textContent='Track '+(big+1)+' is over 32 MB.';return}
+  const big=alTr.findIndex(x=>x.file&&upTooBig(x.file));if(big>-1){note.textContent='Track '+(big+1)+' is too big. '+UPBIG;return}
   if(alTr.some(x=>x.file)&&!assets){note.textContent='Uploading isn’t available for your access.';return}
   const b=$('alSave');b.disabled=true;const old=albums.find(x=>x.id===alId)||albumsRaw.find(x=>x.id===alId)||{};let cov=old.cover||'';
   try{if(alBlob){note.textContent='Uploading release cover…';cov=(await assets.upload(new File([alBlob],'release.jpg',{type:'image/jpeg'}))).id}
@@ -3634,11 +3636,33 @@ function cleanTitle(t){let s=String(t||'');const o=s;
   s=s.replace(/\.(mp3|m4a|mp4|wav|aac|webm)$/i,'')
      .replace(/[\(\[]\s*(\d{3,4}p|\d{2,3}\s?k(bps)?|hd|hq|4k|official( music)? (video|audio)|lyrics?( video)?|audio|video|visuali[sz]er)\s*[\)\]]/gi,'')
      .replace(/\s*[-–|·]\s*(my\s?anyuak\s?tv|anyuak\s?tv)\b.*$/i,'').replace(/\b(my\s?anyuak\s?tv)\b/gi,'')
-     .replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').replace(/^[\s\-–|·]+|[\s\-–|·]+$/g,'').trim();
+     .replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').replace(/^[\s\-–|·]+|[\s\-–|·]+$/g,'').replace(/(?:\s*[.,;:]){2,}\s*$/,'').replace(/[,;:]\s*$/,'').trim();
   return s||o}
-function guessFromName(n){let b=String(n||'').replace(/\.[^.]+$/,'').replace(/_/g,' ');const parts=b.split(/\s+[-–]\s+/);
-  if(parts.length>=2){const artist=parts[0].trim(),title=cleanTitle(parts.slice(1).join(' - '));return {artist:artist,title:title||cleanTitle(b)}}
-  return {artist:'',title:cleanTitle(b)}}
+const UPBIG='That file is too big. Songs can be up to 60 MB and music videos up to 100 MB.',UPBAD='That format can’t play everywhere. Use MP3, M4A, WAV, FLAC or an MP4 video.';
+function upIsVid(f){return /^video\//.test(f.type||'')||/\.(mp4|m4v|mov|webm|3gp)$/i.test(f.name||'')}
+function upTooBig(f){return !!f&&f.size>(upIsVid(f)?100:60)*1048576}
+function upBadType(f){return /\.(ogg|oga|opus|aiff?|wma|amr|mid|midi)$/i.test(f.name||'')||/audio\/(ogg|opus|aiff|x-aiff|x-ms-wma|amr)/.test(f.type||'')}
+function upErr(err){const c=String(err&&(err.code||err.message)||'');
+  if(/signed_out|unauthenticated/.test(c))return 'You’re signed out. Sign in again, then tap Upload.';
+  if(/unauthorized|permission/.test(c))return 'Storage said no to this file. Sign out and back in, then try again. ('+c.replace('storage/','')+')';
+  if(/quota/.test(c))return 'The app’s storage is full right now. Try again later.';
+  if(/canceled/.test(c))return 'Upload stopped. Tap Upload to try again.';
+  if(/retry-limit|network|unavailable|timeout|offline|unknown/.test(c))return 'Your connection dropped during the upload. Keep this screen open and try again, on Wi-Fi if you can.';
+  return 'Upload didn’t go through'+(c?' ('+c.replace('storage/','')+')':'')+'. Try again.'}
+const GENRES=[[/hip\s?-?hop/i,'Hip Hop'],[/\brap\b/i,'Rap'],[/gospel|worship|praise/i,'Gospel'],[/afro\s?beats?/i,'Afrobeats'],[/\br\s?&\s?b\b|\brnb\b/i,'R&B'],[/reggae/i,'Reggae'],[/dancehall/i,'Dancehall'],[/amapiano/i,'Amapiano'],[/\bdrill\b/i,'Drill'],[/\btrap\b/i,'Trap'],[/\bpop\b/i,'Pop'],[/traditional|cultural/i,'Traditional']];
+function guessFromName(n){let k=0,b=String(n||'').replace(/\.[^.]+$/,'');
+  b=b.replace(/__/g,()=>(k++%2?') ':' (')).replace(/_/g,' ');
+  b=b.replace(/\b(my\s?anyuak\s?tv|anyuak\s?tv)\b/gi,' ').replace(/\b\d{3,4}p(60)?\b|\b(4k|hd|hq)\b/gi,' ').replace(/\bofficial\s+(music\s+)?(video|audio)\b|\blyrics?\s+video\b|\bvisuali[sz]er\b/gi,' ');
+  let genre='';b=b.replace(/[\(\[]([^\)\]]*)[\)\]]/g,(m,inner)=>{const g=GENRES.find(x=>x[0].test(inner));if(g||/\b(music|song|20\d\d|19\d\d|new)\b/i.test(inner)){if(g&&!genre)genre=g[1];return ' '}return m});
+  b=b.replace(/\s*[\(\[]\s*[\)\]]\s*/g,' ').replace(/\s{2,}/g,' ');
+  const parts=b.split(/\s+[-–|]\s+|\s+[-–]$|^[-–]\s+/).map(x=>x.trim()).filter(Boolean);
+  let artist='',title='',feat='';if(parts.length>=2){artist=parts[0];title=parts.slice(1).join(' - ')}else title=parts[0]||'';
+  const FT=/\s+(?:ft\.?|feat\.?|featuring|f\/)\s+(.+)$/i;let m;
+  if(parts.length<2&&(m=title.match(/^(.+?)\s+(?:ft\.?|feat\.?|featuring)\s+(.+)$/i))){artist=m[1];feat=m[2];title=''}
+  m=title.match(FT);if(m){feat=feat||m[1];title=title.replace(FT,'')}
+  m=artist.match(FT);if(m){feat=feat||m[1];artist=artist.replace(FT,'')}
+  title=cleanTitle(title);if(title===n||/^(song|track|audio|video|music|untitled|img\s?\d+|vid\s?\d+|mov\s?\d+|trim.*|\d+|(new )?recording.*)$/i.test(title))title='';
+  return {artist:artist.trim(),title:title,feat:feat.replace(/[\s\-–|.,]+$/,'').trim(),genre}}
 /* ===== MP3 playback: songs stored as MP3-in-MP4 are unpacked back to plain MP3 for iPhone ===== */
 var UNW={},unwTried={},upFmt='';const SILENT='data:audio/mpeg;base64,//NAxAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEWwAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
 async function unwrapMp3(s){if(UNW[s.id])return UNW[s.id];const r=await fetch(BLOB(s.asset));if(!r.ok)throw new Error('fetch');const u=new Uint8Array(await r.arrayBuffer());
