@@ -229,7 +229,7 @@
   /* ---------- sign in ---------- */
   var inApp = /AnyuakMusic|wv\)/.test(navigator.userAgent) || (!!(window.webkit && window.webkit.messageHandlers) && !/Safari\//.test(navigator.userAgent));
   var css = '' +
-    '#amS{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s}' +
+    '#amS{position:fixed;inset:0;z-index:99990;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s}' +
     '#amS.on{opacity:1}#amS[hidden]{display:none}' +
     '#amS .sh{width:100%;max-width:440px;background:#fff;color:#111;border-radius:26px 26px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.8,.2,1);font-family:Inter,-apple-system,system-ui,sans-serif;box-shadow:0 -12px 40px rgba(0,0,0,.18)}' +
     '@media(min-width:600px){#amS{align-items:center}#amS .sh{border-radius:26px;padding-bottom:26px}}' +
@@ -370,15 +370,28 @@
     (emailNew ? auth.createUserWithEmailAndPassword(em, pw) : auth.signInWithEmailAndPassword(em, pw))
       .catch(function (e) { busy('#amEmGo', false, lbl); note(niceErr(e)); });
   }
+  var phTry = 0;
   function phoneGo() {
     var n = $('#amPh').value.replace(/[^\d+]/g, '');
     if (!n) { note('Enter your phone number.'); return; }
     if (n[0] !== '+') n = '+' + $('#amCc').value + n.replace(/^0+/, '');
-    busy('#amPhGo', true, 'Sending…');
+    if (!/^\+\d{8,15}$/.test(n)) { note('That number doesn\u2019t look right. Check the country and the number.'); return; }
+    var me = ++phTry, done = false;
+    busy('#amPhGo', true, 'Sending\u2026'); note('');
     try { if (!verifier) verifier = new firebase.auth.RecaptchaVerifier('amRc', { size: 'invisible' }); } catch (e) {}
+    // If Google shows a quick "I'm not a robot" picture check, it appears above this sheet.
+    var t1 = setTimeout(function () { if (!done && me === phTry) note('Still sending\u2026 If a picture check popped up, finish it and the code will be on its way.', true); }, 9000);
+    var t2 = setTimeout(function () {
+      if (done || me !== phTry) return; done = true;
+      busy('#amPhGo', false, 'Text me a code');
+      note('The text is taking too long. Tap \u201cText me a code\u201d to try again, or use Google, Facebook or email.');
+      try { verifier.clear(); } catch (_) {} verifier = null; $('#amRc').innerHTML = '';
+    }, 45000);
     auth.signInWithPhoneNumber(n, verifier).then(function (c) {
-      conf = c; busy('#amPhGo', false, 'Text me a code'); step('code'); note('We texted a code to ' + n + '.', true);
+      if (me !== phTry) return; done = true; clearTimeout(t1); clearTimeout(t2);
+      conf = c; busy('#amPhGo', false, 'Text me a code'); step('code'); note('We texted a code to ' + n + '. It can take up to a minute.', true);
     }, function (e) {
+      if (me !== phTry) return; done = true; clearTimeout(t1); clearTimeout(t2);
       busy('#amPhGo', false, 'Text me a code'); note(niceErr(e));
       try { verifier.clear(); } catch (_) {} verifier = null; $('#amRc').innerHTML = '';
     });
@@ -430,3 +443,4 @@
     if (m && m !== 'redirect') { open(); note(m); }
   });
 })();
+
