@@ -147,7 +147,7 @@ p.body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
   <section data-view="setup">
     <form class="setup" id="setForm">
       <h2 id="setH">Create your profile</h2>
-      <p class="small" style="margin:0" id="setP">Your profile is how the Anyuak Music community knows you. Only members of this app can see it.</p>
+      <p class="small" style="margin:0" id="setP">Your profile is how the Anyuak Music community knows you. Anyone on Anyuak Music can see it.</p>
       <div class="photoPick"><div class="av l" id="setAv">?</div><label>Add photo<input id="setPhoto" type="file" accept="image/*" hidden></label></div>
       <label class="fl">Name<input id="setName" required maxlength="60" placeholder="Your name"></label>
       <label class="fl">Town or village (optional)<input id="setTown" maxlength="60" placeholder="e.g. Gambella, Pinyudo, Omaha"></label>
@@ -471,7 +471,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
       <div class="chips" id="libSeg"><button type="button" data-c="all" aria-pressed="true">All</button><button type="button" data-c="gospel" aria-pressed="false">Gospel</button><button type="button" data-c="music" aria-pressed="false">Trending Songs Right Now</button></div>
       <div class="hero" id="libHero"></div>
       <form class="form upsheet" id="muForm">
-        <div class="up-top"><button type="button" class="up-x" id="muCancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="up-h">New release</span><span class="up-sp"></span></div>
+        <div class="up-top"><button type="button" class="up-x" id="muCancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="up-h">Upload a song</span><span class="up-sp"></span></div>
         <div class="up-body">
         <div class="up-art"><div class="covseg" id="covSeg"><button type="button" data-cv="photo" aria-pressed="true">Photo cover</button><button type="button" data-cv="video" aria-pressed="false">Video cover</button></div>
         <div id="covPhoto" class="covpane"><div class="up-artbox" id="muArtPrev" role="button" aria-label="Cover art"><span class="ae"><span class="ae-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.2 3.5 3.2 2.5-2.2L20 18"/></svg></span><b>Add cover</b><span>Square works best</span></span></div>
@@ -1226,6 +1226,8 @@ html{overscroll-behavior-y:none}
 .plmenu button{text-align:left;padding:14px 14px!important;border:0!important;background:none!important;font-size:15px!important;color:#272727!important;border-radius:10px!important}
 .plmenu button:active{background:#ededed!important}
 .plmenu .danger{color:#c0362c!important}
+#muList .empty .pl-e-h+span{display:block;max-width:300px;margin:0 auto;line-height:1.45}
+#muList .empty .pl-e-btn{display:table!important;margin:18px auto 0!important;padding:12px 26px!important}
 #muList .empty .pl-e-h{display:block;font-size:17px;font-weight:500;color:#272727;margin-bottom:6px}
 #muList .empty .pl-e-btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:999px;background:#3b3b3b;color:#fff;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .plsheet{position:fixed;inset:0;z-index:80;background:#27272766;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -3625,7 +3627,7 @@ async function mxBackfill(loud){if(mxBusy){if(loud)msg('Studio check is already 
     catch(e){fail++;try{const {id,...r}=s;await db.doc('music/'+id).set({...r,mxSkip:1})}catch(e2){}}}
   mxBusy=false;const v=$('mxAllV');if(v)v.textContent='All done';
   if(cur&&list.includes(cur))fxStart(cur);
-  msg(ok?('Studio check done · '+ok+' song'+(ok===1?'':'s')+' leveled and balanced'+(fail?' · '+fail+' couldn’t be read':'')):'Those songs couldn’t be measured on this device')}
+  if(loud||fail)msg(ok?('Studio check done · '+ok+' song'+(ok===1?'':'s')+' leveled and balanced'+(fail?' · '+fail+' couldn’t be read':'')):'Those songs couldn’t be measured on this device')}
 [6000,25000].forEach(t=>setTimeout(()=>{try{if(db&&me&&mxPending().length)mxBackfill(false)}catch(e){}},t));
 /* ===== tidy titles: drop download-site tags like (480p), (128k), MyAnyuakTV ===== */
 function cleanTitle(t){let s=String(t||'');const o=s;
@@ -3834,6 +3836,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 }
 
 </script>
-<link rel="stylesheet" href="/am-desktop.css?v=32d4ac35">
+<link rel="stylesheet" href="/am-desktop.css?v=1121ab1a">
 </body>
 </html>

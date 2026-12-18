@@ -90,7 +90,8 @@
   /* search: browse tiles in a wide grid */
   .btiles, .browse, .bgrid, .cgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px !important; }
 
-  .btiles .btile { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 16 / 10 !important; height: auto !important; min-height: 0 !important; }
+  .btiles .btile, .btiles .btile[data-pl], .btiles .btile.tc[data-pl] { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 16 / 10 !important; height: auto !important; min-height: 0 !important; }
+  .pgrid { grid-template-columns: repeat(auto-fill, minmax(170px, 200px)) !important; gap: 24px 20px !important; }
   .btiles .btile:hover { transform: translateY(-2px); }
 
   /* signed-out pages: a proper welcome instead of a small grey box */
