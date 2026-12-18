@@ -1,0 +1,28 @@
+/* ===== Type system: clean editorial sans (Inter) + condensed uppercase display (Barlow Condensed) ===== */
+html body, html body button, html body input, html body textarea, html body select{font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif}
+html body{font-weight:400;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+
+/* display: headings, page titles, now playing, chart and playlist covers */
+html body h1, html body h2, html body .phead h2, html body .hero h2, html body #helloT, html body #lsTitle, html body #setH, html body #dName,
+html body .sheet-h b, html body #amS h2, html body .s1-t b, html body .counts b,
+html body .flag b, html body .flagcov b, html body button.flag .fl-t b, html body .flagrow button.flag .fl-t b, html body #muForm #muSeg .kt b{
+  font-family:"Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.015em!important;font-style:normal!important}
+html body h1{line-height:1!important}
+html body h2, html body .phead h2, html body #helloT, html body #lsTitle{line-height:1.02!important}
+html body #npTitle{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.02em!important;line-height:1.02!important}
+html body .flagcov b, html body .flag b, html body button.flag .fl-t b{letter-spacing:.005em!important;line-height:.92!important}
+
+/* small labels: tracked-out caps */
+html body .grp-h, html body .up-h, html body .flagcov .fc-k, html body .fl-k, html body .rl-top span, html body .kick, html body .sec-k{
+  font-family:Inter,sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.16em!important;font-size:10.5px!important}
+
+/* buttons: small, calm caps */
+html body .btn, html body .s1-btn, html body .pbtns button, html body .sh-go, html body .am-topauth button, html body .am-side-cta button, html body #amS button.pv{
+  font-family:Inter,sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.09em!important;font-size:12.5px!important}
+html body #amS .lnk, html body #amS .sw .lnk{font-family:Inter,sans-serif!important;font-weight:500!important;text-transform:uppercase;letter-spacing:.08em;font-size:12px!important}
+
+/* song and artist text stays plain and readable */
+html body #npArtist{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important}
+/* shelf headings */
+html body .sec-h h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.03em!important;font-size:21px!important;line-height:1.05!important}
+html body .sec-h button, html body .sec-h a{font-family:Inter,sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.1em!important;font-size:11px!important;text-decoration:underline;text-underline-offset:4px}
