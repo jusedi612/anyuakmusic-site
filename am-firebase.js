@@ -411,7 +411,7 @@
   function sideExtras() {
     addCss();
     var tb = document.querySelector('.tabbar'); if (!tb || tb.querySelector('.am-side-brand')) return;
-    var logo = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111"/><circle cx="20" cy="20" r="3.4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M14.6 14.6a7.6 7.6 0 0 0 0 10.8M25.4 14.6a7.6 7.6 0 0 1 0 10.8"/><path d="M10.8 10.8a13 13 0 0 0 0 18.4M29.2 10.8a13 13 0 0 1 0 18.4" stroke-opacity=".5"/></g></svg>';
+    var logo = '<img src="/icon.svg" alt="" width="34" height="34">';
     var brand = document.createElement('a'); brand.className = 'am-side-brand'; brand.href = '#listen';
     brand.innerHTML = logo + '<span>Anyuak Music</span>';
     tb.insertBefore(brand, tb.firstChild);
