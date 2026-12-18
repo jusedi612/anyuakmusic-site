@@ -209,3 +209,27 @@
 @media (min-width: 1500px) {
   html body .qgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
+
+/* ===== Phone & tablet: the same editorial Top Trending banner, sized for the hand ===== */
+@media (max-width: 1023px) {
+  html body button.flag.heat { min-height: 0 !important; padding: 22px 20px 22px 22px !important; border-radius: 22px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; overflow: hidden !important; position: relative !important; }
+  html body button.flag.heat::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 120% at 95% 45%, rgba(241,238,233,.08), transparent 62%); pointer-events: none; }
+  html body button.flag.heat .fl-t { flex: 1 1 auto !important; min-width: 0 !important; max-width: 58% !important; position: relative; z-index: 2; }
+  html body button.flag.heat .fl-k { font-size: 10.5px !important; letter-spacing: .06em !important; opacity: .75 }
+  html body button.flag.heat .fl-t b { font-size: 30px !important; line-height: 1 !important; letter-spacing: -.035em !important; margin: 8px 0 8px !important; display: block !important; }
+  html body button.flag.heat .fl-s { font-size: 13.5px !important; line-height: 1.35 !important; opacity: .8; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html body button.flag.heat .fl-n { margin-top: 14px !important; display: inline-flex !important; align-items: center; gap: 9px; font-size: 12px !important; opacity: .9; white-space: nowrap !important; }
+  html body button.flag.heat .fl-n::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f1eee9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%230b0a09'/%3E%3C/svg%3E") 56% 50%/15px no-repeat; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6); }
+  html:not(.noir) body button.flag.heat .fl-n::before { background-color: #111; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23fff'/%3E%3C/svg%3E"); }
+  html body button.flag.heat .fl-st { width: 132px !important; height: 128px !important; flex: none !important; margin-right: 2px; }
+  html body button.flag.heat .fl-st span { width: 96px !important; height: 96px !important; border-radius: 12px !important; box-shadow: 0 16px 30px -12px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.05) !important; }
+  html body button.flag.heat .fl-st span:nth-child(1) { right: 0 !important; bottom: 4px !important; transform: rotate(4deg) !important; }
+  html body button.flag.heat .fl-st span:nth-child(2) { right: 20px !important; bottom: 14px !important; transform: rotate(-3deg) !important; }
+  html body button.flag.heat .fl-st span:nth-child(3) { right: 40px !important; bottom: 26px !important; transform: rotate(-10deg) !important; }
+  html body button.flag.heat:active { transform: scale(.985); }
+}
+@media (max-width: 360px) {
+  html body button.flag.heat .fl-t b { font-size: 26px !important; }
+  html body button.flag.heat .fl-st { width: 112px !important; }
+  html body button.flag.heat .fl-st span { width: 82px !important; height: 82px !important; }
+}
