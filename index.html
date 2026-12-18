@@ -89,6 +89,16 @@ html.noir .thm button[aria-pressed=true]{border-color:#f1eee9!important;box-shad
 html.noir .thm-light{background:#f6f6f6!important}html.noir .thm-light i{background:#111!important}
 html.noir .thm-noir{background:#0b0a09!important;box-shadow:inset 0 0 0 1px #2a2622!important}html.noir .thm-noir i{background:#f1eee9!important}
 html.noir .thm-auto{background:linear-gradient(135deg,#f6f6f6 50%,#0b0a09 50%)!important}html.noir .thm-auto i{background:#888!important}
+
+/* ===== Volume level picker ===== */
+.vol-g{padding:14px 16px 4px!important}
+.vol-h{display:flex;align-items:center;gap:14px;font:500 16px Inter,system-ui,sans-serif;margin-bottom:12px}.vol-h .ic{width:20px;height:20px;flex:none}.vol-h b{font-weight:500}
+.vol-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:12px;background:#efefef}
+.vol-seg button{height:36px;border:0;border-radius:9px;background:transparent;font:500 13.5px Inter,system-ui,sans-serif;color:#444;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.vol-seg button[aria-pressed=true]{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.vol-n{padding:10px 2px 14px!important;font-size:13px!important}
+html.noir .vol-seg{background:#1e1b18!important}html.noir .vol-seg button{color:#b9b2a8!important;background:transparent!important}
+html.noir .vol-seg button[aria-pressed=true]{background:#f1eee9!important;color:#0b0a09!important}
 </style>
 </head>
 <body>
@@ -2468,7 +2478,8 @@ function renderSettings(p){const fc=myFriends().length,ps=posts.filter(x=>x.by==
     <div class="sheet" ${sheetOpen?'':'hidden'}><button class="sheet-bg" data-sheet="0" aria-label="Close settings"></button><div class="sheet-card" role="dialog" aria-label="Settings">
       <div class="sheet-h"><b>Settings</b><button class="more" data-sheet="0" aria-label="Close"><svg class="gi gx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       <div class="grp-h">Appearance</div><div class="group thm-g"><div class="thm">${[['light','Light'],['noir','Noir'],['auto','Auto']].map(([k,l])=>`<button type="button" data-theme="${k}" aria-pressed="${amTheme()===k}"><span class="thm-sw thm-${k}"><i></i><i></i></span>${l}</button>`).join('')}</div></div>
-      <div class="grp-h">Playback</div><div class="group"><button class="rowi" data-enh="1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Sound enhancement<span class="v">${enh?'On':'Off'}</span><span class="tgl${enh?' on':''}"></span></button><div class="pnote" style="padding:0 16px 14px 50px!important;font-size:13px!important">Evens out volume between songs and polishes every upload so it sounds clear and full.</div></div>
+      <div class="grp-h">Playback</div><div class="group vol-g"><div class="vol-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><b>Volume level</b></div><div class="vol-seg">${[['loud','Loud'],['normal','Normal'],['quiet','Quiet'],['off','Off']].map(([k,l])=>`<button type="button" data-vol="${k}" aria-pressed="${volMode===k}">${l}</button>`).join('')}</div><div class="pnote vol-n">${volMode==='off'?'Songs play at the volume they were made at.':'Every song plays at the same volume, so you never reach for the volume button. Albums keep their soft and loud moments.'}</div>
+      <button class="rowi" data-polish="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg>Studio polish<span class="v">${polish?'On':'Off'}</span><span class="tgl${polish?' on':''}"></span></button><div class="pnote" style="padding:0 16px 14px 50px!important;font-size:13px!important">Off keeps every song exactly as the artist mastered it. On adds a light EQ and glue.</div></div></div>
       <div class="grp-h">Your songs</div><div class="group"><button class="rowi" data-mxall="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg>Studio check<span class="v" id="mxAllV">${mxPending().length?'Check '+mxPending().length:'All done'}</span></button></div>
       <div class="grp-h">Your taste</div><div class="group"><button class="rowi" data-onb="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 7.5l1.4 1.4L20.5 6"/></svg>Artists you like<span class="v">Edit</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
       ${myRole()==='listener'?'':`<div class="grp-h">Artist name</div><div class="setclm">${claimHTML().replace(/<div class="pm-bar"><span class="pm-h">[^<]*<\/span><\/div>/g,'')}</div>`}<div class="grp-h">Profile</div><div class="group">
@@ -2844,26 +2855,38 @@ function renderHub(){const t=todayStr(),up=events.filter(e=>(e.date||'')>=t).len
     +r('give','#e8590c','gift','Give',openG?`${openG} open fundraiser${openG===1?'':'s'}`:'Fundraisers for the community',0)}
 
 /* ===== SOUND ENHANCE: EQ polish + gentle compression + loudness leveling + limiter ===== */
-let fx=null,enh=lsGet('aciel-enh')!=='0',fxLv={};try{fxLv=JSON.parse(lsGet('aciel-lv')||'{}')}catch(e){}
+/* Volume matching like the big streaming apps: every song is measured at upload (ITU-R BS.1770 loudness),
+   then played at the same level. Loud songs are turned down; quiet ones are turned up only as far as their peaks allow.
+   Albums played in order keep their own dynamics (album gain). The music itself is left exactly as the artist mastered it,
+   unless the listener turns on Studio polish. */
+const VOLT={loud:-11,normal:-14,quiet:-19};
+let volMode=lsGet('am-vol')||(lsGet('aciel-enh')==='0'?'off':'normal'),polish=lsGet('am-polish')==='1';
+let fx=null,enh=volMode!=='off'||polish,fxLv={};try{fxLv=JSON.parse(lsGet('aciel-lv')||'{}')}catch(e){}
 const FX_TARGET=-17,MX_TARGET=-14,dbg=d=>Math.pow(10,d/20);
-function fxSet(){if(!fx)return;const on=enh,t=fx.ctx.currentTime;
+function fxSet(){if(!fx)return;const on=polish,t=fx.ctx.currentTime;
   const m=fx.mx||{};fx.lo.gain.setTargetAtTime(on?1.2+(m.bass||0):0,t,.05);fx.mud.gain.setTargetAtTime(on?-1.4+(m.mud||0):0,t,.05);fx.pr.gain.setTargetAtTime(on?1+(m.pres||0):0,t,.05);fx.air.gain.setTargetAtTime(on?1.2+(m.air||0):0,t,.05);
-  fx.hp.frequency.setTargetAtTime(on?28:5,t,.05);fx.comp.ratio.setTargetAtTime(on?2.2:1,t,.05);if(!on)fx.norm.gain.setTargetAtTime(1,t,.2)}
+  fx.hp.frequency.setTargetAtTime(on?28:5,t,.05);fx.comp.ratio.setTargetAtTime(on?2.2:1,t,.05);fx.comp.threshold.setTargetAtTime(on?-20:0,t,.05);if(volMode==='off')fx.norm.gain.setTargetAtTime(1,t,.2)}
 function fxInit(){if(fx)return fx;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const ctx=new C(),src=ctx.createMediaElementSource(audio);
   const bq=(type,f,q,g)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;if(g!=null)b.gain.value=g;return b};
   const hp=bq('highpass',28,.7),lo=bq('lowshelf',110,0,1.8),mud=bq('peaking',320,1,-1.4),pr=bq('peaking',3200,.9,1.2),air=bq('highshelf',10000,0,1.6);
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=2.2;comp.attack.value=.012;comp.release.value=.25;
-  const norm=ctx.createGain(),lim=ctx.createDynamicsCompressor();lim.threshold.value=-1.5;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
+  const norm=ctx.createGain(),lim=ctx.createDynamicsCompressor();lim.threshold.value=-1;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.08;
   const an=ctx.createAnalyser();an.fftSize=2048;
   const djlp=bq('lowpass',20000,.8);src.connect(hp).connect(lo).connect(mud).connect(pr).connect(air).connect(djlp).connect(comp).connect(norm).connect(lim);const fade=ctx.createGain();lim.connect(fade).connect(ctx.destination);comp.connect(an);
   fx={ctx,hp,lo,mud,pr,air,djlp,comp,norm,lim,fade,an,buf:new Float32Array(2048),lvl:null,t0:0};fxSet();setInterval(fxTick,250)}catch(e){fx=null}return fx}
 function fxTick(){if(!fx||!enh||audio.paused||mode!=='lib'||!cur||fx.mx)return;fx.an.getFloatTimeDomainData(fx.buf);let s=0;for(const v of fx.buf)s+=v*v;const rms=Math.sqrt(s/fx.buf.length);if(rms<1e-4)return;
   const db=20*Math.log10(rms);fx.lvl=fx.lvl==null?db:fx.lvl+(db-fx.lvl)*.06;
-  const want=Math.max(-8,Math.min(9,FX_TARGET-fx.lvl));fx.norm.gain.setTargetAtTime(dbg(want),fx.ctx.currentTime,1.2);
+  if(volMode==='off')return;const want=Math.max(-8,Math.min(6,FX_TARGET+(VOLT[volMode]+14)-fx.lvl));fx.norm.gain.setTargetAtTime(dbg(want),fx.ctx.currentTime,1.2);
   if(audio.currentTime>20&&Math.abs((fxLv[cur.id]??99)-fx.lvl)>.5){fxLv[cur.id]=Math.round(fx.lvl*10)/10;try{lsSet('aciel-lv',JSON.stringify(fxLv))}catch(e){}}}
 function fxStart(s){if(!enh&&!fx)return;fxInit();if(!fx)return;if(fx.ctx.state!=='running')fx.ctx.resume().catch(()=>{});fx.mx=s&&s.mx&&isFinite(s.mx.lufs)?s.mx:null;fxSet();
-  if(fx.mx&&enh){fx.norm.gain.setTargetAtTime(dbg(Math.max(-12,Math.min(9,MX_TARGET-fx.mx.lufs))),fx.ctx.currentTime,dj.on?.6:.05);return}
-  const known=s&&fxLv[s.id];fx.lvl=known??null;if(enh)fx.norm.gain.setTargetAtTime(known!=null?dbg(Math.max(-8,Math.min(9,FX_TARGET-known))):1,fx.ctx.currentTime,.05)}
+  if(volMode==='off'){fx.norm.gain.setTargetAtTime(1,fx.ctx.currentTime,.05);return}
+  {const g=amGainFor(s);if(g!=null){fx.norm.gain.setTargetAtTime(dbg(g),fx.ctx.currentTime,dj.on?.6:.05);return}}
+  const known=s&&fxLv[s.id];fx.lvl=known??null;fx.norm.gain.setTargetAtTime(known!=null?dbg(Math.max(-8,Math.min(6,FX_TARGET+(VOLT[volMode]+14)-known))):1,fx.ctx.currentTime,.05)}
+function amAlbumNow(s){try{if(shuffleOn||!playCtx||!playCtx.startsWith('al:')||playCtxQ!==queue)return null;const a=(albumsRaw||[]).find(x=>'al:'+x.id===playCtx);if(!a||!(a.songs||[]).includes(s.id))return null;return (a.songs||[]).map(i=>music.find(m=>m.id===i)).filter(Boolean)}catch(e){return null}}
+function amGainFor(s){if(!s||volMode==='off')return 0;const T=VOLT[volMode]||-14,mm=x=>x&&x.mx&&isFinite(x.mx.lufs)&&x.mx.lufs>-60?x.mx:null;
+  let set=amAlbumNow(s),ms=set?set.map(mm).filter(Boolean):[];if(!set||ms.length<set.length){set=null;ms=mm(s)?[mm(s)]:[]}if(!ms.length)return null;
+  const L=10*Math.log10(ms.reduce((a,m)=>a+Math.pow(10,m.lufs/10),0)/ms.length),pk=Math.max(...ms.map(m=>isFinite(m.peak)?m.peak:-1));
+  let g=T-L;if(g>0&&volMode!=='loud')g=Math.min(g,Math.max(0,-1-pk));return Math.max(-16,Math.min(volMode==='loud'?9:12,g))}
 
 function waveFill(pc){const w=$('npWave');if(!w)return;w.style.setProperty('--f',Math.max(0,Math.min(100,pc||0)).toFixed(3)+'%')}
 let covMode='photo',vc={start:0,len:10,pos:50,dur:0};
@@ -3216,7 +3239,9 @@ document.addEventListener('click',async e=>{const pp=e.target.closest('[data-ppl
   if(d.clip){const l=air.find(x=>x.id===d.clip);if(!l)return;if(playingClip===l.id){clipEl.pause();playingClip='';renderRadio();return}audio.pause();playClip(l);return}
   if(d.golib){libCat=d.golib;setSeg('libSeg',libCat);location.hash='listen';setLs('lib');$('muForm').classList.add('open');muCat=libCat;setSeg('muSeg',libCat);return}
   if(d.theme){amSetTheme(d.theme);renderProfile();msg(d.theme==='noir'?'Noir theme on':d.theme==='auto'?'Theme follows your device':'Light theme on');return}
-  if(d.enh){enh=!enh;lsSet('aciel-enh',enh?'1':'0');if(enh&&!fx&&!audio.paused){fxInit()}fxSet();renderProfile();msg(enh?'Sound enhancement on':'Sound enhancement off');return}
+  if(d.vol){volMode=d.vol;lsSet('am-vol',volMode);enh=volMode!=='off'||polish;if(enh&&!fx&&!audio.paused)fxInit();if(fx){fxSet();try{fxStart(cur)}catch(e){}}renderProfile();msg(volMode==='off'?'Volume matching off':'Volume level: '+volMode[0].toUpperCase()+volMode.slice(1));return}
+  if(d.polish){polish=!polish;lsSet('am-polish',polish?'1':'0');enh=volMode!=='off'||polish;if(enh&&!fx&&!audio.paused)fxInit();if(fx)fxSet();renderProfile();msg(polish?'Studio polish on':'Studio polish off');return}
+  if(d.enh){volMode=volMode==='off'?'normal':'off';lsSet('am-vol',volMode);enh=volMode!=='off'||polish;if(enh&&!fx&&!audio.paused)fxInit();if(fx){fxSet();try{fxStart(cur)}catch(e){}}renderProfile();return}
   if(d.edit){sheetOpen=false;editing=true;route();return}
   if(d.gofriends){location.hash='chat';setChat('friends');return}
   if(d.myposts){showMine=!showMine;renderProfile();return}
@@ -3912,6 +3937,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=df7e41ac">
-<link rel="stylesheet" href="/am-noir.css?v=3dfd6463">
+<link rel="stylesheet" href="/am-noir.css?v=7b2fcf31">
 </body>
 </html>

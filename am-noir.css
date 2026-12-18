@@ -19,6 +19,9 @@ html.noir #muForm #muSeg.seg.kind>button[aria-pressed=true]+button{box-shadow:0 
 html.noir #muForm #muSeg.seg.kind>button:focus-visible{outline:2px solid #e6e0d7!important}
 html.noir .thm button{border:1px solid #2d2a25!important;background:#181614!important;color:#dad2c6!important}
 html.noir .thm button[aria-pressed=true]{border-color:#e6e0d7!important;box-shadow:0 0 0 1.5px #000000!important}
+html.noir .vol-seg{background:#24221e!important}
+html.noir .vol-seg button{color:#c3b5a2!important}
+html.noir .vol-seg button[aria-pressed=true]{background:#181614!important;color:#e6e0d7!important;box-shadow:0 1px 3px rgba(0,0,0,0.192)!important}
 html.noir .badge{color:#11100e!important}
 html.noir .msg{box-shadow:0 8px 24px rgba(0,0,0,0.64)!important}
 html.noir .seg button[aria-pressed=true]{box-shadow:0 1px 2px rgba(0,0,0,0.32)!important}
@@ -866,6 +869,8 @@ html.noir .tabbar .am-side-cta button.am-login{background:transparent!important;
 html.noir .tabbar .am-side-cta button.am-login:hover{box-shadow:inset 0 0 0 1px #f1eee9!important}
 html.noir .am-topauth .am-tsu{background:transparent!important;color:#b9b2a8!important}html.noir .am-topauth .am-tsu:hover{color:#f1eee9!important}
 html.noir .am-topauth .am-tli{background:#f1eee9!important;color:#0b0a09!important}
+html.noir .vol-seg{background:#1e1b18!important}html.noir .vol-seg button{color:#b9b2a8!important;background:transparent!important;box-shadow:none!important}
+html.noir .vol-seg button[aria-pressed=true]{background:#f1eee9!important;color:#0b0a09!important}
 html.noir ::selection{background:#f1eee9;color:#0b0a09}
 html.noir input::placeholder,html.noir textarea::placeholder{color:#8b857d!important}
 html.noir .tabbar,html.noir nav.tabbar{background:rgba(11,10,9,.88)!important;-webkit-backdrop-filter:saturate(1.4) blur(20px);backdrop-filter:saturate(1.4) blur(20px);border-color:#24201c!important}
