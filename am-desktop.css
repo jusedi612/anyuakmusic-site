@@ -134,3 +134,9 @@
   :root { --am-side: 272px; }
   .qgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
+
+/* Brand at the top of the sidebar: logo only, like the big music apps */
+@media (min-width: 1024px) {
+  .tabbar a.am-side-brand span { display: none !important; }
+  .tabbar a.am-side-brand svg, .tabbar a.am-side-brand img { width: 38px !important; height: 38px !important; }
+}

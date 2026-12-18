@@ -412,7 +412,7 @@
     addCss();
     var tb = document.querySelector('.tabbar'); if (!tb || tb.querySelector('.am-side-brand')) return;
     var logo = '<img src="/icon.svg" alt="" width="34" height="34">';
-    var brand = document.createElement('a'); brand.className = 'am-side-brand'; brand.href = '#listen';
+    var brand = document.createElement('a'); brand.className = 'am-side-brand'; brand.setAttribute('aria-label', 'Anyuak Music home'); brand.title = 'Anyuak Music'; brand.href = '#listen';
     brand.innerHTML = logo + '<span>Anyuak Music</span>';
     tb.insertBefore(brand, tb.firstChild);
     var cta = document.createElement('div'); cta.className = 'am-side-cta'; cta.hidden = true;
