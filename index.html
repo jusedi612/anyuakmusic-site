@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{var t=localStorage.getItem("am-theme");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f6f6"><title>Anyuak Music · Listen to Anyuak (Anywaa) songs, gospel, radio and podcasts</title>
 <meta name="description" content="Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy, podcasts and 24/7 radio from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://anyuakmusic.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Anyuak Music">
 <meta property="og:title" content="Anyuak Music"><meta property="og:description" content="Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy, podcasts and 24/7 radio from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.">
@@ -70,6 +71,24 @@ input:focus,textarea:focus{border-color:var(--ink);outline:none}
 #muForm #muSeg.seg.kind>button[aria-pressed=true]+button{box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
 #muForm #muSeg.seg.kind>button:focus-visible{outline:2px solid #111;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#muForm #muSeg.seg.kind>button{transition:none}}
+/* ===== Appearance picker ===== */
+.thm-g{padding:12px!important}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thm button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 6px 11px;border-radius:16px;border:1px solid #e4e4e4;background:#fff;font:500 13.5px Inter,system-ui,sans-serif;color:#222;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.thm button:active{transform:scale(.97)}
+.thm button[aria-pressed=true]{border-color:#111;box-shadow:0 0 0 1.5px #111}
+.thm-sw{position:relative;width:54px;height:54px;border-radius:14px;overflow:hidden;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.thm-sw i{position:absolute;left:9px;right:9px;height:6px;border-radius:3px}
+.thm-sw i:first-child{top:14px;right:20px}.thm-sw i:last-child{top:26px;height:14px;border-radius:7px}
+.thm-light{background:#f6f6f6}.thm-light i{background:#111}
+.thm-noir{background:#0b0a09}.thm-noir i{background:#f1eee9}
+.thm-auto{background:linear-gradient(135deg,#f6f6f6 50%,#0b0a09 50%)}.thm-auto i{background:#888}
+html.thm-anim *,html.thm-anim *::before,html.thm-anim *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+html.noir .thm button{background:#161412!important;border-color:#2a2622!important;color:#f1eee9!important}
+html.noir .thm button[aria-pressed=true]{border-color:#f1eee9!important;box-shadow:0 0 0 1.5px #f1eee9!important}
+html.noir .thm-light{background:#f6f6f6!important}html.noir .thm-light i{background:#111!important}
+html.noir .thm-noir{background:#0b0a09!important;box-shadow:inset 0 0 0 1px #2a2622!important}html.noir .thm-noir i{background:#f1eee9!important}
+html.noir .thm-auto{background:linear-gradient(135deg,#f6f6f6 50%,#0b0a09 50%)!important}html.noir .thm-auto i{background:#888!important}
 </style>
 </head>
 <body>
@@ -2448,6 +2467,7 @@ function renderSettings(p){const fc=myFriends().length,ps=posts.filter(x=>x.by==
     <div class="pbtns"><button data-edit="1">Edit profile</button><button data-share="me">Share profile</button></div><div class="small" id="photoNote"></div></div>
     <div class="sheet" ${sheetOpen?'':'hidden'}><button class="sheet-bg" data-sheet="0" aria-label="Close settings"></button><div class="sheet-card" role="dialog" aria-label="Settings">
       <div class="sheet-h"><b>Settings</b><button class="more" data-sheet="0" aria-label="Close"><svg class="gi gx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <div class="grp-h">Appearance</div><div class="group thm-g"><div class="thm">${[['light','Light'],['noir','Noir'],['auto','Auto']].map(([k,l])=>`<button type="button" data-theme="${k}" aria-pressed="${amTheme()===k}"><span class="thm-sw thm-${k}"><i></i><i></i></span>${l}</button>`).join('')}</div></div>
       <div class="grp-h">Playback</div><div class="group"><button class="rowi" data-enh="1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Sound enhancement<span class="v">${enh?'On':'Off'}</span><span class="tgl${enh?' on':''}"></span></button><div class="pnote" style="padding:0 16px 14px 50px!important;font-size:13px!important">Evens out volume between songs and polishes every upload so it sounds clear and full.</div></div>
       <div class="grp-h">Your songs</div><div class="group"><button class="rowi" data-mxall="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg>Studio check<span class="v" id="mxAllV">${mxPending().length?'Check '+mxPending().length:'All done'}</span></button></div>
       <div class="grp-h">Your taste</div><div class="group"><button class="rowi" data-onb="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 7.5l1.4 1.4L20.5 6"/></svg>Artists you like<span class="v">Edit</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -2889,6 +2909,11 @@ async function toggleFollow(n){if(!need())return;const k=fkey(n),id='follows/'+k
   try{if(isFollowing(n)){const ex=follows.filter(f=>sameArt(f,n)&&f.by===me);for(const f of ex)await db.doc('follows/'+f.id).delete();msg('Unfollowed '+n)}else{await db.doc(id).set({key:k,name:String(n).trim(),by:me,at:Date.now()});tasteArtist(n,3);msg('Following '+n)}}catch(e){msg('Could not update follow.')}}
 function tasteArtist(n,w){const k=String(n||'').trim().toLowerCase();if(!k)return;taste.a[k]=(taste.a[k]||0)+w;tSave()}
 
+/* ===== THEME (Light / Noir / Auto, kept on this device) ===== */
+function amTheme(){try{return localStorage.getItem('am-theme')||'light'}catch(e){return 'light'}}
+function amApplyTheme(){const t=amTheme(),dk=t==='noir'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('noir',dk);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dk?'#0b0a09':'#0a0a0a')}
+function amSetTheme(t){try{localStorage.setItem('am-theme',t)}catch(e){}document.documentElement.classList.add('thm-anim');amApplyTheme();setTimeout(()=>document.documentElement.classList.remove('thm-anim'),450)}
+amApplyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',amApplyTheme)}catch(e){}
 /* ===== FLAGSHIP PLAYLISTS ===== */
 const FLAG={heat:{name:'Top Trending',cat:'music',tag:'The most-loved Anyuak songs right now'}};
 function flagList(k){const f=FLAG[k];if(!f)return[];return music.filter(m=>catOf(m)===f.cat&&(m.asset||m.link)).map(m=>[m,sLikes.filter(l=>l.song===m.id).length*3+Math.max(0,6-(Date.now()-(m.at||0))/864e5/5)]).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0])}
@@ -3190,6 +3215,7 @@ document.addEventListener('click',async e=>{const pp=e.target.closest('[data-ppl
   if(d.vo){const v=vos.find(x=>x.id===d.vo);if(!v)return;if(playingClip==='vo:'+v.id){clipEl.pause();playingClip='';renderRadio();return}audio.pause();playAsset(v.asset,'vo:'+v.id);return}
   if(d.clip){const l=air.find(x=>x.id===d.clip);if(!l)return;if(playingClip===l.id){clipEl.pause();playingClip='';renderRadio();return}audio.pause();playClip(l);return}
   if(d.golib){libCat=d.golib;setSeg('libSeg',libCat);location.hash='listen';setLs('lib');$('muForm').classList.add('open');muCat=libCat;setSeg('muSeg',libCat);return}
+  if(d.theme){amSetTheme(d.theme);renderProfile();msg(d.theme==='noir'?'Noir theme on':d.theme==='auto'?'Theme follows your device':'Light theme on');return}
   if(d.enh){enh=!enh;lsSet('aciel-enh',enh?'1':'0');if(enh&&!fx&&!audio.paused){fxInit()}fxSet();renderProfile();msg(enh?'Sound enhancement on':'Sound enhancement off');return}
   if(d.edit){sheetOpen=false;editing=true;route();return}
   if(d.gofriends){location.hash='chat';setChat('friends');return}
@@ -3880,5 +3906,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=506e63ce">
+<link rel="stylesheet" href="/am-noir.css?v=e823eeec">
 </body>
 </html>
