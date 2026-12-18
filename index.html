@@ -3212,7 +3212,7 @@ async function onbFinish(){onbG.forEach(k=>{if(k.startsWith('g:'))taste.g=Object
   if(db&&me){for(const n of onbA){if(isFollowing(n))continue;const k=fkey(n),id='follows/'+k.replace(/[^a-z0-9]+/g,'-').slice(0,60)+'_'+me;try{await db.doc(id).set({key:k,name:String(n).trim(),by:me,at:Date.now()})}catch(e){}}}
   onbClose();renderMusic();if(typeof renderProfile==='function')renderProfile();msg(onbA.size?'Home is tuned to your taste':'All set')}
 $('onbQ').addEventListener('input',onbRenderA);
-setTimeout(()=>{try{if(!lsGet('aciel-onb')&&music.length&&!location.hash.startsWith('#setup'))openOnb(false)}catch(e){}},900);
+setTimeout(()=>{try{if(me&&!lsGet('aciel-onb')&&music.length&&!location.hash.startsWith('#setup'))openOnb(false)}catch(e){}},900);
 /* a cover frame from a song video, when the artist adds no cover */
 function frameCover(file){return new Promise(res=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;let done=false;const fin=b=>{if(done)return;done=true;URL.revokeObjectURL(u);res(b)};
   setTimeout(()=>fin(null),8000);v.onloadedmetadata=()=>{try{v.currentTime=Math.min(1.5,(v.duration||2)*.2)}catch(e){fin(null)}};
