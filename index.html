@@ -1348,7 +1348,7 @@ label.pls-cov{display:block}
 .sh-hint{margin-top:10px;font-size:12px;color:#959595}
 .sh-cols{display:flex;gap:14px;margin:16px 0 4px}
 .sh-cols button{width:34px;height:34px;min-height:0;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #dddddd}
-.sh-cols [data-shc=wine]{background:#3b3b3b}.sh-cols [data-shc=blush]{background:#dadada}.sh-cols [data-shc=night]{background:#111111}
+.sh-cols [data-shc=wine]{background:#0b0a09;box-shadow:inset 0 0 0 1px #3a352f}.sh-cols [data-shc=blush]{background:#efe9df}.sh-cols [data-shc=night]{background:#2a2622}
 .sh-cols button[aria-pressed=true]{box-shadow:0 0 0 2px #3b3b3b}
 .sh-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:16px}
 .sh-acts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;letter-spacing:.02em}
@@ -2228,7 +2228,7 @@ button.flag.heat,button.flag.glory,.flagrow button.flag{background:#fff!importan
   <div class="sh-grab"></div>
   <img id="shImg" class="sh-img" alt="Profile card">
   <div class="sh-hint">Press and hold the card to save it</div>
-  <div class="sh-cols"><button data-shc="wine" aria-label="Wine"></button><button data-shc="blush" aria-label="Blush"></button><button data-shc="night" aria-label="Black"></button></div>
+  <div class="sh-cols"><button data-shc="wine" aria-label="Noir"></button><button data-shc="blush" aria-label="Cream"></button><button data-shc="night" aria-label="Stone"></button></div>
   <div class="sh-acts"><button class="sh-go" data-shgo="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v7.5h14V12"/></svg><span>Share</span></button><button class="sh-copy" data-shcopy="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg><span>Copy link</span></button></div>
   <div class="sh-note" id="shNote" role="status"></div></div></div>
 <div class="cropm" id="cropM" hidden role="dialog" aria-label="Crop photo"><div class="cr-top"><button type="button" class="cr-txt" id="crCancel">Cancel</button><span class="cr-h" id="crTitle">Crop</span><button type="button" class="cr-done" id="crDone">Done</button></div>
@@ -3853,7 +3853,10 @@ document.querySelectorAll('[data-crm]').forEach(b=>b.onclick=()=>crSetMode(b.dat
 addEventListener('resize',()=>{if($('cropM').hidden)return;const S=$('crStage').clientWidth;if(S&&S!==CR.S){CR.x*=S/CR.S;CR.y*=S/CR.S;CR.S=S;CR.base=Math.max(S/CR.w,S/CR.h);crDraw()}});
 /* ===== share profile card (for Instagram Stories, messages, anywhere) ===== */
 const APP_URL='https://anyuakmusic.com';
-const SHC={wine:['#3b3b3b','#2b2b2b','#dedede'],blush:['#dadada','#3b3b3b','#eeeeee'],night:['#111111','#222222','#dedede']};
+// [page, card, mark, name, subtitle]
+const SHC={wine:['#0b0a09','#171513','#f1eee9','#f6f3ee','#a39b90'],blush:['#efe9df','#fbf8f3','#0b0a09','#141210','#7d756b'],night:['#2a2622','#1b1916','#f1eee9','#f6f3ee','#a39b90']};
+function drawMark(g,x,y,r,fg,bg){const ring=(R,a,n,w)=>{g.beginPath();for(let i=0;i<=240;i++){const t=i/240*Math.PI*2,rr=R+a*Math.sin(n*t),px=x+rr*Math.cos(t),py=y+rr*Math.sin(t);i?g.lineTo(px,py):g.moveTo(px,py)}g.closePath();g.lineWidth=w;g.strokeStyle=fg;g.lineJoin='round';g.stroke()};
+  ring(r*.70,r*.03,10,r*.075);ring(r*.98,r*.035,13,r*.06);g.fillStyle=fg;g.beginPath();g.arc(x,y,r*.45,0,Math.PI*2);g.fill();g.fillStyle=bg;g.beginPath();g.arc(x,y,r*.15,0,Math.PI*2);g.fill();g.fillStyle=fg;g.beginPath();g.arc(x,y,r*.03,0,Math.PI*2);g.fill()}
 let shId='',shColor='wine',shBlob=null;
 function loadImg(src){return new Promise(r=>{if(!src)return r(null);const im=new Image();if(/^https?:/.test(src))im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
 function rrect(g,x,y,w,hh,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+hh,r);g.arcTo(x+w,y+hh,x,y+hh,r);g.arcTo(x,y+hh,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -3867,12 +3870,12 @@ async function drawShare(){const c=SHC[shColor]||SHC.wine,W=1080,H=1920,cv=docum
   else{const gr=g.createLinearGradient(ax-R0,ay-R0,ax+R0,ay+R0);gr.addColorStop(0,'#ececec');gr.addColorStop(1,'#c1c1c1');g.fillStyle=gr;g.fillRect(ax-R0,ay-R0,R0*2,R0*2);g.fillStyle='#3b3b3b';g.font='300 260px Jost, "Helvetica Neue", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText((name.trim()[0]||'?').toUpperCase(),ax,ay+10)}
   g.restore();
   const tx=cx+64,light=shColor!=='blush'||true;g.textAlign='left';g.textBaseline='alphabetic';
-  g.fillStyle='#ffffff';g.font='500 76px Jost, "Helvetica Neue", sans-serif';let nn=name;while(g.measureText(nn).width>cw-128&&nn.length>1)nn=nn.slice(0,-1);if(nn!==name)nn=nn.slice(0,-1)+'…';g.fillText(nn,tx,ay+R0+150);
-  g.fillStyle='#ffffffb3';g.font='400 40px Jost, "Helvetica Neue", sans-serif';g.fillText('Profile on Anyuak Music',tx,ay+R0+212);
-  // mark
-  g.textAlign='left';const mx=W/2-150,my=cy+ch+170;g.fillStyle=c[2];g.beginPath();g.arc(mx,my,8,0,Math.PI*2);g.fill();g.strokeStyle=c[2];g.lineCap='round';g.lineWidth=5;
-  [[17,1],[29,.55]].forEach(([r,o])=>{g.globalAlpha=o;g.beginPath();g.arc(mx,my,r,Math.PI*.75,Math.PI*1.25);g.stroke();g.beginPath();g.arc(mx,my,r,-Math.PI*.25,Math.PI*.25);g.stroke()});g.globalAlpha=1;
-  g.fillStyle=shColor==='blush'?'#2b2b2b':'#ffffff';g.font='500 40px Jost, "Helvetica Neue", sans-serif';g.fillText('Anyuak Music',mx+52,my+14);
+  g.fillStyle=c[3];g.font='500 76px Jost, "Helvetica Neue", sans-serif';let nn=name;while(g.measureText(nn).width>cw-128&&nn.length>1)nn=nn.slice(0,-1);if(nn!==name)nn=nn.slice(0,-1)+'…';g.fillText(nn,tx,ay+R0+150);
+  g.fillStyle=c[4];g.font='400 40px Jost, "Helvetica Neue", sans-serif';g.fillText((profs[shId]||{}).role==='artist'||isVerified(name)?'Artist on Anyuak Music':'Profile on Anyuak Music',tx,ay+R0+212);
+  // brand: record logo + wide-spaced name, then the address
+  {const lbl='ANYUAK MUSIC',sp=9;g.font='400 34px Inter, "Helvetica Neue", sans-serif';let tw=0;for(const ch of lbl)tw+=g.measureText(ch).width+sp;tw-=sp;
+   const mr=34,gap=26,tot=mr*2+gap+tw,x0=W/2-tot/2,my=cy+ch+150;drawMark(g,x0+mr,my,mr,c[2],c[0]);g.fillStyle=c[2];g.textAlign='left';g.textBaseline='middle';let x=x0+mr*2+gap;for(const ch of lbl){g.fillText(ch,x,my+2);x+=g.measureText(ch).width+sp}
+   g.fillStyle=c[4];g.font='400 30px Inter, "Helvetica Neue", sans-serif';g.textAlign='center';g.fillText('anyuakmusic.com',W/2,my+86);g.textBaseline='alphabetic'}
   $('shImg').src=cv.toDataURL('image/png');shBlob=await new Promise(r=>cv.toBlob(r,'image/png'))}
 function openShare(id){if(!id){AMSignIn('Log in to share your profile.');return}shId=id;$('shNote').textContent='';$('shSheet').hidden=false;document.body.classList.add('pled');drawShare()}
 async function copyShare(){const t=APP_URL;try{await navigator.clipboard.writeText(t);$('shNote').textContent='Link copied'}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('shNote').textContent='Link copied'}catch(e2){$('shNote').textContent=t}a.remove()}}
@@ -3937,6 +3940,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=df7e41ac">
-<link rel="stylesheet" href="/am-noir.css?v=7b2fcf31">
+<link rel="stylesheet" href="/am-noir.css?v=c363d10f">
 </body>
 </html>
