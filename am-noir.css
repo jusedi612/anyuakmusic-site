@@ -890,6 +890,8 @@ html.noir .btn,html.noir .sh-go,html.noir button.btn,html.noir .pbtns button.pri
 html.noir .sh-copy{background:transparent!important;color:#f1eee9!important;box-shadow:inset 0 0 0 1px #3a352f!important;border:0!important}
 html.noir .sh-card{background:#0f0e0c!important}
 html.noir #npPlay,html.noir .np-play{background:#f1eee9!important;color:#0b0a09!important}
+html.noir .sheet .sheet-card{background:#121110!important;box-shadow:0 0 0 1px #2a2622,0 30px 90px rgba(0,0,0,.7)!important}
+html.noir .sheet .sheet-bg{background:rgba(0,0,0,.66)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 html.noir ::selection{background:#f1eee9;color:#0b0a09}
 html.noir input::placeholder,html.noir textarea::placeholder{color:#8b857d!important}
 html.noir .tabbar,html.noir nav.tabbar{background:rgba(11,10,9,.88)!important;-webkit-backdrop-filter:saturate(1.4) blur(20px);backdrop-filter:saturate(1.4) blur(20px);border-color:#24201c!important}
