@@ -156,3 +156,7 @@
   .tabbar a.am-side-brand span { display: none !important; }
   .tabbar a.am-side-brand svg, .tabbar a.am-side-brand img { width: 38px !important; height: 38px !important; }
 }
+
+@media (min-width: 1024px) {
+  .tabbar .am-side-cta button.am-login { display: block; margin-top: 10px; background: transparent !important; color: #fff !important; border: 0 !important; padding: 6px 0 !important; font: 600 14px Inter, sans-serif !important; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+}

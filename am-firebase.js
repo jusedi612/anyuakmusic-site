@@ -248,9 +248,11 @@
     '#amS .note{min-height:18px;font-size:13.5px;color:#c0392b;margin:2px 0 10px}#amS .note.ok{color:#2e7d32}' +
     '#amS .lnk{background:none;border:0;color:#111;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}' +
     '#amS .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}' +
+    '#amS .sw{margin:14px 0 0;text-align:center;font-size:14px;color:#6b6b6b}#amS .sw .lnk{font-size:14px;padding:0 0 0 4px}' +
     '#amS .fine{font-size:11.5px;color:#9a9a9a;margin:14px 0 0;line-height:1.45;text-align:center}#amS .fine a{color:#6b6b6b}' +
     '#amS .x{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;border:0;background:#f1f1f1;color:#555;font-size:18px;line-height:32px;cursor:pointer}' +
     '#amS .sh{position:relative}#amS [data-p]{display:none}#amS[data-step="home"] [data-p="home"],#amS[data-step="email"] [data-p="email"],#amS[data-step="phone"] [data-p="phone"],#amS[data-step="code"] [data-p="code"]{display:block}' +
+    'button.am-sign.am-sign2{background:transparent!important;color:#111!important;box-shadow:inset 0 0 0 1.5px #111!important;margin-left:10px!important}html.noir button.am-sign.am-sign2{color:#f1eee9!important;box-shadow:inset 0 0 0 1.5px #f1eee9!important}' +
     'button.am-sign{display:inline-flex!important;align-items:center;justify-content:center;margin-top:16px!important;height:44px!important;min-height:0!important;padding:0 26px!important;border-radius:22px!important;border:0!important;background:#111!important;color:#fff!important;font:600 15px Inter,sans-serif!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important}';
   var G = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   var F = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
@@ -303,13 +305,14 @@
     el = document.createElement('div'); el.id = 'amS'; el.hidden = true; el.dataset.step = 'home';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Sign in');
     el.innerHTML = '<div class="sh"><div class="gr"></div><button class="x" aria-label="Close" data-a="close">×</button>' +
-      '<h2>Sign in to Anyuak Music</h2><p class="why" id="amWhy">Save songs, follow artists, make playlists and upload your music.</p>' +
+      '<h2 id="amTtl">Log in to Anyuak Music</h2><p class="why" id="amWhy">Save songs, follow artists, make playlists and upload your music.</p>' +
       '<div data-p="home">' +
         '<button class="pv" data-a="google">' + G + 'Continue with Google</button>' +
         '<button class="pv fb" data-a="facebook">' + F + 'Continue with Facebook</button>' +
         '<button class="pv" data-a="phone">' + P + 'Continue with phone</button>' +
         '<button class="pv dk" data-a="email">' + E + 'Continue with email</button>' +
         '<div class="note"></div>' +
+        '<p class="sw" id="amSw"></p>' +
       '</div>' +
       '<div data-p="email">' +
         '<input id="amEm" type="email" autocomplete="email" inputmode="email" placeholder="Email">' +
@@ -344,7 +347,9 @@
       else if (a === 'email') step('email');
       else if (a === 'phone') step('phone');
       else if (a === 'back') step('home');
-      else if (a === 'emailMode') { emailNew = !emailNew; $('#amEmGo').textContent = emailNew ? 'Create account' : 'Sign in'; $('#amEmMode').textContent = emailNew ? 'Have an account? Sign in' : 'New here? Create an account'; $('#amPw').autocomplete = emailNew ? 'new-password' : 'current-password'; note(''); }
+      else if (a === 'emailMode') { setMode(emailNew ? 'login' : 'signup'); note(''); }
+      else if (a === 'toSignup') setMode('signup');
+      else if (a === 'toLogin') setMode('login');
       else if (a === 'emailGo') emailGo();
       else if (a === 'reset') {
         var em = $('#amEm').value.trim(); if (!em) { note('Type your email first, then tap Forgot?'); return; }
@@ -365,8 +370,8 @@
   function emailGo() {
     var em = $('#amEm').value.trim(), pw = $('#amPw').value;
     if (!em || !pw) { note('Enter your email and a password.'); return; }
-    var lbl = emailNew ? 'Create account' : 'Sign in';
-    busy('#amEmGo', true, emailNew ? 'Creating…' : 'Signing in…');
+    var lbl = emailNew ? 'Create account' : 'Log in';
+    busy('#amEmGo', true, emailNew ? 'Creating…' : 'Logging in…');
     (emailNew ? auth.createUserWithEmailAndPassword(em, pw) : auth.signInWithEmailAndPassword(em, pw))
       .catch(function (e) { busy('#amEmGo', false, lbl); note(niceErr(e)); });
   }
@@ -403,17 +408,32 @@
     busy('#amCdGo', true, 'Verifying…');
     conf.confirm(c).catch(function (e) { busy('#amCdGo', false, 'Verify'); note(niceErr(e)); });
   }
-  function open(why) {
+  var whyTxt = '';
+  // Two clear doors, like the big apps: "Sign up free" for new people, "Log in" for people who already have an account.
+  // Google, Facebook and phone work for both: a new person simply gets a new account.
+  function setMode(m) {
+    emailNew = m === 'signup';
+    $('#amTtl').textContent = emailNew ? 'Sign up free' : 'Log in to Anyuak Music';
+    el.setAttribute('aria-label', emailNew ? 'Sign up' : 'Log in');
+    $('#amWhy').textContent = whyTxt || (emailNew ? 'Create your free account to save songs, follow artists and make playlists.' : 'Welcome back. Pick the way you signed up.');
+    $('#amSw').innerHTML = emailNew ? 'Already have an account? <button class="lnk" data-a="toLogin">Log in</button>' : 'Don\u2019t have an account? <button class="lnk" data-a="toSignup">Sign up free</button>';
+    $('#amEmGo').textContent = emailNew ? 'Create account' : 'Log in';
+    $('#amEmMode').textContent = emailNew ? 'Have an account? Log in' : 'New here? Create an account';
+    $('#amPw').autocomplete = emailNew ? 'new-password' : 'current-password';
+    $('#amPw').placeholder = emailNew ? 'Create a password (6+ characters)' : 'Password';
+  }
+  function open(why, mode) {
     if (auth.currentUser) return;
     if (!el) build();
     try { $('#amCc').selectedIndex = guessCc(); } catch (e) {}
-    $('#amWhy').textContent = why ? why.replace(/\.$/, '') + '.' : 'Save songs, follow artists, make playlists and upload your music.';
+    whyTxt = why ? why.replace(/\.$/, '') + '.' : '';
+    setMode(mode === 'signup' ? 'signup' : 'login');
     el.hidden = false; step('home');
     var on = function () { el.classList.add('on'); };
     requestAnimationFrame(on); setTimeout(on, 60);
   }
   function close() { if (!el) return; el.classList.remove('on'); setTimeout(function () { el.hidden = true; }, 220); }
-  window.AMSignIn = open;
+  window.AMSignIn = open; window.AMSignUp = function (why) { open(why, 'signup'); };
   window.AMAuth = {
     signOut: function () { return auth.signOut(); },
     deleteUser: function () { var u = auth.currentUser; return u ? u.delete().catch(function () {}) : Promise.resolve(); },
@@ -429,8 +449,8 @@
     brand.innerHTML = logo + '<span>Anyuak Music</span>';
     tb.insertBefore(brand, tb.firstChild);
     var cta = document.createElement('div'); cta.className = 'am-side-cta'; cta.hidden = true;
-    cta.innerHTML = '<b>Listen free</b><p>Sign up to save songs, follow artists and make playlists.</p><button type="button">Sign up free</button>';
-    cta.querySelector('button').onclick = function () { open(); };
+    cta.innerHTML = '<b>Listen free</b><p>Sign up to save songs, follow artists and make playlists.</p><button type="button" data-m="signup">Sign up free</button><button type="button" class="am-login" data-m="login">Log in</button>';
+    cta.querySelectorAll('button').forEach(function (b) { b.onclick = function () { open('', b.dataset.m); }; });
     tb.appendChild(cta);
     var foot = document.createElement('div'); foot.className = 'am-side-foot';
     foot.innerHTML = '<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><br>© ' + new Date().getFullYear() + ' Anyuak Music';
