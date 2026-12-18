@@ -2698,7 +2698,7 @@ function searchAll(raw){const terms=norm(raw).split(' ').filter(Boolean);if(!ter
   const am=new Map();music.forEach(m=>{const an=artistOf(m);if(!an||m.demo||an==='Community upload')return;const k=akey(an);const sc=scoreText(an,terms);if(sc>0&&(!am.has(k)||am.get(k).sc<sc))am.set(k,{m,sc})});
   const artists=[...am.values()].sort((a,b)=>b.sc-a.sc);
   const ls=new Set(sLikes.filter(l=>l.by===me).map(l=>l.song));
-  const P=[{k:'gospel',name:'Anyuak Gospel',cov:heroCover('gospel'),n:music.filter(m=>catOf(m)==='gospel').length,kw:'anyuak anuak anywaa gospel church praise worship choir'},{k:'music',name:'Trending Songs Right Now',cov:heroCover('music'),n:music.filter(m=>catOf(m)==='music').length,kw:'anyuak anuak anywaa music community secular songs culture'},{k:'comedy',name:'Anyuak Comedy',cov:heroCover('comedy'),n:music.filter(m=>catOf(m)==='comedy').length,kw:'anywaa anyuak comedy funny jokes laugh standup skit'},{k:'heat',name:'Anyuak Heat',cov:flagCov('heat'),n:flagList('heat').length,kw:'hot top trending popular best hits heat'},{k:'podcast',name:'Anyuak Podcast',cov:heroCover('podcast'),n:music.filter(m=>catOf(m)==='podcast').length,kw:'podcast talk show interview stories conversation episode radio'},{k:'liked',name:'Liked Songs',cov:'<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>',n:music.filter(m=>ls.has(m.id)).length,kw:'liked songs favorites love'}];
+  const P=[{k:'gospel',name:'Anyuak Gospel',cov:heroCover('gospel'),n:music.filter(m=>catOf(m)==='gospel').length,kw:'anyuak anuak anywaa gospel church praise worship choir'},{k:'music',name:'Trending Songs Right Now',cov:heroCover('music'),n:music.filter(m=>catOf(m)==='music').length,kw:'anyuak anuak anywaa music community secular songs culture'},{k:'comedy',name:'Anyuak Comedy',cov:heroCover('comedy'),n:music.filter(m=>catOf(m)==='comedy').length,kw:'anywaa anyuak comedy funny jokes laugh standup skit'},{k:'heat',name:'Top Trending',cov:flagCov('heat'),n:flagList('heat').length,kw:'hot top trending popular best hits heat'},{k:'podcast',name:'Anyuak Podcast',cov:heroCover('podcast'),n:music.filter(m=>catOf(m)==='podcast').length,kw:'podcast talk show interview stories conversation episode radio'},{k:'liked',name:'Liked Songs',cov:'<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>',n:music.filter(m=>ls.has(m.id)).length,kw:'liked songs favorites love'}];
   const pls=P.map(p=>({...p,sc:scoreText(p.name+' '+p.kw,terms)})).filter(p=>p.sc>0).sort((a,b)=>b.sc-a.sc);
   const c=[];if(songs[0])c.push({kind:'song',item:songs[0],sc:Math.max(scoreText(songs[0].title,terms)*1.2,scoreText(songs[0].title+' '+(songs[0].artist||''),terms))});if(artists[0])c.push({kind:'artist',item:artists[0].m,sc:artists[0].sc*1.1});if(pls[0])c.push({kind:'playlist',item:pls[0],sc:pls[0].sc*.8});
   c.sort((a,b)=>b.sc-a.sc);return{songs,artists:artists.map(a=>a.m),pls,top:c[0]||null}}
@@ -2753,7 +2753,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
     const artists=[...new Map(music.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].slice(0,12);
     $('muList').innerHTML=(recent.length?`<div class="sec-h"><h3>Recent searches</h3><button data-rsclear="1">Clear</button></div><div class="chips" style="flex-wrap:wrap;margin-bottom:24px">`+recent.map(r=>`<button data-rsq="${esc(r)}">${esc(r)}</button>`).join('')+`</div>`:'')
       +`<div class="sec-h"><h3>Browse all</h3></div><div class="btiles">`
-      +tile('heat','Anyuak Heat','#3b3b3b',ICON.music)+tile('podcast','Anyuak Podcast','#6c6c6c',ICON.podcast)
+      +tile('heat','Top Trending','#3b3b3b',ICON.music)+tile('podcast','Anyuak Podcast','#6c6c6c',ICON.podcast)
       +tile('music','Trending Songs Right Now','linear-gradient(135deg,#1fb0b7,#06383c)',ICON.music)
       +tile('gospel','Gospel','linear-gradient(135deg,#a7a7a7,#5f5f5f)',ICON.gospel)+tile('comedy','Anyuak Comedy','#c6c6c6',ICON.comedy)
       +(me?tile('liked','Liked Songs','linear-gradient(135deg,#ff6a4d,#7a1f12)','<svg viewBox="0 0 24 24" fill="#fff"><use href="#i-heart"/></svg>')
@@ -2890,13 +2890,13 @@ async function toggleFollow(n){if(!need())return;const k=fkey(n),id='follows/'+k
 function tasteArtist(n,w){const k=String(n||'').trim().toLowerCase();if(!k)return;taste.a[k]=(taste.a[k]||0)+w;tSave()}
 
 /* ===== FLAGSHIP PLAYLISTS ===== */
-const FLAG={heat:{name:'Anyuak Heat',cat:'music',tag:'The hottest Anyuak songs right now'}};
+const FLAG={heat:{name:'Top Trending',cat:'music',tag:'The most-loved Anyuak songs right now'}};
 function flagList(k){const f=FLAG[k];if(!f)return[];return music.filter(m=>catOf(m)===f.cat&&(m.asset||m.link)).map(m=>[m,sLikes.filter(l=>l.song===m.id).length*3+Math.max(0,6-(Date.now()-(m.at||0))/864e5/5)]).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0])}
-const TCOV={heat:['Anyuak','Heat'],podcast:['Anyuak','Podcast'],gospel:['Anyuak','Gospel'],music:['Songs right now','Trending'],comedy:['Anyuak','Comedy'],mine:['Your','Uploads']};
+const TCOV={heat:['Top','Trending'],podcast:['Anyuak','Podcast'],gospel:['Anyuak','Gospel'],music:['Songs right now','Trending'],comedy:['Anyuak','Comedy'],mine:['Your','Uploads']};
 const tCov=k=>{const t=TCOV[k]||['Anyuak',String(k)],w=t[1].toUpperCase();return `<span class="flagcov tc-${k}" style="--fs:${Math.min(25,118/w.length).toFixed(1)}cqw"><span class="fc-k">${t[0].toUpperCase()}</span><b>${w}</b></span>`};
 const flagCov=k=>tCov(k);
 function flagBanner(k){const l=flagList(k);if(!l.length)return'';const f=FLAG[k];
-  return `<button class="flag ${k}" data-pl="${k}"><span class="fl-t"><span class="fl-k">Featured playlist</span><b>${f.name}</b><span class="fl-s">${f.tag}</span><span class="fl-n">${l.length} song${l.length===1?'':'s'} · Updated daily</span></span><span class="fl-st">${l.slice(0,3).map(s=>`<span>${cover(s)}</span>`).join('')}</span></button>`}
+  return `<button class="flag ${k}" data-pl="${k}"><span class="fl-t"><span class="fl-k">Top chart</span><b>${f.name}</b><span class="fl-s">${f.tag}</span><span class="fl-n">${l.length} song${l.length===1?'':'s'} · Updated daily</span></span><span class="fl-st">${l.slice(0,3).map(s=>`<span>${cover(s)}</span>`).join('')}</span></button>`}
 
 /* ===== TASTE (kept on this device only) ===== */
 let taste;try{taste=JSON.parse(lsGet('aciel-taste')||'{}')}catch(e){taste={}}
