@@ -1,7 +1,7 @@
 /* Anyuak Music, website on a computer screen.
    Phones and tablets keep the app layout; at 1024px and wider the site becomes a desktop web player:
    a sidebar on the left, wide content in the middle, and a full-width player bar along the bottom. */
-.tabbar .am-side-brand, .tabbar a.am-side-brand, .tabbar .am-side-foot, .tabbar .am-side-cta { display: none !important; }
+.tabbar .am-side-brand, .tabbar a.am-side-brand, .tabbar .am-side-foot, .tabbar .am-side-cta, .am-topauth { display: none !important; }
 
 @media (min-width: 1024px) {
   :root { --am-side: 248px; --am-bar: 84px; }
@@ -45,17 +45,33 @@
   }
   .tabbar a.am-side-brand svg, .tabbar a.am-side-brand img { width: 34px; height: 34px; flex: none; border-radius: 50%; display: block; }
   .tabbar .am-side-cta {
-    display: block !important; margin: 4px 0 0; padding: 18px; border-radius: 16px; background: #111; color: #fff !important;
-    font-family: Inter, system-ui, sans-serif;
+    display: block !important; margin: 6px 0 0; padding: 20px 18px 18px; border-radius: 18px;
+    background: linear-gradient(160deg, #1c1c1c, #0d0d0d); color: #fff !important; font-family: Inter, system-ui, sans-serif;
+    box-shadow: 0 10px 30px -14px rgba(0,0,0,.45);
   }
-  .tabbar .am-side-cta b { color: #fff !important; }
   .tabbar .am-side-cta[hidden] { display: none !important; }
-  .tabbar .am-side-cta b { display: block; font: 600 16px/1.25 Jost, Inter, sans-serif; margin-bottom: 6px; }
-  .am-side-cta p { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: #bdbdbd; }
-  .am-side-cta button {
-    height: 38px; padding: 0 18px; border-radius: 19px; border: 0; background: #fff; color: #111;
-    font: 600 14px Inter, sans-serif; cursor: pointer;
+  .tabbar .am-side-cta b { display: block; color: #fff !important; font: 600 17px/1.2 Jost, Inter, sans-serif; letter-spacing: -.01em; margin-bottom: 6px; }
+  .am-side-cta p { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: #a8a8a8; }
+  .tabbar .am-side-cta button, .tabbar .am-side-cta button.am-login {
+    display: flex !important; align-items: center; justify-content: center; width: 100%; height: 42px; margin: 0; padding: 0 !important;
+    border-radius: 21px; font: 600 14px/1 Inter, sans-serif !important; letter-spacing: 0; text-decoration: none !important; cursor: pointer;
+    transition: transform .15s, background-color .2s, box-shadow .2s;
   }
+  .tabbar .am-side-cta button { border: 0 !important; background: #fff !important; color: #111 !important; }
+  .tabbar .am-side-cta button:hover { transform: scale(1.02); }
+  .tabbar .am-side-cta button.am-login { margin-top: 8px !important; background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35) !important; }
+  .tabbar .am-side-cta button.am-login:hover { box-shadow: inset 0 0 0 1px #fff !important; }
+  /* Top-right sign up / log in for visitors */
+  .am-topauth { position: fixed; top: 22px; right: 40px; z-index: 50; display: flex !important; align-items: center; gap: 6px; }
+  .am-topauth[hidden] { display: none !important; }
+  .am-topauth button { height: 44px; padding: 0 22px; border-radius: 22px; border: 0; cursor: pointer; font: 600 14.5px Inter, system-ui, sans-serif; transition: transform .15s, color .2s; }
+  .am-topauth .am-tsu { background: transparent; color: #555; }
+  .am-topauth .am-tsu:hover { color: #111; transform: scale(1.03); }
+  .am-topauth .am-tli { background: #111; color: #fff; padding: 0 30px; }
+  .am-topauth .am-tli:hover { transform: scale(1.03); }
+  html.am-guest #helloAv, html.am-guest #lsAv { visibility: hidden !important; }
+  html.noir .am-topauth .am-tsu { color: #b9b2a8; } html.noir .am-topauth .am-tsu:hover { color: #f1eee9; }
+  html.noir .am-topauth .am-tli { background: #f1eee9; color: #0b0a09; }
   .tabbar .am-side-foot { display: block !important; margin-top: auto; padding: 0 8px; font: 12.5px/1.9 Inter, system-ui, sans-serif; color: #9a9a9a; }
   .tabbar .am-side-foot a {
     display: inline !important; padding: 0 !important; position: static !important;
@@ -157,6 +173,3 @@
   .tabbar a.am-side-brand svg, .tabbar a.am-side-brand img { width: 38px !important; height: 38px !important; }
 }
 
-@media (min-width: 1024px) {
-  .tabbar .am-side-cta button.am-login { display: block; margin-top: 10px; background: transparent !important; color: #fff !important; border: 0 !important; padding: 6px 0 !important; font: 600 14px Inter, sans-serif !important; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-}

@@ -455,7 +455,13 @@
     var foot = document.createElement('div'); foot.className = 'am-side-foot';
     foot.innerHTML = '<a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><br>© ' + new Date().getFullYear() + ' Anyuak Music';
     tb.appendChild(foot);
-    ready.then(function () { cta.hidden = !!me; });
+    // Top-right on a computer, like the big music apps: "Sign up" + a white "Log in" pill for visitors.
+    var top = document.createElement('div'); top.className = 'am-topauth'; top.hidden = true;
+    top.innerHTML = '<button type="button" class="am-tsu">Sign up</button><button type="button" class="am-tli">Log in</button>';
+    top.querySelector('.am-tsu').onclick = function () { open('', 'signup'); };
+    top.querySelector('.am-tli').onclick = function () { open('', 'login'); };
+    document.body.appendChild(top);
+    ready.then(function () { cta.hidden = !!me; top.hidden = !!me; document.documentElement.classList.toggle('am-guest', !me); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sideExtras); else sideExtras();
   auth.getRedirectResult().catch(function (e) {
