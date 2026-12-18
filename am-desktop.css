@@ -37,7 +37,12 @@
     display: flex !important; justify-items: initial; font-size: 19px !important; text-transform: none !important; position: static !important; align-items: center; gap: 11px; padding: 0 8px; text-decoration: none; color: #111;
     font: 700 19px/1 Jost, Inter, system-ui, sans-serif; letter-spacing: -.01em;
   }
-  .tabbar a.am-side-brand span { position: static !important; inset: auto !important; }
+  .tabbar a.am-side-brand span {
+    position: static !important; inset: auto !important;
+    font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif !important; font-weight: 700 !important;
+    font-size: 17px !important; letter-spacing: .04em !important; text-transform: uppercase !important; color: #111 !important;
+    font-optical-sizing: auto;
+  }
   .tabbar a.am-side-brand svg { width: 34px; height: 34px; flex: none; }
   .tabbar .am-side-cta {
     display: block !important; margin: 4px 0 0; padding: 18px; border-radius: 16px; background: #111; color: #fff !important;
