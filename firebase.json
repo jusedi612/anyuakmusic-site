@@ -8,7 +8,9 @@
       "CNAME",
       ".nojekyll",
       "**/.*",
-      "cors.sh"
+      "cors.sh",
+      "rules.sh",
+      "firestore.rules"
     ],
     "headers": [
       {

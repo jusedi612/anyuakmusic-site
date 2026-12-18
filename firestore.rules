@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(uid())); }
+    // New docs must be stamped with the writer's id.
+    function createsOwn() { return signedIn() && request.resource.data.by == uid(); }
+    // Existing docs can be changed only by their owner (who can't hand them to someone else) or an admin.
+    function ownsIt() { return signedIn() && resource.data.by == uid(); }
+    function keepsOwner() { return request.resource.data.by == resource.data.by; }
+    function ownerEdit() { return isAdmin() || (ownsIt() && keepsOwner()); }
+    function ownerDelete() { return isAdmin() || ownsIt(); }
+
+    // Admins are listed by hand in the console; nobody can add themselves.
+    match /admins/{id} {
+      allow read: if signedIn() && id == uid();
+      allow write: if false;
+    }
+
+    // Profiles: anyone can read; each person writes only their own.
+    match /profiles/{id} {
+      allow read: if true;
+      allow create, update: if signedIn() && id == uid();
+      allow delete: if signedIn() && (id == uid() || isAdmin());
+    }
+
+    // Public content: anyone can read; signed-in people create their own; owners or admins edit and delete.
+    match /{col}/{id} {
+      allow read: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'];
+      allow create: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'] && createsOwn();
+      allow update: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'] && ownerEdit();
+      allow delete: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'] && ownerDelete();
+    }
+
+    // Claiming: when an artist owns the name (artists/a_<key>), songs and albums the app team
+    // uploaded under that name can pass to them. Only the owner, artist and claimedFrom fields change.
+    function teamUpload() { return exists(/databases/$(database)/documents/admins/$(resource.data.by)); }
+    function ownsArtistKey(k) {
+      return exists(/databases/$(database)/documents/artists/$('a_' + k))
+        && get(/databases/$(database)/documents/artists/$('a_' + k)).data.by == uid();
+    }
+    function claimTransfer() {
+      return signedIn() && ('ak' in resource.data) && teamUpload()
+        && request.resource.data.by == uid() && request.resource.data.ak == resource.data.ak
+        && request.resource.data.claimedFrom == resource.data.by
+        && ownsArtistKey(resource.data.ak)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['by', 'artist', 'claimedFrom']);
+    }
+    match /music/{id} { allow update: if claimTransfer(); }
+    match /albums/{id} { allow update: if claimTransfer(); }
+
+    // Song requests on a radio show: the listener asks, the host accepts or declines.
+    match /requests/{id} {
+      allow read: if true;
+      allow create: if createsOwn();
+      allow update: if signedIn() && request.resource.data.by == resource.data.by;
+      allow delete: if ownerDelete();
+    }
+
+    // Artist names: only admins can set the verified flag (stream/follower checks run in the app).
+    match /artists/{id} {
+      allow read: if true;
+      allow create: if createsOwn() && !('verified' in request.resource.data);
+      allow update: if isAdmin() || (ownsIt() && keepsOwner() && request.resource.data.get('verified', null) == resource.data.get('verified', null));
+      allow delete: if ownerDelete();
+    }
+
+    // Playlists: public ones anyone can read; private ones only their owner.
+    match /pls/{id} {
+      allow read: if resource.data.private != true || ownsIt() || isAdmin();
+      allow create: if createsOwn();
+      allow update: if ownerEdit();
+      allow delete: if ownerDelete();
+    }
+
+    // Artist-name claims and verification requests: the requester and admins.
+    match /claims/{id} {
+      allow read: if signedIn() && (resource.data.by == uid() || isAdmin());
+      allow create: if createsOwn() && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+      allow delete: if ownerDelete();
+    }
+    match /verifs/{id} {
+      allow read: if signedIn() && (resource.data.by == uid() || isAdmin());
+      allow create: if createsOwn() && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+      allow delete: if ownerDelete();
+    }
+
+    // Reports: anyone signed in can file one; only admins can read or act on them.
+    match /reports/{id} {
+      allow create: if createsOwn() && request.resource.data.status == 'open';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Blocks: private to the person who blocked.
+    match /blocks/{id} {
+      allow read: if signedIn() && resource.data.by == uid();
+      allow create: if createsOwn();
+      allow delete: if ownsIt();
+    }
+
+    // Friends: the two people involved.
+    match /friends/{id} {
+      allow read: if signedIn() && (resource.data.a == uid() || resource.data.b == uid());
+      allow create: if signedIn() && (request.resource.data.a == uid() || request.resource.data.b == uid());
+      allow update, delete: if signedIn() && (resource.data.a == uid() || resource.data.b == uid());
+    }
+
+    // Direct messages: only sender and recipient can read.
+    match /msgs/{id} {
+      allow read: if signedIn() && (resource.data.by == uid() || resource.data.to == uid());
+      allow create: if createsOwn();
+      allow delete: if ownsIt();
+    }
+
+    // Each person's private data.
+    match /data/users/{owner}/{rest=**} {
+      allow read, write: if signedIn() && owner == uid();
+    }
+  }
+}
