@@ -548,7 +548,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
         <div class="up-lbl">Credits <span class="up-opt">Optional</span></div>
         <div class="up-group"><label class="up-row"><span>Featuring</span><input id="muFeat" placeholder="Add artist" maxlength="120" autocomplete="off"></label><label class="up-row"><span>Producer</span><input id="muProd" placeholder="Add name" maxlength="120" autocomplete="off"></label><label class="up-row"><span>Sound engineer</span><input id="muEng" placeholder="Add name" maxlength="120" autocomplete="off"></label></div>
         <div class="up-lbl">Type</div>
-        <div class="seg kind" id="muSeg"><button type="button" data-c="music" aria-pressed="false"><i class="ki"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i><span class="kt"><b>Trending Songs</b><small>New music & hits</small></span></button><button type="button" data-c="gospel" aria-pressed="true"><i class="ki"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><span class="kt"><b>Gospel</b><small>Praise & worship</small></span></button><button type="button" data-c="comedy" aria-pressed="false"><i class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.2c1 1.6 2.3 2.4 4 2.4s3-.8 4-2.4"/><path d="M8.6 9.6h.01M15.4 9.6h.01" stroke-width="2.6"/></svg></i><span class="kt"><b>Comedy</b><small>Skits & stand-up</small></span></button><button type="button" data-c="podcast" aria-pressed="false"><i class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><span class="kt"><b>Podcast</b><small>Talks & episodes</small></span></button></div>
+        <div class="seg kind" id="muSeg"><button type="button" data-c="music" aria-pressed="false"><i class="ki"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i><span class="kt"><b>Trending Songs</b><small>New music & hits</small></span></button><button type="button" data-c="gospel" aria-pressed="true"><i class="ki"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><span class="kt"><b>Gospel</b><small>Praise & worship</small></span></button><button type="button" data-c="comedy" aria-pressed="false"><i class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7.5L7 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" stroke-linejoin="round"/><path d="M8.5 11.6c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/></svg></i><span class="kt"><b>Comedy</b><small>Skits & stand-up</small></span></button><button type="button" data-c="podcast" aria-pressed="false"><i class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><span class="kt"><b>Podcast</b><small>Talks & episodes</small></span></button></div>
         <div class="up-lbl">Audio</div>
         <label class="up-file"><span class="up-fic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="up-fname" id="muFileName">Choose audio file<span class="small">MP3, M4A, WAV or music video</span></span><svg class="up-chev2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input id="muFile" type="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.mp4,.m4v,.mov" hidden></label>
         <div class="mx-card" id="muMx" hidden></div>
@@ -3152,8 +3152,8 @@ document.addEventListener('pointercancel',()=>setTimeout(amRelease,80),true);
 document.addEventListener('pointerup',()=>{if(amTouch){clearTimeout(amTouchT);amTouchT=setTimeout(amRelease,400)}},true);
 let amRT=0;function amRender(){if(amRT)return;amRT=requestAnimationFrame(()=>{amRT=0;try{renderMusic()}catch(e){}try{renderRadio()}catch(e){}try{amFlSync()}catch(e){}})}
 /* ===== MUSIC VIDEOS: a home shelf and a full-screen, swipeable viewer ===== */
-const amMV=(()=>{try{return JSON.parse(lsGet('am-mv')||'{}')}catch(e){return{}}})();
-const isMV=m=>!!m&&!!m.asset&&(m.mv===true||amMV[m.id]===1);
+const amMV=(()=>{try{return JSON.parse(lsGet('am-mv2')||'{}')}catch(e){return{}}})();
+const isMV=m=>!!m&&!!m.asset&&amMV[m.id]===1;
 const mvSrc=m=>BLOB(m.asset);
 function mvList(f){return music.filter(m=>isMV(m)&&relLive(m)&&!blocked.has(m.by)&&(!f||f==='all'||catOf(m)===f)).sort((a,b)=>((plCount[b.id]||0)-(plCount[a.id]||0))||(b.at-a.at))}
 const mvDur=m=>{const d=m.dur||0;return d?Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0'):''};
@@ -3161,10 +3161,13 @@ function mvShelf(f){const L=mvList(f).slice(0,14);if(!L.length)return'';
   return `<div class="sec-h"><h3>Music videos</h3>${L.length>2?`<button data-mvall="1">See all</button>`:''}</div><div class="hscroll mvrow">`+L.map(m=>`<button class="mvcard" data-mv="${esc(m.id)}" aria-label="Watch ${esc(m.title)}"><span class="mv-th">${cover(m)}<span class="mv-pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>${mvDur(m)?`<span class="mv-d">${mvDur(m)}</span>`:''}</span><b>${esc(m.title)}${m.explicit?'<em class="eb" title="Explicit">E</em>':''}</b><span class="small">${esc(artistLine(m))}</span></button>`).join('')+`</div>`}
 /* find out which older uploads carry a picture track (MP4 music videos), a few at a time, metadata only */
 let amProbing=false;
-function amProbeMV(){if(amProbing)return;const C=music.filter(m=>m.asset&&!m.fmt&&!m.link&&!m.demo&&m.mv===undefined&&amMV[m.id]===undefined).slice(0,40);if(!C.length)return;amProbing=true;let i=0,live=0,found=false;
+function amProbeMV(){if(amProbing||(typeof amSlow==='function'&&amSlow()))return;const C=music.filter(m=>m.asset&&!m.fmt&&!m.link&&!m.demo&&amMV[m.id]===undefined).sort((a,b)=>(b.mv===true)-(a.mv===true)).slice(0,20);if(!C.length)return;amProbing=true;let i=0,live=0,found=false;
   const next=()=>{while(live<3&&i<C.length){const m=C[i++];live++;const v=document.createElement('video');v.muted=true;v.preload='metadata';v.playsInline=true;let done=false;
-      const fin=r=>{if(done)return;done=true;live--;amMV[m.id]=r;if(r===1)found=true;try{v.removeAttribute('src');v.load()}catch(e){}try{lsSet('am-mv',JSON.stringify(amMV))}catch(e){}if(i>=C.length&&!live){amProbing=false;if(found)amRender()}else next()};
-      v.onloadedmetadata=()=>fin(v.videoWidth>0&&v.videoHeight>0?1:0);v.onerror=()=>fin(0);setTimeout(()=>fin(0),15000);v.src=mvSrc(m)}};
+      const fin=r=>{if(done)return;done=true;live--;amMV[m.id]=r;if(r===1)found=true;try{v.removeAttribute('src');v.load()}catch(e){}try{lsSet('am-mv2',JSON.stringify(amMV))}catch(e){}if(i>=C.length&&!live){amProbing=false;if(found)amRender()}else next()};
+      v.crossOrigin='anonymous';
+      v.onloadedmetadata=()=>{if(!(v.videoWidth>0&&v.videoHeight>0))return fin(0);const D=isFinite(v.duration)&&v.duration>0?v.duration:60,c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d',{willReadFrequently:true});const at=[Math.min(3,D*.08),D*.35,D*.62];const fr=[];let k=0;
+        const grab=()=>{try{g.drawImage(v,0,0,16,16);fr.push(g.getImageData(0,0,16,16).data)}catch(e){return fin(1)}k++;if(k<at.length){v.currentTime=at[k]}else{let mx=0;for(let a=1;a<fr.length;a++){let df=0;for(let i=0;i<fr[0].length;i+=4)df+=Math.abs(fr[a][i]-fr[0][i])+Math.abs(fr[a][i+1]-fr[0][i+1])+Math.abs(fr[a][i+2]-fr[0][i+2]);mx=Math.max(mx,df/(16*16*3))}fin(mx>6?1:2)}};
+        v.onseeked=grab;v.currentTime=at[0]};v.onerror=()=>fin(0);setTimeout(()=>fin(0),25000);v.src=mvSrc(m)}};
   next()}
 setTimeout(()=>{try{amProbeMV()}catch(e){}},4000);setInterval(()=>{try{amProbeMV()}catch(e){}},60000);
 
@@ -3385,7 +3388,7 @@ document.addEventListener('click',async e=>{const pp=e.target.closest('[data-ppl
   if(d.sall){location.hash='radio';scrollTo(0,0);return}
   if(d.sback){if(location.hash!=='#listen')location.hash='listen';setLs('lib');libCat='all';renderMusic();scrollTo(0,0);return}
   if(d.shost){location.hash='radio';setTimeout(()=>$('stNew').click(),50);return}
-  if(d.artist){plFrom=libCat==='library'||libCat==='search'?libCat:'all';artistName=d.artist;libCat='artist';renderMusic();scrollTo(0,0);return}
+  if(d.artist){const onLs=['#listen','#search','#library',''].includes(location.hash);plFrom=!onLs?'me':libCat==='library'||libCat==='search'?libCat:'all';artistName=d.artist;libCat='artist';if(!onLs){setLs('lib');location.hash='listen';setTimeout(()=>{libCat='artist';artistName=d.artist;renderMusic();scrollTo(0,0)},0)}else{renderMusic();scrollTo(0,0)}return}
   if(d.psong){const sg=music.find(m=>m.id===d.psong);if(libCat==='search'&&$('libQ').value.trim())saveRS($('libQ').value);if(!sg||!sg.asset)return;if(d.rs)saveRS(d.rs);if(shuffleOn){startList(music.filter(m=>catOf(m)===catOf(sg)),sg);return}queue=music.filter(m=>m.asset&&catOf(m)===catOf(sg)).sort((a,c)=>a.at-c.at);qi=queue.findIndex(s=>s.id===sg.id);playLib();$('np').hidden=false;syncNP();return}
   if(d.pplay){playCat(d.pplay);return}
   if(d.plback){if(plFrom==='me'){libCat='all';plFrom='all';location.hash='me';return}if(plFrom==='person'&&personFrom){libCat='all';plFrom='all';showPerson(personFrom);return}libCat=plFrom==='library'?'library':plFrom==='search'?'search':'all';renderMusic();scrollTo(0,0);return}
@@ -3465,13 +3468,13 @@ function onbStep(n){onbS=n;$('onbS0').hidden=n!==0;$('onbS1').hidden=n!==1;$('on
 function onbToggleG(k,b){onbG.has(k)?onbG.delete(k):onbG.add(k);b.classList.toggle('on',onbG.has(k))}
 function onbToggleA(n,b){onbA.has(n)?onbA.delete(n):onbA.add(n);b.classList.toggle('on',onbA.has(n));if(navigator.vibrate)navigator.vibrate(6);onbFoot()}
 function openOnb(edit){onbG=new Set();onbA=new Set(edit?myFollowing().map(f=>f.name):[]);$('onb').hidden=false;document.body.classList.add('onb-on');onbStep(edit?1:0)}
-function onbClose(skip){$('onb').hidden=true;document.body.classList.remove('onb-on');lsSet('aciel-onb','1')}
+function onbClose(skip){$('onb').hidden=true;document.body.classList.remove('onb-on');lsSet('aciel-onb','1');try{if(db&&me&&profs[me])db.doc('profiles/'+me).update({onb:true}).catch(()=>{})}catch(e){}}
 async function onbFinish(){onbG.forEach(k=>{if(k.startsWith('g:'))taste.g=Object.assign(taste.g||{},{[k.slice(2)]:3});else taste.c[k]=(taste.c[k]||0)+3});
   onbA.forEach(n=>tasteArtist(n,4));tSave();
   if(db&&me){for(const n of onbA){if(isFollowing(n))continue;const k=fkey(n),id='follows/'+k.replace(/[^a-z0-9]+/g,'-').slice(0,60)+'_'+me;try{await db.doc(id).set({key:k,name:String(n).trim(),by:me,at:Date.now()})}catch(e){}}}
   onbClose();renderMusic();if(typeof renderProfile==='function')renderProfile();msg(onbA.size?'Home is tuned to your taste':'All set')}
 $('onbQ').addEventListener('input',onbRenderA);
-setTimeout(()=>{try{if(me&&!lsGet('aciel-onb')&&music.length&&!location.hash.startsWith('#setup'))openOnb(false)}catch(e){}},900);
+{let tries=0;const t=setInterval(()=>{tries++;try{if(lsGet('aciel-onb')){clearInterval(t);return}if(!profReady&&tries<20)return;clearInterval(t);const p=me&&profs[me];if(p&&(p.role||p.onb||p.un||(typeof myFollowing==='function'&&myFollowing().length))){lsSet('aciel-onb','1');if(p.role&&!lsGet('aciel-role'))lsSet('aciel-role',p.role);return}if(me&&music.length&&!location.hash.startsWith('#setup')&&!location.hash.startsWith('#@')&&!location.hash.startsWith('#person'))openOnb(false)}catch(e){clearInterval(t)}},400)}
 /* a cover frame from a song video, when the artist adds no cover */
 function frameCover(file){return new Promise(res=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;let done=false;const fin=b=>{if(done)return;done=true;URL.revokeObjectURL(u);res(b)};
   setTimeout(()=>fin(null),8000);v.onloadedmetadata=()=>{try{v.currentTime=Math.min(9,(v.duration||2)*.25)}catch(e){fin(null)}};
@@ -4104,6 +4107,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=fd732de5">
+<link rel="stylesheet" href="/am-type.css?v=73e57556">
 </body>
 </html>
