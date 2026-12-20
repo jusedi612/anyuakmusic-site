@@ -230,20 +230,4 @@ html body .mv-s.loading .mv-el{opacity:0}
 html body .mv-spin{position:absolute;z-index:3;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.85);animation:amSpin .9s linear infinite;opacity:0;transition:opacity .3s;pointer-events:none}
 html body .mv-s.loading .mv-spin{opacity:1}
 html body .mv-s.loading .mv-big{opacity:0!important}
-/* YouTube slides */
-html body .mv-ytbox{position:relative;z-index:2;width:100%;max-width:min(100%,1200px);aspect-ratio:16/9;max-height:calc(100% - 200px);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
-html body .mv-ytposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:opacity .4s}
-html body .mv-ytf{position:absolute;inset:0;width:100%;height:100%;border:0}
-html body .mv-s.yt:not(.loading) .mv-ytposter{opacity:0}
-html body .mv-s.yt .mv-meta{pointer-events:none}html body .mv-s.yt .mv-meta > *{pointer-events:auto}
-/* YouTube link preview in the upload sheet */
-html body .yt-prev{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
-html:not(.noir) body .yt-prev{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.07)}
-html body .yt-prev[hidden]{display:none!important}
-html body .yt-th{flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
-html body .yt-th img{width:100%;height:100%;object-fit:cover;display:block}
-html body .yt-tx{min-width:0}
-html body .yt-tx b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html body .yt-tx span{display:block;font-size:12.5px;opacity:.65;margin-top:3px}
 html body .up-link summary{font-weight:500}
-html body .yt-prev, html body .yt-tx{text-align:left!important}
