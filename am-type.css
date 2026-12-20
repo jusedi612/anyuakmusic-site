@@ -231,3 +231,6 @@ html body .mv-spin{position:absolute;z-index:3;left:50%;top:50%;width:44px;heigh
 html body .mv-s.loading .mv-spin{opacity:1}
 html body .mv-s.loading .mv-big{opacity:0!important}
 html body .up-link summary{font-weight:500}
+html body .s1-acts{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html body .s1-acts .s1-btn{flex:1 1 auto!important;min-width:0;white-space:nowrap}
+html body .mv-b svg, html body .mv-x svg, html body .mv-snd svg{display:block}
