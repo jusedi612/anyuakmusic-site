@@ -1,5 +1,5 @@
 /* ===== Type system: Apple's San Francisco on Apple devices (iPhone, iPad, Mac), Inter everywhere else ===== */
-html body, html body *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif!important}
+html body, html body *, html body [class], html body [id]{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif!important}
 html body{font-weight:400;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1}
 
 /* display: bold, tight, sentence case */
@@ -53,8 +53,9 @@ html.noir body button.flag .fl-play.on::after { border-color: #f1eee9; opacity: 
 
 /* ===== Playlist / artist header: big artwork and a soft colour wash taken from the cover (Apple Music, Spotify) ===== */
 html body #libHero{position:relative;isolation:isolate}
-html body #libHero::before{content:"";position:absolute;left:-40px;right:-40px;top:-120px;height:520px;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,var(--amb,rgba(120,104,86,.32)) 0%,rgba(0,0,0,0) 100%);transition:background .6s ease}
+html body #libHero::before{content:none}
+html body #libHero.amb-on::before{content:"";position:absolute;left:-40px;right:-40px;top:-260px;height:660px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--amb,rgba(120,104,86,.30)) 0%,var(--amb,rgba(120,104,86,.30)) 30%,rgba(0,0,0,0) 100%);transition:background .6s ease}
 html:not(.noir) body #libHero::before{opacity:.55}
 @media (max-width:1023px){
   html body #libHero{display:grid!important;grid-template-columns:1fr!important;justify-items:stretch;padding-top:4px}
@@ -112,3 +113,18 @@ html:not(.noir) body .un-pick{border-color:rgba(0,0,0,.3)}
 html body .prow .lc.round, html body .prow .lc.round .av{border-radius:50%!important;overflow:hidden}
 html.noir body .un-in input, html.noir body .un-in input:focus{background:transparent!important;border:0!important}
 html body .prow .lc .av{width:100%!important;height:100%!important;font-size:20px}
+
+/* ===== signed-out Profile tab ===== */
+html body .am-gp{max-width:380px;margin:56px auto 0;padding:0 8px;text-align:center;display:flex;flex-direction:column;align-items:center}
+html body .am-gp-av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2a2622,#151311);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);color:#a39b90;margin-bottom:22px}
+html:not(.noir) body .am-gp-av{background:linear-gradient(145deg,#ecebe8,#dcdad5);color:#77716a}
+html body .am-gp-av svg{width:44px;height:44px}
+html body .am-gp h2{font-size:26px!important;margin:0 0 8px!important}
+html body .am-gp p{margin:0 0 26px;font-size:15px;line-height:1.45;opacity:.68}
+html body .am-gp button{width:100%;height:50px;border-radius:999px;font-size:16px!important;font-weight:600!important;cursor:pointer;margin-bottom:12px;transition:transform .15s}
+html body .am-gp button:active{transform:scale(.98)}
+html body .am-gp-1{background:#f1eee9!important;color:#0b0a09!important;border:0!important}
+html body .am-gp-2{background:transparent!important;color:inherit!important;border:1px solid rgba(241,238,233,.32)!important}
+html:not(.noir) body .am-gp-1{background:#111!important;color:#fff!important}
+html:not(.noir) body .am-gp-2{border-color:rgba(0,0,0,.25)!important}
+html body .am-gp h2, html.noir body .am-gp h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important}
