@@ -3248,7 +3248,7 @@ function verifyUpload(id,expect,wrapped){return new Promise(res=>{if(wrapped)ret
   a.onerror=()=>fin({ok:false,why:'play'});setTimeout(()=>fin({ok:true,soft:true}),20000);a.src=BLOB(id)})}
 const fileDur=f=>new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';
   a.onloadedmetadata=()=>{res(isFinite(a.duration)?Math.round(a.duration):0);URL.revokeObjectURL(u)};a.onerror=()=>res(0);setTimeout(()=>res(0),8000);a.src=u});
-$('muFile').onchange=()=>{const f=$('muFile').files[0];try{$('muNote').textContent=f&&upTooBig(f)?upBigMsg(f):''}catch(x){}$('muFileName').innerHTML=f?esc(f.name)+'<span class="small">'+(f.size/1048576).toFixed(1)+' MB · ready</span>':'Choose a song or music video<span class="small">MP3, M4A, WAV · music videos as MP4 up to 150 MB</span>';muMx=null;if(f)mxRun(f,'muMx',r=>{muMx=r});else{$('muMx').hidden=true}if(f){const g=guessFromName(f.name),A=window.__muAuto||{};[['muTitle','title'],['muArtist','artist'],['muFeat','feat'],['muGenre','genre']].forEach(([el,k])=>{const v=$(el).value;if(!v||v===A[k])$(el).value=g[k]||''});window.__muAuto=g;if(!$('muTitle').value){$('muNote').textContent='Add the song’s title.';try{$('muTitle').focus()}catch(e){}}else $('muNote').textContent=''}};
+$('muFile').onchange=()=>{const f=$('muFile').files[0];muSmall=null;try{if(f&&upTooBig(f)&&upIsVid(f)&&shrinkOK()){$('muNote').innerHTML=esc(upBigMsg(f).replace(/ Export it.*$/,''))+'<br><button type="button" class="vs-btn" data-vshrink="1">Make it smaller for me</button>'}else $('muNote').textContent=f&&upTooBig(f)?upBigMsg(f):''}catch(x){}$('muFileName').innerHTML=f?esc(f.name)+'<span class="small">'+(f.size/1048576).toFixed(1)+' MB · ready</span>':'Choose a song or music video<span class="small">MP3, M4A, WAV · music videos as MP4 up to 150 MB</span>';muMx=null;if(f)mxRun(f,'muMx',r=>{muMx=r});else{$('muMx').hidden=true}if(f){const g=guessFromName(f.name),A=window.__muAuto||{};[['muTitle','title'],['muArtist','artist'],['muFeat','feat'],['muGenre','genre']].forEach(([el,k])=>{const v=$(el).value;if(!v||v===A[k])$(el).value=g[k]||''});window.__muAuto=g;if(!$('muTitle').value){$('muNote').textContent='Add the song’s title.';try{$('muTitle').focus()}catch(e){}}else $('muNote').textContent=''}};
 $('muTitle').addEventListener('input',()=>{const n=$('muNote');if(/^Add (the song’s|a song) title\.$/.test(n.textContent))n.textContent=''});
 $('libQ').oninput=()=>{cancelAnimationFrame(qRaf);qRaf=requestAnimationFrame(()=>{renderMusic();const l=$('libQ');if(document.activeElement!==l)l.focus()})};let qRaf=0;
 $('libQ').onkeydown=e=>{if(e.key==='Enter'){saveRS($('libQ').value);$('libQ').blur()}};
@@ -3297,7 +3297,7 @@ $('pForm').onsubmit=async e=>{e.preventDefault();if(!need())return;const t=$('pT
 $('evForm').onsubmit=async e=>{e.preventDefault();if(await save('events/'+newId(),{title:$('evTitle').value.trim(),date:$('evDate').value,time:$('evTime').value,place:$('evPlace').value.trim(),desc:$('evDesc').value.trim()},'evForm'))msg('Event posted')};
 $('dmForm').onsubmit=async e=>{e.preventDefault();if(!need()||!openDm||!isFriend(openDm))return;const t=$('dmIn').value.trim();if(!t)return;$('dmIn').value='';
   try{await put('msgs/'+newId(),{text:t,to:openDm,pair:pairKey(me,openDm)});$('dmMsgs').dataset.init=''}catch(err){msg('Could not send.');$('dmIn').value=t}};
-$('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return;const f=$('muFile').files[0],link=$('muLink').value.trim();
+$('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return;if(muShrinking){$('muNote').textContent='Your video is still being made smaller. Keep this screen open.';return}const f=muSmall||$('muFile').files[0],link=$('muLink').value.trim();
   if(!db||!me){AMSignIn('Log in to upload.');return}
   if(!$('muTitle').value.trim()){$('muNote').textContent='Add a song title.';$('muTitle').focus();return}
   {const bl=nameTaken($('muArtist').value.trim()||nm(me));if(bl){$('muNote').textContent=bl;$('muArtist').focus();return}}
@@ -3895,6 +3895,36 @@ function cleanTitle(t){let s=String(t||'');const o=s;
 const UPBIG='That file is too big. Songs can be up to 60 MB and music videos up to 150 MB.',UPBAD='That format can’t play everywhere. Use MP3, M4A, WAV, FLAC or an MP4 video.';
 function upIsVid(f){return /^video\//.test(f.type||'')||/\.(mp4|m4v|mov|webm|3gp)$/i.test(f.name||'')}
 function upTooBig(f){return !!f&&f.size>(upIsVid(f)?150:60)*1048576}
+/* ===== shrink a big music video on the device: 720p MP4 that fits under the upload limit ===== */
+let muSmall=null,muShrinking=false;
+function shrinkType(){try{for(const t of ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t))return t}catch(e){}return''}
+const shrinkOK=()=>!!shrinkType()&&!!HTMLCanvasElement.prototype.captureStream&&!!(window.AudioContext||window.webkitAudioContext);
+async function shrinkVideo(file,onp){const T=shrinkType();if(!T)throw new Error('nosupport');
+  const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(file);
+  const C=window.AudioContext||window.webkitAudioContext,ac=new C();try{await ac.resume()}catch(e){}
+  try{await v.play();v.pause()}catch(e){}
+  if(!(v.videoWidth>0))await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error('read'));setTimeout(()=>rej(new Error('read')),20000)});
+  v.currentTime=0;const dur=v.duration;if(!isFinite(dur)||dur<=0)throw new Error('read');
+  const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),W=Math.round(v.videoWidth*sc/2)*2,H=Math.round(v.videoHeight*sc/2)*2;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);
+  const stream=cv.captureStream(30);const src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const vb=Math.max(6e5,Math.min(2.6e6,Math.floor(138*8*1048576/dur)-170000));
+  const rec=new MediaRecorder(stream,{mimeType:T,videoBitsPerSecond:vb,audioBitsPerSecond:160000});const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+  const stopped=new Promise(r=>rec.onstop=r);let live=true;
+  const draw=()=>{if(!live)return;try{g.drawImage(v,0,0,W,H)}catch(e){}onp&&onp(Math.min(1,v.currentTime/dur),v.currentTime,dur);if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(draw);else requestAnimationFrame(draw)};
+  rec.start(1000);await v.play();draw();
+  await new Promise((res,rej)=>{v.onended=res;v.onerror=()=>rej(new Error('read'))});live=false;await new Promise(r=>setTimeout(r,300));rec.stop();await stopped;
+  try{lock&&lock.release()}catch(e){}try{ac.close()}catch(e){}URL.revokeObjectURL(v.src);
+  const out=new File([new Blob(chunks,{type:'video/mp4'})],file.name.replace(/\.[a-z0-9]+$/i,'')+' (720p).mp4',{type:'video/mp4'});return out}
+window.amShrink=shrinkVideo;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-vshrink]');if(!b)return;e.preventDefault();e.stopPropagation();const f=$('muFile').files[0];if(!f||muShrinking)return;
+  muShrinking=true;$('muSave').disabled=true;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  $('muNote').innerHTML='<span class="vs-row"><span class="vs-bar"><i id="vsBar"></i></span><span id="vsTx">Making your video smaller…</span></span><span class="small" style="display:block;margin-top:6px">This plays the video through once, so it takes about as long as the video. Keep this screen open.</span>';
+  try{const out=await shrinkVideo(f,(p,t,d)=>{const bar=$('vsBar'),tx=$('vsTx');if(bar)bar.style.transform='scaleX('+p+')';if(tx)tx.textContent='Making your video smaller · '+fmt(t)+' of '+fmt(d)});
+    if(out.size>150*1048576)throw new Error('still');muSmall=out;$('muNote').textContent='Ready: your video is now '+(out.size/1048576).toFixed(0)+' MB at 720p. Tap Upload.'}
+  catch(err){muSmall=null;$('muNote').textContent=err&&err.message==='still'?'The video is still too long to fit. Trim it, or export it at 720p and try again.':'This device couldn’t make the video smaller. Export it at 1080p or 720p in iMovie, CapCut or Photos and try again.'}
+  muShrinking=false;$('muSave').disabled=false},true);
 function upBigMsg(f){if(!f)return UPBIG;const mb=Math.round(f.size/1048576);return upIsVid(f)?'This video is '+mb+' MB. Music videos can be up to 150 MB. Export it at 1080p or 720p (in iMovie, CapCut or Photos → Edit → share) and it will fit.':'This song is '+mb+' MB. Songs can be up to 60 MB. Export it as MP3 or M4A and it will fit.'}
 function upBadType(f){return /\.(ogg|oga|opus|aiff?|wma|amr|mid|midi)$/i.test(f.name||'')||/audio\/(ogg|opus|aiff|x-aiff|x-ms-wma|amr)/.test(f.type||'')}
 function upErr(err){const c=String(err&&(err.code||err.message)||'');
@@ -4130,6 +4160,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=53750212">
+<link rel="stylesheet" href="/am-type.css?v=fafcfea3">
 </body>
 </html>
