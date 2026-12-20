@@ -3248,7 +3248,7 @@ function verifyUpload(id,expect,wrapped){return new Promise(res=>{if(wrapped)ret
   a.onerror=()=>fin({ok:false,why:'play'});setTimeout(()=>fin({ok:true,soft:true}),20000);a.src=BLOB(id)})}
 const fileDur=f=>new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';
   a.onloadedmetadata=()=>{res(isFinite(a.duration)?Math.round(a.duration):0);URL.revokeObjectURL(u)};a.onerror=()=>res(0);setTimeout(()=>res(0),8000);a.src=u});
-$('muFile').onchange=()=>{const f=$('muFile').files[0];muSmall=null;try{if(f&&upTooBig(f)&&upIsVid(f)&&shrinkOK()){$('muNote').innerHTML=esc(upBigMsg(f).replace(/ Export it.*$/,''))+'<br><button type="button" class="vs-btn" data-vshrink="1">Make it smaller for me</button>'}else $('muNote').textContent=f&&upTooBig(f)?upBigMsg(f):''}catch(x){}$('muFileName').innerHTML=f?esc(f.name)+'<span class="small">'+(f.size/1048576).toFixed(1)+' MB · ready</span>':'Choose a song or music video<span class="small">MP3, M4A, WAV · music videos as MP4 up to 150 MB</span>';muMx=null;if(f)mxRun(f,'muMx',r=>{muMx=r});else{$('muMx').hidden=true}if(f){const g=guessFromName(f.name),A=window.__muAuto||{};[['muTitle','title'],['muArtist','artist'],['muFeat','feat'],['muGenre','genre']].forEach(([el,k])=>{const v=$(el).value;if(!v||v===A[k])$(el).value=g[k]||''});window.__muAuto=g;if(!$('muTitle').value){$('muNote').textContent='Add the song’s title.';try{$('muTitle').focus()}catch(e){}}else $('muNote').textContent=''}};
+$('muFile').onchange=()=>{const f=$('muFile').files[0];muSmall=null;try{if(f&&upTooBig(f)&&upIsVid(f)&&shrinkOK()){$('muNote').innerHTML=esc(upBigMsg(f).replace(/ Export it.*$/,''))+'<br>Tap Upload and the app will make it smaller for you first, or <button type="button" class="vs-btn" data-vshrink="1">Make it smaller now</button>'}else $('muNote').textContent=f&&upTooBig(f)?upBigMsg(f):''}catch(x){}$('muFileName').innerHTML=f?esc(f.name)+'<span class="small">'+(f.size/1048576).toFixed(1)+' MB · ready</span>':'Choose a song or music video<span class="small">MP3, M4A, WAV · music videos as MP4 up to 150 MB</span>';muMx=null;if(f)mxRun(f,'muMx',r=>{muMx=r});else{$('muMx').hidden=true}if(f){const g=guessFromName(f.name),A=window.__muAuto||{};[['muTitle','title'],['muArtist','artist'],['muFeat','feat'],['muGenre','genre']].forEach(([el,k])=>{const v=$(el).value;if(!v||v===A[k])$(el).value=g[k]||''});window.__muAuto=g;if(!$('muTitle').value){$('muNote').textContent='Add the song’s title.';try{$('muTitle').focus()}catch(e){}}else $('muNote').textContent=''}};
 $('muTitle').addEventListener('input',()=>{const n=$('muNote');if(/^Add (the song’s|a song) title\.$/.test(n.textContent))n.textContent=''});
 $('libQ').oninput=()=>{cancelAnimationFrame(qRaf);qRaf=requestAnimationFrame(()=>{renderMusic();const l=$('libQ');if(document.activeElement!==l)l.focus()})};let qRaf=0;
 $('libQ').onkeydown=e=>{if(e.key==='Enter'){saveRS($('libQ').value);$('libQ').blur()}};
@@ -3302,7 +3302,7 @@ $('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return
   if(!$('muTitle').value.trim()){$('muNote').textContent='Add a song title.';$('muTitle').focus();return}
   {const bl=nameTaken($('muArtist').value.trim()||nm(me));if(bl){$('muNote').textContent=bl;$('muArtist').focus();return}}
   if(!f&&!safeUrl(link)){$('muNote').textContent='Choose an audio file, or paste an https:// link.';return}
-  if(upTooBig(f)){$('muNote').textContent=upBigMsg(f);return}
+  if(upTooBig(f)){if(upIsVid(f)&&!muSmall&&shrinkOK()){muAutoUp=true;window.amDoShrink();return}$('muNote').textContent=upBigMsg(f)+(upIsVid(f)&&!shrinkOK()?' (This browser can’t shrink videos itself.)':'');return}
   if(f&&upBadType(f)){$('muNote').textContent=UPBAD;return}
   if(!$('muRights').checked){$('muNote').textContent=f&&upIsVid(f)?'Confirm you own this video or have permission to share it.':'Confirm you own this song or have permission to share it.';$('muRights').focus();return}
   let asset='',dur=0;if(f){if(!assets){$('muNote').textContent='Uploading isn’t available for your access — paste a link instead.';return}
@@ -3896,10 +3896,10 @@ const UPBIG='That file is too big. Songs can be up to 60 MB and music videos up 
 function upIsVid(f){return /^video\//.test(f.type||'')||/\.(mp4|m4v|mov|webm|3gp)$/i.test(f.name||'')}
 function upTooBig(f){return !!f&&f.size>(upIsVid(f)?150:60)*1048576}
 /* ===== shrink a big music video on the device: 720p MP4 that fits under the upload limit ===== */
-let muSmall=null,muShrinking=false;
+var muSmall=null,muShrinking=false;
 function shrinkType(){try{for(const t of ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t))return t}catch(e){}return''}
-const shrinkOK=()=>!!shrinkType()&&!!HTMLCanvasElement.prototype.captureStream&&!!(window.AudioContext||window.webkitAudioContext);
-async function shrinkVideo(file,onp){const T=shrinkType();if(!T)throw new Error('nosupport');
+function shrinkOK(){return !!shrinkType()&&!!HTMLCanvasElement.prototype.captureStream&&!!(window.AudioContext||window.webkitAudioContext)}
+window.shrinkVideo=async function(file,onp){const T=shrinkType();if(!T)throw new Error('nosupport');
   const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(file);
   const C=window.AudioContext||window.webkitAudioContext,ac=new C();try{await ac.resume()}catch(e){}
   try{await v.play();v.pause()}catch(e){}
@@ -3918,13 +3918,15 @@ async function shrinkVideo(file,onp){const T=shrinkType();if(!T)throw new Error(
   try{lock&&lock.release()}catch(e){}try{ac.close()}catch(e){}URL.revokeObjectURL(v.src);
   const out=new File([new Blob(chunks,{type:'video/mp4'})],file.name.replace(/\.[a-z0-9]+$/i,'')+' (720p).mp4',{type:'video/mp4'});return out}
 window.amShrink=shrinkVideo;
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-vshrink]');if(!b)return;e.preventDefault();e.stopPropagation();const f=$('muFile').files[0];if(!f||muShrinking)return;
+var muAutoUp=false;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vshrink]');if(!b)return;e.preventDefault();e.stopPropagation();muAutoUp=false;window.amDoShrink()},true);
+window.amDoShrink=async function(){const f=$('muFile').files[0];if(!f||muShrinking)return;
   muShrinking=true;$('muSave').disabled=true;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   $('muNote').innerHTML='<span class="vs-row"><span class="vs-bar"><i id="vsBar"></i></span><span id="vsTx">Making your video smaller…</span></span><span class="small" style="display:block;margin-top:6px">This plays the video through once, so it takes about as long as the video. Keep this screen open.</span>';
   try{const out=await shrinkVideo(f,(p,t,d)=>{const bar=$('vsBar'),tx=$('vsTx');if(bar)bar.style.transform='scaleX('+p+')';if(tx)tx.textContent='Making your video smaller · '+fmt(t)+' of '+fmt(d)});
     if(out.size>150*1048576)throw new Error('still');muSmall=out;$('muNote').textContent='Ready: your video is now '+(out.size/1048576).toFixed(0)+' MB at 720p. Tap Upload.'}
-  catch(err){muSmall=null;$('muNote').textContent=err&&err.message==='still'?'The video is still too long to fit. Trim it, or export it at 720p and try again.':'This device couldn’t make the video smaller. Export it at 1080p or 720p in iMovie, CapCut or Photos and try again.'}
-  muShrinking=false;$('muSave').disabled=false},true);
+  catch(err){muSmall=null;muAutoUp=false;$('muNote').textContent=err&&err.message==='still'?'The video is still too long to fit. Trim it, or export it at 720p and try again.':'This device couldn’t make the video smaller. Export it at 1080p or 720p in iMovie, CapCut or Photos and try again.'}
+  muShrinking=false;$('muSave').disabled=false;if(muSmall&&muAutoUp){muAutoUp=false;setTimeout(()=>{try{$('muForm').requestSubmit?$('muForm').requestSubmit():$('muSave').click()}catch(e){$('muSave').click()}},400)}}
 function upBigMsg(f){if(!f)return UPBIG;const mb=Math.round(f.size/1048576);return upIsVid(f)?'This video is '+mb+' MB. Music videos can be up to 150 MB. Export it at 1080p or 720p (in iMovie, CapCut or Photos → Edit → share) and it will fit.':'This song is '+mb+' MB. Songs can be up to 60 MB. Export it as MP3 or M4A and it will fit.'}
 function upBadType(f){return /\.(ogg|oga|opus|aiff?|wma|amr|mid|midi)$/i.test(f.name||'')||/audio\/(ogg|opus|aiff|x-aiff|x-ms-wma|amr)/.test(f.type||'')}
 function upErr(err){const c=String(err&&(err.code||err.message)||'');
