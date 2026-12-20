@@ -193,7 +193,6 @@ html body .up-rights{display:flex;gap:10px;align-items:flex-start;margin:14px 0 
 html body .up-rights input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:#f1eee9}
 html:not(.noir) body .up-rights input{accent-color:#111}
 
-html body .mv-el:not([src]){min-width:min(100%,540px);aspect-ratio:16/9;background:#0d0c0b}
 /* upload sheet title in calm sentence case */
 html body #muForm .up-h{font-size:17px!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.01em!important}
 /* rights checkbox, drawn to match the app */
@@ -210,3 +209,41 @@ html body #muForm .up-rights input[type=checkbox], html.noir body #muForm .up-ri
 html body #muForm .up-rights input[type=checkbox]:checked, html.noir body #muForm .up-rights input[type=checkbox]:checked{background:#f1eee9!important;border-color:#f1eee9!important}
 html:not(.noir) body #muForm .up-rights input[type=checkbox]{border-color:rgba(0,0,0,.35)!important}
 html:not(.noir) body #muForm .up-rights input[type=checkbox]:checked{background:#111!important;border-color:#111!important}
+/* no system play badge over videos (iOS draws one on paused inline video) */
+html body video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none!important}
+html body video::-webkit-media-controls{display:none!important}
+html body video::-webkit-media-controls-overlay-play-button{display:none!important}
+/* now playing: Video is a quiet round icon like the Save button, not a big pill */
+html body .np-mvb{width:40px!important;height:40px!important;padding:0!important;justify-content:center;border-radius:50%!important;margin-left:6px!important;border:1.5px solid rgba(241,238,233,.55)!important;background:transparent!important}
+html body .np-mvb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html body .np-mvb svg{width:20px!important;height:20px!important}
+/* sign-in sheet: provider buttons with the logo pinned left and the words centred (Apple / Spotify layout) */
+html body #amS button.pv{position:relative!important;justify-content:center!important;height:52px!important;min-height:52px!important;border-radius:999px!important}
+html body #amS button.pv > svg, html body #amS button.pv > img{position:absolute!important;left:22px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;margin:0!important}
+html body #amS h2{text-align:left}
+html body #amS .why{font-size:15px!important;line-height:1.45!important;margin-bottom:22px!important}
+html body #amS .fine{font-size:12px!important;line-height:1.5!important;opacity:.8}
+
+/* video loading: the blurred cover and a quiet ring, then the picture fades in when it is really playing */
+html body .mv-s .mv-el{transition:opacity .45s ease}
+html body .mv-s.loading .mv-el{opacity:0}
+html body .mv-spin{position:absolute;z-index:3;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.85);animation:amSpin .9s linear infinite;opacity:0;transition:opacity .3s;pointer-events:none}
+html body .mv-s.loading .mv-spin{opacity:1}
+html body .mv-s.loading .mv-big{opacity:0!important}
+/* YouTube slides */
+html body .mv-ytbox{position:relative;z-index:2;width:100%;max-width:min(100%,1200px);aspect-ratio:16/9;max-height:calc(100% - 200px);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+html body .mv-ytposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:opacity .4s}
+html body .mv-ytf{position:absolute;inset:0;width:100%;height:100%;border:0}
+html body .mv-s.yt:not(.loading) .mv-ytposter{opacity:0}
+html body .mv-s.yt .mv-meta{pointer-events:none}html body .mv-s.yt .mv-meta > *{pointer-events:auto}
+/* YouTube link preview in the upload sheet */
+html body .yt-prev{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+html:not(.noir) body .yt-prev{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.07)}
+html body .yt-prev[hidden]{display:none!important}
+html body .yt-th{flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+html body .yt-th img{width:100%;height:100%;object-fit:cover;display:block}
+html body .yt-tx{min-width:0}
+html body .yt-tx b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .yt-tx span{display:block;font-size:12.5px;opacity:.65;margin-top:3px}
+html body .up-link summary{font-weight:500}
+html body .yt-prev, html body .yt-tx{text-align:left!important}
