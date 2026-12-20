@@ -3151,6 +3151,22 @@ document.addEventListener('click',()=>{if(amTouch){amTouch=0;clearTimeout(amTouc
 document.addEventListener('pointercancel',()=>setTimeout(amRelease,80),true);
 document.addEventListener('pointerup',()=>{if(amTouch){clearTimeout(amTouchT);amTouchT=setTimeout(amRelease,400)}},true);
 let amRT=0;function amRender(){if(amRT)return;amRT=requestAnimationFrame(()=>{amRT=0;try{renderMusic()}catch(e){}try{renderRadio()}catch(e){}try{amFlSync()}catch(e){}})}
+/* ===== ADS: a few calm ad spots that keep the app free.
+   Google AdSense fills them once AM_ADS.client is set; until then they show Anyuak Music's own "Advertise with us" card.
+   Ad spots live outside the songs: never in the player, never between tracks, never in messages. ===== */
+const AM_ADS={client:'',slots:{feed:'',search:''}};
+const amAdNodes={};let amAdsLoaded=false;
+function amAdsScript(){if(amAdsLoaded||!AM_ADS.client)return;amAdsLoaded=true;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(AM_ADS.client);document.head.appendChild(sc)}
+
+function amAdNode(where){if(amAdNodes[where])return amAdNodes[where];const d=document.createElement('div');d.className='am-ad';
+  if(AM_ADS.client&&AM_ADS.slots[where]){amAdsScript();d.innerHTML=`<span class="am-ad-k">Sponsored</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(AM_ADS.client)}" data-ad-slot="${esc(AM_ADS.slots[where])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50)}
+  else d.innerHTML=`<span class="am-ad-k">Sponsored</span><a class="am-house" href="mailto:hello@anyuakmusic.com?subject=Advertising%20on%20Anyuak%20Music" target="_blank" rel="noopener"><span class="ah-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="ah-tx"><b>Advertise on Anyuak Music</b><span>Reach Anyuak listeners in Gambella and around the world. Promote your business, event or new release.</span></span><span class="ah-go">Get in touch</span></a>`;
+  amAdNodes[where]=d;return d}
+/* one fixed spot under the Home and Search lists: it is never redrawn, so an ad is never reloaded or refreshed */
+function amAdsPlace(){try{const L=document.getElementById('muList');if(!L)return;let w=document.getElementById('amAdWrap');if(!w){w=document.createElement('div');w.id='amAdWrap';L.after(w)}
+  const where=libCat==='all'?'feed':libCat==='search'&&!($('libQ').value||'').trim()?'search':'';
+  if(!where){w.hidden=true;return}w.hidden=false;const n=amAdNode(AM_ADS.client&&AM_ADS.slots.feed&&!AM_ADS.slots.search?'feed':where);if(w.firstChild!==n){w.innerHTML='';w.appendChild(n)}}catch(e){}}
+try{new MutationObserver(()=>amAdsPlace()).observe(document.getElementById('muList'),{childList:true})}catch(e){}
 /* ===== MUSIC VIDEOS: a home shelf and a full-screen, swipeable viewer ===== */
 const amMV=(()=>{try{return JSON.parse(lsGet('am-mv2')||'{}')}catch(e){return{}}})();
 const isMV=m=>!!m&&!!m.asset&&amMV[m.id]===1;
@@ -4162,6 +4178,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=fafcfea3">
+<link rel="stylesheet" href="/am-type.css?v=f79e37bc">
 </body>
 </html>
