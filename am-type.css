@@ -50,3 +50,48 @@ html body button.flag .fl-play.on::after { content: ""; position: absolute; inse
 html.noir body button.flag .fl-play.on::after { border-color: #f1eee9; opacity: .35; animation: amPulse 2.4s ease-out infinite; }
 @keyframes amPulse { 0% { transform: scale(.92); opacity: .4 } 100% { transform: scale(1.18); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { html.noir body button.flag .fl-play.on::after { animation: none; } }
+
+/* ===== Playlist / artist header: big artwork and a soft colour wash taken from the cover (Apple Music, Spotify) ===== */
+html body #libHero{position:relative;isolation:isolate}
+html body #libHero::before{content:"";position:absolute;left:-40px;right:-40px;top:-120px;height:520px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--amb,rgba(120,104,86,.32)) 0%,rgba(0,0,0,0) 100%);transition:background .6s ease}
+html:not(.noir) body #libHero::before{opacity:.55}
+@media (max-width:1023px){
+  html body #libHero{display:grid!important;grid-template-columns:1fr!important;justify-items:stretch;padding-top:4px}
+  html body #libHero .ha{width:min(64vw,264px)!important;height:min(64vw,264px)!important;margin:10px auto 22px!important;border-radius:10px!important;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)!important;overflow:hidden}
+  html body #libHero .ha.round{border-radius:50%!important}
+  html body #libHero h2{font-size:28px!important;margin:4px 0 6px!important}
+  html body #libHero .hacts{margin-top:14px!important}
+}
+/* now playing: free-floating controls, no capsule */
+html body #np .np-ctl{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ===== Search: one calm family of tiles, each with its own deep tone ===== */
+html body .btiles .btile{border-radius:12px!important;color:#f1eee9!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)!important}
+html body .btiles .btile[data-pl=heat]{background:linear-gradient(140deg,#4a2420,#1c1210)!important}
+html body .btiles .btile[data-pl=podcast]{background:linear-gradient(140deg,#33362a,#161712)!important}
+html body .btiles .btile[data-pl=music]{background:linear-gradient(140deg,#5a3f1c,#1d150c)!important}
+html body .btiles .btile[data-pl=gospel]{background:linear-gradient(140deg,#28313c,#12161b)!important}
+html body .btiles .btile[data-pl=comedy]{background:linear-gradient(140deg,#3d2438,#181017)!important}
+html body .btiles .btile[data-pl=liked]{background:linear-gradient(140deg,#5a2228,#1d0f11)!important}
+html body .btiles .btile[data-pl=mine]{background:linear-gradient(140deg,#34302b,#151311)!important}
+html body .btiles .btile *{color:#f1eee9!important}
+html body .btiles .btile .fc-k{opacity:.7}
+html:not(.noir) body .btiles .btile{box-shadow:0 8px 20px -12px rgba(0,0,0,.35)!important}
+html body .btiles .btile .flagcov{background:transparent!important}
+html body .btiles .btile .flagcov b,html body .btiles .btile .flagcov .fc-k,html.noir body .btiles .btile .flagcov b,html.noir body .btiles .btile .flagcov .fc-k{color:#f1eee9!important;-webkit-text-fill-color:#f1eee9!important}
+@media (min-width:1024px){
+  html body #libHero{grid-template-columns:232px 1fr!important;align-items:end!important;column-gap:32px!important;padding:8px 0 28px!important}
+  html body #libHero .ha{width:232px!important;height:232px!important;border-radius:10px!important;box-shadow:0 32px 64px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)!important;overflow:hidden}
+  html body #libHero .ha.round{border-radius:50%!important}
+  html body #libHero h2{font-size:clamp(44px,5.2vw,88px)!important;line-height:1!important;letter-spacing:-.04em!important;margin:6px 0 12px!important}
+  html body #libHero .hacts{margin-top:18px!important}
+}
+/* track rows: the song that is playing reads in the accent; rows answer the pointer on Mac */
+html body .trow.now b{color:#e8c48a!important}
+html:not(.noir) body .trow.now b{color:#9a6a1f!important}
+@media (hover:hover) and (min-width:1024px){
+  html body .trow{border-radius:8px;transition:background .15s}
+  html body .trow:hover{background:rgba(255,255,255,.055)}
+  html:not(.noir) body .trow:hover{background:rgba(0,0,0,.045)}
+}

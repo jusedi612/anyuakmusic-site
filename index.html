@@ -3117,6 +3117,14 @@ function amStreamPlay(s){const tok=++amStreamTok,M=amMS(),ms=new M(),url=URL.cre
       amCachePut(s,new Blob(all,{type:'video/mp4'}))}catch(e){fall()}});
   audio.src=url;audio.play().catch(()=>{});amSetObj(url)}
 let amRT=0;function amRender(){if(amRT)return;amRT=requestAnimationFrame(()=>{amRT=0;try{renderMusic()}catch(e){}try{renderRadio()}catch(e){}try{amFlSync()}catch(e){}})}
+/* soft colour wash behind playlist and artist headers, taken from the artwork */
+const amAmbC={};
+function amAmbFrom(src,cb){if(amAmbC[src])return cb(amAmbC[src]);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let r=0,gg=0,b=0,w=0;
+  for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx?(mx-mn)/mx:0,k=.15+sat*sat*2+(mx>40&&mx<235?.3:0);r+=R*k;gg+=G*k;b+=B*k;w+=k}
+  r/=w;gg/=w;b/=w;const mx=Math.max(r,gg,b)||1,f=Math.min(1,150/mx);const v=`rgba(${Math.round(r*f)},${Math.round(gg*f)},${Math.round(b*f)},.55)`;amAmbC[src]=v;cb(v)}catch(e){}};im.onerror=()=>{};im.src=src}
+function amAmb(){const h=document.getElementById('libHero');if(!h)return;const img=h.querySelector('.ha img');if(!img||!img.src||img.src.startsWith('data:')){h.style.removeProperty('--amb');return}
+  const src=img.src;if(h.dataset.amb===src)return;h.dataset.amb=src;amAmbFrom(src,v=>{if(h.dataset.amb===src)h.style.setProperty('--amb',v)})}
+try{new MutationObserver(()=>amAmb()).observe(document.getElementById('libHero'),{childList:true,subtree:true})}catch(e){}
 /* play a chart straight from its banner */
 const amFlCtx=k=>'c:'+k;
 function amFlSync(){try{document.querySelectorAll('[data-flplay]').forEach(el=>{const on=mode==='lib'&&playCtx===amFlCtx(el.dataset.flplay)&&!audio.paused;el.classList.toggle('on',on);el.setAttribute('aria-label',(on?'Pause ':'Play ')+((FLAG[el.dataset.flplay]||{}).name||''))})}catch(e){}}
@@ -4007,6 +4015,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=c9b774e0">
+<link rel="stylesheet" href="/am-type.css?v=b892cb9d">
 </body>
 </html>
