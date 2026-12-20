@@ -20,6 +20,13 @@ service cloud.firestore {
     }
 
     // Profiles: anyone can read; each person writes only their own.
+    // Usernames: one person per @handle. Anyone can look one up; you can only claim a free one for yourself and release your own.
+    match /handles/{h} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == uid() && h.matches('^[a-z0-9][a-z0-9._]{1,22}[a-z0-9]$');
+      allow delete: if signedIn() && (resource.data.uid == uid() || isAdmin());
+    }
+
     match /profiles/{id} {
       allow read: if true;
       allow create, update: if signedIn() && id == uid();

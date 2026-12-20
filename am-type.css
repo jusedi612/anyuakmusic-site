@@ -95,3 +95,20 @@ html:not(.noir) body .trow.now b{color:#9a6a1f!important}
   html body .trow:hover{background:rgba(255,255,255,.055)}
   html:not(.noir) body .trow:hover{background:rgba(0,0,0,.045)}
 }
+/* ===== usernames ===== */
+html body .un-in{display:flex;align-items:center;gap:0;border:1px solid var(--line,#2e2a26);border-radius:12px;background:var(--soft,#1d1a17);padding:0 0 0 14px;margin-top:6px}
+html.noir body .un-in{background:#161412!important;border-color:#262220!important}
+html body .un-in:focus-within{border-color:#cfc8be!important}
+html body .un-at{font-weight:600;opacity:.55;font-size:16px}
+html body .un-in input{border:0!important;background:transparent!important;box-shadow:none!important;padding-left:2px!important;margin:0!important;flex:1;min-width:0;font-size:16px!important;text-transform:lowercase}
+html body .un-note{display:block;margin-top:7px;font-size:12.5px!important;line-height:1.4}
+html body .un-note.bad{color:#ff8a7a!important}
+html body .un-note.ok{color:#8fd19e!important}
+html:not(.noir) body .un-note.ok{color:#1f7a3a!important}
+html:not(.noir) body .un-note.bad{color:#b3261e!important}
+html body .un-h{font-size:15px;font-weight:500;opacity:.62;margin:2px 0 8px;letter-spacing:-.01em}
+html body .un-pick{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;border:1px dashed rgba(241,238,233,.35);background:transparent;color:inherit;font-size:13px!important;font-weight:600!important;margin:4px 0 10px;cursor:pointer}
+html:not(.noir) body .un-pick{border-color:rgba(0,0,0,.3)}
+html body .prow .lc.round, html body .prow .lc.round .av{border-radius:50%!important;overflow:hidden}
+html.noir body .un-in input, html.noir body .un-in input:focus{background:transparent!important;border:0!important}
+html body .prow .lc .av{width:100%!important;height:100%!important;font-size:20px}
