@@ -3933,13 +3933,130 @@ window.shrinkVideo=async function(file,onp){const T=shrinkType();if(!T)throw new
   await new Promise((res,rej)=>{v.onended=res;v.onerror=()=>rej(new Error('read'))});live=false;await new Promise(r=>setTimeout(r,300));rec.stop();await stopped;
   try{lock&&lock.release()}catch(e){}try{ac.close()}catch(e){}URL.revokeObjectURL(v.src);
   const out=new File([new Blob(chunks,{type:'video/mp4'})],file.name.replace(/\.[a-z0-9]+$/i,'')+' (720p).mp4',{type:'video/mp4'});return out}
+/* ===== fast shrink: re-encode a big MP4 music video to 720p H.264 with WebCodecs, many times faster than playing it.
+   Audio is copied as it is (no quality loss). Falls back to the play-through method when the browser or file is not supported. ===== */
+window.shrinkFast=async function(file,onp){
+  if(!window.VideoDecoder||!window.VideoEncoder||!window.EncodedVideoChunk)throw new Error('nofast');
+  const rd=async(o,n)=>new Uint8Array(await file.slice(o,o+n).arrayBuffer());
+  const u32=(b,i)=>((b[i]<<24)>>>0)+(b[i+1]<<16)+(b[i+2]<<8)+b[i+3];
+  const typ=(b,i)=>String.fromCharCode(b[i],b[i+1],b[i+2],b[i+3]);
+  /* 1. find the moov box */
+  let off=0,moov=null;const F=file.size;
+  while(off+8<=F){const h=await rd(off,16);let sz=u32(h,0);const t=typ(h,4);if(sz===1)sz=u32(h,8)*4294967296+u32(h,12);else if(sz===0)sz=F-off;if(sz<8)break;
+    if(t==='moov'){if(sz>64*1048576)throw new Error('nofast');moov=await rd(off,sz);break}off+=sz}
+  if(!moov)throw new Error('nofast');
+  const kids=(b,s,e)=>{const out=[];let p=s;while(p+8<=e){let sz=u32(b,p);const t=typ(b,p+4);let hd=8;if(sz===1){sz=u32(b,p+8)*4294967296+u32(b,p+12);hd=16}if(sz<8||p+sz>e)break;out.push({t,s:p,e:p+sz,d:p+hd});p+=sz}return out};
+  const find=(b,s,e,t)=>kids(b,s,e).find(k=>k.t===t);
+  const path=(b,box,...ts)=>{let k=box;for(const t of ts){if(!k)return null;k=find(b,k.d,k.e,t)}return k};
+  const root={d:8,e:moov.length};
+  const traks=kids(moov,8,moov.length).filter(k=>k.t==='trak');
+  const tracks=traks.map(tr=>{const mdia=find(moov,tr.d,tr.e,'mdia');const hd=find(moov,mdia.d,mdia.e,'hdlr');const kind=typ(moov,hd.d+8);
+    const mdhd=find(moov,mdia.d,mdia.e,'mdhd');const v=moov[mdhd.d];const ts=v===1?u32(moov,mdhd.d+20):u32(moov,mdhd.d+12);
+    const stbl=path(moov,mdia,'minf','stbl');const g=t=>find(moov,stbl.d,stbl.e,t);
+    const stsd=g('stsd'),ent=kids(moov,stsd.d+8,stsd.e)[0];
+    /* timing */
+    const dts=[];{const b=g('stts');let n=u32(moov,b.d+4),p=b.d+8,t=0;for(let i=0;i<n;i++,p+=8){const c=u32(moov,p),dl=u32(moov,p+4);for(let j=0;j<c;j++){dts.push(t);t+=dl}}dts.push(t)}
+    const N=dts.length-1;const cts=new Array(N).fill(0);{const b=g('ctts');if(b){const ver=moov[b.d];let n=u32(moov,b.d+4),p=b.d+8,k=0;for(let i=0;i<n;i++,p+=8){const c=u32(moov,p);let o=u32(moov,p+4);if(ver===1&&o>0x7fffffff)o-=4294967296;for(let j=0;j<c&&k<N;j++)cts[k++]=o}}}
+    const size=[];{const b=g('stsz');const fixed=u32(moov,b.d+4),n=u32(moov,b.d+8);for(let i=0;i<n;i++)size.push(fixed||u32(moov,b.d+12+i*4))}
+    const co=[];{const b=g('stco')||g('co64');const big=b.t==='co64';const n=u32(moov,b.d+4);for(let i=0;i<n;i++)co.push(big?u32(moov,b.d+8+i*8)*4294967296+u32(moov,b.d+12+i*8):u32(moov,b.d+8+i*4))}
+    const pos=[];{const b=g('stsc');const n=u32(moov,b.d+4);const E=[];for(let i=0;i<n;i++)E.push([u32(moov,b.d+8+i*12),u32(moov,b.d+12+i*12)]);let s=0;
+      for(let c=0;c<co.length;c++){let per=E[0][1];for(const e of E)if(c+1>=e[0])per=e[1];let o=co[c];for(let j=0;j<per&&s<N;j++){pos.push(o);o+=size[s];s++}}}
+    let key=null;{const b=g('stss');if(b){key=new Set();const n=u32(moov,b.d+4);for(let i=0;i<n;i++)key.add(u32(moov,b.d+8+i*4)-1)}}
+    const tkhd=find(moov,tr.d,tr.e,'tkhd');const tv=moov[tkhd.d];const matrix=moov.slice(tkhd.d+(tv===1?52:40),tkhd.d+(tv===1?52:40)+36);
+    return {kind,ts,ent,stsd,stbl,N,dts,cts,size,pos,key,matrix,co,stscBox:g('stsc'),sttsBox:g('stts'),stszBox:g('stsz')}});
+  const V=tracks.find(t=>t.kind==='vide'),A=tracks.find(t=>t.kind==='soun');
+  if(!V||!V.N)throw new Error('nofast');
+  /* 2. decoder config from the sample entry */
+  const e=V.ent,et=e.t,eb=moov;const vw=(eb[e.d+24]<<8)|eb[e.d+25],vh=(eb[e.d+26]<<8)|eb[e.d+27];
+  const sub=kids(eb,e.d+78,e.e);const hex=x=>x.toString(16).padStart(2,'0');let codec='',desc;
+  const cfg=t=>sub.find(k=>k.t===t);
+  if(et==='avc1'||et==='avc3'){const c=cfg('avcC');desc=eb.slice(c.d,c.e);codec='avc1.'+hex(desc[1])+hex(desc[2])+hex(desc[3])}
+  else if(et==='av01'){const c=cfg('av1C');const b=eb.slice(c.d,c.e);desc=b;const prof=b[1]>>5,lvl=b[1]&31,tier=b[2]>>7,hb=(b[2]>>6)&1,tw=(b[2]>>5)&1;codec=`av01.${prof}.${String(lvl).padStart(2,'0')}${tier?'H':'M'}.${hb?(tw?'12':'10'):'08'}`}
+  else if(et==='vp09'){const c=cfg('vpcC');const b=eb.slice(c.d,c.e);codec=`vp09.${String(b[4]).padStart(2,'0')}.${String(b[5]).padStart(2,'0')}.${String(b[6]>>4).padStart(2,'0')}`;desc=undefined}
+  else throw new Error('nofast');
+  const dcfg={codec,codedWidth:vw,codedHeight:vh,...(desc&&et!=='vp09'?{description:desc}:{}),hardwareAcceleration:'prefer-hardware'};
+  if(!(await VideoDecoder.isConfigSupported(dcfg)).supported){delete dcfg.hardwareAcceleration;if(!(await VideoDecoder.isConfigSupported(dcfg)).supported)throw new Error('nofast')}
+  /* 3. encoder: 720p (long side 1280), H.264 without B-frames */
+  const durS=V.dts[V.N]/V.ts,sc=Math.min(1,1280/Math.max(vw,vh)),W=Math.round(vw*sc/2)*2,H=Math.round(vh*sc/2)*2;
+  const audioBytes=A?A.size.reduce((a,b)=>a+b,0):0;const vb=Math.max(7e5,Math.min(3e6,Math.floor((140*1048576-audioBytes)*8/durS)));
+  const fps=Math.min(60,Math.round(V.N/durS))||30;let ecfg=null;
+  for(const c of ['avc1.42002a','avc1.420028','avc1.42001f','avc1.4d0028','avc1.640028']){const t={codec:c,width:W,height:H,bitrate:vb,framerate:fps,avc:{format:'avc'},latencyMode:'quality',hardwareAcceleration:'prefer-hardware'};
+    try{if((await VideoEncoder.isConfigSupported(t)).supported){ecfg=t;break}delete t.hardwareAcceleration;if((await VideoEncoder.isConfigSupported(t)).supported){ecfg=t;break}}catch(x){}}
+  if(!ecfg)throw new Error('nofast');
+  const outChunks=[];let avcC=null,encErr=null,decErr=null;
+  const enc=new VideoEncoder({output:(ch,meta)=>{if(meta&&meta.decoderConfig&&meta.decoderConfig.description&&!avcC)avcC=new Uint8Array(meta.decoderConfig.description);const b=new Uint8Array(ch.byteLength);ch.copyTo(b);outChunks.push({b,ts:ch.timestamp,key:ch.type==='key'})},error:x=>{encErr=x}});
+  enc.configure(ecfg);
+  const cv=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(W,H):Object.assign(document.createElement('canvas'),{width:W,height:H});const g2=cv.getContext('2d');
+  let nOut=0,lastKeyTs=-1e12;const usPer=1e6/V.ts;
+  const dec=new VideoDecoder({output:fr=>{try{g2.drawImage(fr,0,0,W,H);const ts=fr.timestamp,du=fr.duration||Math.round(1e6/fps);fr.close();const vf=new VideoFrame(cv,{timestamp:ts,duration:du});const kf=ts-lastKeyTs>=2e6;if(kf)lastKeyTs=ts;enc.encode(vf,{keyFrame:kf});vf.close();nOut++}catch(x){encErr=x}},error:x=>{decErr=x}});
+  dec.configure(dcfg);
+  /* 4. feed samples, reading the file in big windows */
+  let wA=0,wB=0,wBuf=null;const WIN=16*1048576;
+  const bytes=async(o,n)=>{if(!wBuf||o<wA||o+n>wB){wA=o;wB=Math.min(F,o+Math.max(WIN,n));wBuf=await rd(wA,wB-wA)}return wBuf.subarray(o-wA,o-wA+n)};
+  const order=[...Array(V.N).keys()];/* decode order = file sample order */
+  const wait=()=>new Promise(r=>setTimeout(r,0));
+  let lastP=0;
+  for(const i of order){if(encErr||decErr)throw encErr||decErr;
+    const data=await bytes(V.pos[i],V.size[i]);const isKey=V.key?V.key.has(i):true;
+    dec.decode(new EncodedVideoChunk({type:isKey?'key':'delta',timestamp:Math.round((V.dts[i]+V.cts[i])*usPer),duration:Math.round((V.dts[i+1]-V.dts[i])*usPer),data:data.slice()}));
+    while(dec.decodeQueueSize>6||enc.encodeQueueSize>6){await new Promise(r=>setTimeout(r,4));if(encErr||decErr)throw encErr||decErr}
+    const p=i/V.N;if(p-lastP>0.004){lastP=p;onp&&onp(p*0.97,V.dts[i]/V.ts,durS);await wait()}}
+  await dec.flush();await enc.flush();dec.close();enc.close();if(encErr||decErr)throw encErr||decErr;
+  if(!avcC||!outChunks.length)throw new Error('nofast');
+  /* 5. write a new MP4: ftyp, moov (video + copied audio), mdat */
+  const be32=v=>[v>>>24&255,v>>>16&255,v>>>8&255,v&255],be16=v=>[v>>8&255,v&255],str=s=>[...s].map(c=>c.charCodeAt(0));
+  const box=(t,...parts)=>{let n=8;for(const p of parts)n+=p.length;const o=new Uint8Array(n);o.set(be32(n),0);o.set(str(t),4);let q=8;for(const p of parts){o.set(p,q);q+=p.length}return o};
+  const full=(t,v,f,...parts)=>box(t,new Uint8Array([v,f>>16&255,f>>8&255,f&255]),...parts);
+  const A8=a=>new Uint8Array(a);
+  const VT=90000;const vts=outChunks.map(c=>Math.round(c.ts*VT/1e6));const t0=Math.min(...vts);
+  /* decode times: sorted presentation times, shifted so composition offsets are never negative */
+  const sorted=[...vts].sort((a,b)=>a-b);let shift=0;for(let i=0;i<vts.length;i++)shift=Math.max(shift,sorted[i]-vts[i]);
+  const vd=sorted.map(t=>t-t0-shift);const vc=vts.map((t,i)=>t-t0-vd[i]);
+  const frameDur=Math.round(VT/fps);const vDurT=sorted[sorted.length-1]-t0+frameDur;
+  const sttsE=[];for(let i=0;i<vd.length;i++){const d=i+1<vd.length?vd[i+1]-vd[i]:frameDur;const L=sttsE[sttsE.length-1];if(L&&L[1]===d)L[0]++;else sttsE.push([1,d])}
+  const anyCt=vc.some(x=>x!==0);const cttsE=[];if(anyCt)for(const x of vc){const L=cttsE[cttsE.length-1];if(L&&L[1]===x)L[0]++;else cttsE.push([1,x])}
+  const keys=[];outChunks.forEach((c,i)=>{if(c.key)keys.push(i+1)});
+  const flat=a=>A8([].concat(...a));
+  const mat=A8(V.matrix);const ms=t=>Math.round(t*1000);
+  const vDurS=vDurT/VT,aDurS=A?A.dts[A.N]/A.ts:0,movDur=ms(Math.max(vDurS,aDurS));
+  const vSize=outChunks.reduce((a,c)=>a+c.b.length,0);
+  /* audio: copy sample entry and timing as they are */
+  const aParts=[];if(A){let s=0;while(s<A.N){const start=A.pos[s];let len=A.size[s];s++;while(s<A.N&&A.pos[s]===start+len){len+=A.size[s];s++}aParts.push(file.slice(start,start+len))}}
+  const build=(vOff,aOff)=>{
+    const mvhd=full('mvhd',0,0,A8(be32(0)),A8(be32(0)),A8(be32(1000)),A8(be32(movDur)),A8(be32(0x00010000)),A8(be16(0x0100)),new Uint8Array(10),A8([0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,0,0,0]),new Uint8Array(24),A8(be32(A?3:2)));
+    const dinf=box('dinf',full('dref',0,0,A8(be32(1)),full('url ',0,1)));
+    const vEntry=box('avc1',new Uint8Array(6),A8(be16(1)),new Uint8Array(16),A8(be16(W)),A8(be16(H)),A8(be32(0x00480000)),A8(be32(0x00480000)),A8(be32(0)),A8(be16(1)),new Uint8Array(32),A8(be16(0x18)),A8([0xff,0xff])),avcBox=box('avcC',avcC);
+    const vEnt=new Uint8Array(vEntry.length+avcBox.length);vEnt.set(vEntry);vEnt.set(avcBox,vEntry.length);vEnt.set(be32(vEnt.length),0);
+    const vStbl=box('stbl',full('stsd',0,0,A8(be32(1)),vEnt),full('stts',0,0,A8(be32(sttsE.length)),flat(sttsE.map(x=>[...be32(x[0]),...be32(x[1])]))),
+      ...(anyCt?[full('ctts',0,0,A8(be32(cttsE.length)),flat(cttsE.map(x=>[...be32(x[0]),...be32(x[1])])))]:[]),
+      full('stss',0,0,A8(be32(keys.length)),flat(keys.map(be32))),full('stsc',0,0,A8(be32(1)),A8([...be32(1),...be32(outChunks.length),...be32(1)])),
+      full('stsz',0,0,A8(be32(0)),A8(be32(outChunks.length)),flat(outChunks.map(c=>be32(c.b.length)))),full('stco',0,0,A8(be32(1)),A8(be32(vOff))));
+    const vTrak=box('trak',full('tkhd',0,3,A8(be32(0)),A8(be32(0)),A8(be32(1)),A8(be32(0)),A8(be32(ms(vDurS))),new Uint8Array(8),A8(be16(0)),A8(be16(0)),A8(be16(0)),A8(be16(0)),mat,A8(be32(W*65536)),A8(be32(H*65536))),
+      box('mdia',full('mdhd',0,0,A8(be32(0)),A8(be32(0)),A8(be32(VT)),A8(be32(vDurT)),A8(be16(0x55c4)),A8(be16(0))),full('hdlr',0,0,A8(be32(0)),A8(str('vide')),new Uint8Array(12),A8(str('VideoHandler')),A8([0])),
+        box('minf',full('vmhd',0,1,new Uint8Array(8)),dinf,vStbl)));
+    let aTrak=new Uint8Array(0);
+    if(A){const stsd=moov.slice(A.stsd.s,A.stsd.e),stts=moov.slice(A.sttsBox.s,A.sttsBox.e),stsz=moov.slice(A.stszBox.s,A.stszBox.e);
+      const aStbl=box('stbl',stsd,stts,full('stsc',0,0,A8(be32(1)),A8([...be32(1),...be32(A.N),...be32(1)])),stsz,full('stco',0,0,A8(be32(1)),A8(be32(aOff))));
+      aTrak=box('trak',full('tkhd',0,3,A8(be32(0)),A8(be32(0)),A8(be32(2)),A8(be32(0)),A8(be32(ms(aDurS))),new Uint8Array(8),A8(be16(0)),A8(be16(1)),A8(be16(0x0100)),A8(be16(0)),A8([0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,0,0,0]),A8(be32(0)),A8(be32(0))),
+        box('mdia',full('mdhd',0,0,A8(be32(0)),A8(be32(0)),A8(be32(A.ts)),A8(be32(A.dts[A.N])),A8(be16(0x55c4)),A8(be16(0))),full('hdlr',0,0,A8(be32(0)),A8(str('soun')),new Uint8Array(12),A8(str('SoundHandler')),A8([0])),
+          box('minf',full('smhd',0,0,A8([0,0,0,0])),dinf,aStbl)))}
+    return box('moov',mvhd,vTrak,aTrak)};
+  const ftyp=box('ftyp',A8(str('isom')),A8(be32(512)),A8(str('isomiso2avc1mp41')));
+  let mv=build(0,0);const base=ftyp.length+mv.length+8;mv=build(base,base+vSize);
+  const total=8+vSize+audioBytes;
+  const parts=[ftyp,mv,A8([...be32(total),...str('mdat')]),...outChunks.map(c=>c.b),...aParts];
+  onp&&onp(1,durS,durS);
+  return new File(parts,file.name.replace(/\.[a-z0-9]+$/i,'')+' (720p).mp4',{type:'video/mp4'})};
+
 window.amShrink=shrinkVideo;
 var muAutoUp=false;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vshrink]');if(!b)return;e.preventDefault();e.stopPropagation();muAutoUp=false;window.amDoShrink()},true);
 window.amDoShrink=async function(){const f=$('muFile').files[0];if(!f||muShrinking)return;
   muShrinking=true;$('muSave').disabled=true;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-  $('muNote').innerHTML='<span class="vs-row"><span class="vs-bar"><i id="vsBar"></i></span><span id="vsTx">Making your video smaller…</span></span><span class="small" style="display:block;margin-top:6px">This plays the video through once, so it takes about as long as the video. Keep this screen open.</span>';
-  try{const out=await shrinkVideo(f,(p,t,d)=>{const bar=$('vsBar'),tx=$('vsTx');if(bar)bar.style.transform='scaleX('+p+')';if(tx)tx.textContent='Making your video smaller · '+fmt(t)+' of '+fmt(d)});
+  $('muNote').innerHTML='<span class="vs-row"><span class="vs-bar"><i id="vsBar"></i></span><span id="vsTx">Making your video smaller…</span></span><span class="small" style="display:block;margin-top:6px">Keep this screen open until it finishes.</span>';
+  const prog=(p,t,d)=>{const bar=$('vsBar'),tx=$('vsTx');if(bar)bar.style.transform='scaleX('+p+')';if(tx)tx.textContent='Making your video smaller · '+Math.round(p*100)+'%'};
+  let fast=null;try{fast=await window.shrinkFast(f,prog)}catch(x){fast=null;console.warn('fast shrink unavailable',x&&x.message)}
+  try{const out=fast||await shrinkVideo(f,(p,t,d)=>{const bar=$('vsBar'),tx=$('vsTx');if(bar)bar.style.transform='scaleX('+p+')';if(tx)tx.textContent='Making your video smaller · '+fmt(t)+' of '+fmt(d)});
     if(out.size>150*1048576)throw new Error('still');muSmall=out;$('muNote').textContent='Ready: your video is now '+(out.size/1048576).toFixed(0)+' MB at 720p. Tap Upload.'}
   catch(err){muSmall=null;muAutoUp=false;$('muNote').textContent=err&&err.message==='still'?'The video is still too long to fit. Trim it, or export it at 720p and try again.':'This device couldn’t make the video smaller. Export it at 1080p or 720p in iMovie, CapCut or Photos and try again.'}
   muShrinking=false;$('muSave').disabled=false;if(muSmall&&muAutoUp){muAutoUp=false;setTimeout(()=>{try{$('muForm').requestSubmit?$('muForm').requestSubmit():$('muSave').click()}catch(e){$('muSave').click()}},400)}}
