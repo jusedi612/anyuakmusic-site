@@ -2187,6 +2187,22 @@ button.flag.heat,button.flag.glory,.flagrow button.flag{background:#fff!importan
     <button class="icb" id="pPlay" aria-label="Play or pause"><svg class="gi" viewBox="0 0 24 24"><path d="M6.5 5h3.6v14H6.5zM13.9 5h3.6v14h-3.6z"/></svg></button>
     <button class="icb" id="pNext" aria-label="Next"><svg class="gi" viewBox="0 0 24 24"><path d="M5 5.5v13l9-6.5zM16 5.5h3v13h-3z"/></svg></button>
   </div>
+  <div class="dbar" aria-label="Player controls">
+    <div class="db-ctl">
+      <button class="db-b" id="dShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M16 4h4v4M4 18l16-14M16 20h4v-4M14.5 14.5 20 20M4 6l4.5 4.5"/></svg></button>
+      <button class="db-b" id="dPrev" aria-label="Previous"><svg viewBox="0 0 24 24" class="f"><path d="M19 5.5v13l-9-6.5zM5 5.5h3v13H5z"/></svg></button>
+      <button class="db-play" id="dPlay" aria-label="Play or pause"><svg class="f i-pl" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="f i-pa" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+      <button class="db-b" id="dNext" aria-label="Next"><svg viewBox="0 0 24 24" class="f"><path d="M5 5.5v13l9-6.5zM16 5.5h3v13h-3z"/></svg></button>
+      <button class="db-b" id="dRep" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 12V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 12v3a3 3 0 0 1-3 3H4"/></svg></button>
+    </div>
+    <div class="db-seek"><span id="dCur">0:00</span><input type="range" id="dSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="dDur">0:00</span></div>
+  </div>
+  <div class="db-right">
+    <button class="db-b" id="dLike" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <button class="db-b" id="dMute" aria-label="Mute"><svg viewBox="0 0 24 24"><path class="f" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></svg></button>
+    <input type="range" id="dVol" min="0" max="100" value="100" aria-label="Volume">
+    <button class="db-b" id="dFull" aria-label="Open full player"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+  </div>
 </div>
 <div class="np" id="np" hidden>
   <div class="np-bg" id="npBg"></div><video class="np-vid" id="npVid" muted playsinline loop preload="auto" aria-hidden="true"></video><div class="np-vshade"></div><div class="np-shade"></div>
@@ -3205,6 +3221,18 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
     await db.doc('ads/'+id).set({sponsor:sp,title:ti||sp,link:ln,asset,art,dur:Math.round(dur||0),on:true,plays:0,by:me,at:Date.now()});N.textContent='Saved. It will play between songs.';['adSponsor','adTitle','adLink'].forEach(x=>$(x).value='');$('adAudio').value='';$('adArt').value='';$('adOk').checked=false}
   catch(err){N.textContent='Couldn’t save the ad: '+(err.code||err.message)+(String(err.code||'').includes('permission')?' (the ads rule needs to be published once).':'')}t.disabled=false},true);
 function amAdsRefresh(){try{const w=$('amAdWrap');if(w){Object.keys(amAdNodes).forEach(k=>delete amAdNodes[k]);w.innerHTML='';amAdsPlace()}}catch(e){}}
+/* ===== desktop player bar: Spotify / Apple Music layout (song · controls and progress · volume) ===== */
+{const P=id=>document.getElementById(id);
+  P('dShuf').onclick=()=>P('npShuf').click();P('dPrev').onclick=()=>P('npPrev').click();P('dNext').onclick=()=>P('pNext').click();P('dRep').onclick=()=>P('npRep').click();
+  P('dPlay').onclick=()=>P('pPlay').click();P('dLike').onclick=()=>P('npLike').click();P('dFull').onclick=()=>P('mpOpen').click();
+  let vol=+(lsGet('am-vol2')||100);const setVol=v=>{vol=Math.max(0,Math.min(100,v));audio.volume=vol/100;audio.muted=vol===0;P('dVol').value=vol;P('dVol').style.setProperty('--v',vol+'%');P('dMute').classList.toggle('off',vol===0);try{lsSet('am-vol2',String(vol))}catch(e){}};
+  let lastVol=vol||80;P('dVol').oninput=e=>{setVol(+e.target.value);if(vol)lastVol=vol};P('dMute').onclick=()=>setVol(vol?0:lastVol);setVol(vol);
+  let dragging=false;P('dSeek').addEventListener('pointerdown',()=>dragging=true);addEventListener('pointerup',()=>dragging=false);
+  P('dSeek').oninput=e=>{if(audio.duration&&!amAdPlaying)audio.currentTime=e.target.value/1000*audio.duration;P('dSeek').style.setProperty('--p',(e.target.value/10)+'%')};
+  const sync=()=>{const d=audio.duration||0,t=audio.currentTime||0;P('dCur').textContent=fmt(t);P('dDur').textContent=d?fmt(d):'0:00';if(!dragging&&d){P('dSeek').value=t/d*1000;P('dSeek').style.setProperty('--p',(t/d*100)+'%')}};
+  audio.addEventListener('timeupdate',sync);audio.addEventListener('loadedmetadata',sync);audio.addEventListener('emptied',sync);
+  const st=()=>{document.body.classList.toggle('dplaying',!audio.paused);try{P('dShuf').classList.toggle('on',P('npShuf').classList.contains('on'));P('dRep').classList.toggle('on',P('npRep').classList.contains('on'));P('dLike').classList.toggle('on',P('npLike').classList.contains('on')||P('npLike').getAttribute('aria-pressed')==='true')}catch(e){}};
+  audio.addEventListener('play',st);audio.addEventListener('pause',st);document.addEventListener('click',()=>setTimeout(st,60),true);setInterval(st,2000)}
 /* ===== ADS: a few calm ad spots that keep the app free.
    Google AdSense fills them once AM_ADS.client is set; until then they show Anyuak Music's own "Advertise with us" card.
    Ad spots live outside the songs: never in the player, never between tracks, never in messages. ===== */
@@ -4352,6 +4380,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=f1bb4344">
+<link rel="stylesheet" href="/am-type.css?v=9b36e43f">
 </body>
 </html>
