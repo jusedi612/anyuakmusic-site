@@ -357,3 +357,14 @@ html body.adon #np .np-ctl, html body.adon #np .np-wave, html body.adon #np #npS
 html body.adon #np #adBar{bottom:calc(env(safe-area-inset-bottom) + 24px)}
 html body #adBar .ab-tx b, html.noir body #adBar .ab-tx b{color:#fff!important}
 html body #adBar .ab-tx span, html body #adBar .ab-k{color:rgba(255,255,255,.72)!important}
+/* ===== back button: a round chevron and a quiet label ===== */
+html body .backlink{display:inline-flex!important;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 0!important;margin:-4px 0 12px!important;color:inherit!important;font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important;text-decoration:none!important;background:none!important;border:0!important;cursor:pointer}
+html body .backlink .bk-i{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(0,0,0,.06);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box;transition:background .15s,transform .15s}
+html.noir body .backlink .bk-i{background:rgba(255,255,255,.1)}
+html body .backlink:active .bk-i{transform:scale(.92)}
+@media (hover:hover){html body .backlink:hover .bk-i{background:rgba(0,0,0,.1)}html.noir body .backlink:hover .bk-i{background:rgba(255,255,255,.16)}}
+/* ===== toast: a small frosted pill near the top, readable in both themes ===== */
+html body #msg{position:fixed!important;left:50%!important;right:auto!important;top:calc(env(safe-area-inset-top) + 12px)!important;bottom:auto!important;transform:translate(-50%,-16px)!important;max-width:min(88vw,420px)!important;width:auto!important;padding:11px 18px!important;border-radius:999px!important;background:rgba(28,26,24,.92)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px!important;font-weight:600!important;line-height:1.3!important;text-align:center!important;letter-spacing:-.01em!important;box-shadow:0 14px 34px -12px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);opacity:0;pointer-events:none;z-index:100001!important;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)!important;white-space:normal}
+html body #msg.show{opacity:1!important;transform:translate(-50%,0)!important}
+html.noir body #msg{background:rgba(241,238,233,.95)!important;color:#0b0a09!important;-webkit-text-fill-color:#0b0a09!important}
+html body #msg{width:max-content!important;max-width:min(88vw,420px)!important}

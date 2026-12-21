@@ -243,7 +243,7 @@ p.body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cform input{min-height:40px}.cform button{min-height:40px}
 </style>
   <section data-view="home">
-    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none">‹ Community</a>
+    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Community</span></a>
     <div class="hello"><div><span class="small" id="helloDate"></span><h2 id="helloT">Feed</h2></div><a href="#me" id="helloAv" aria-label="Your profile"></a></div>
     <form class="composer" id="pForm">
       <div id="meAv"></div>
@@ -274,7 +274,7 @@ p.body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .going{background:var(--teal);color:#fff;border-color:var(--teal)}
 </style>
   <section data-view="events">
-    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none">‹ Community</a>
+    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Community</span></a>
     <div class="bar"><h2>Events</h2><button class="btn" id="evNew" style="min-height:38px">Post event</button></div>
     <form class="form" id="evForm">
       <input id="evTitle" placeholder="Event name" required maxlength="120">
@@ -301,7 +301,7 @@ p.body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .seg .n{background:var(--on);color:#fff;border-radius:8px;font-size:10px;padding:0 5px;margin-inline-start:4px}
 </style>
   <section data-view="chat">
-    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none">‹ Community</a>
+    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Community</span></a>
     <div id="chatMain">
       <div class="bar"><h2>Chat</h2></div>
       <div class="seg" id="chatSeg" style="margin-bottom:14px"><button type="button" data-c="msgs" aria-pressed="true">Messages</button><button type="button" data-c="friends" aria-pressed="false">Friends<span id="reqN"></span></button><button type="button" data-c="find" aria-pressed="false">Find people</button></div>
@@ -435,7 +435,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
   </section>
 
   <section data-view="give">
-    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none">‹ Community</a>
+    <a class="backlink" href="#listen" style="display:inline-block;text-decoration:none"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Community</span></a>
     <div id="gList">
       <div class="bar"><h2>Give</h2><button class="btn" id="gNew" style="min-height:38px">Start a fundraiser</button></div>
       <form class="form gform" id="gForm">
@@ -2485,7 +2485,7 @@ function renderProfile(){const id=personId||me;if(!id){{const cm=music.filter(m=
   const n=nm(id),pls=allPls.filter(x=>x.by===id).sort((a,c)=>(c.at||0)-(a.at||0)),ups=music.filter(m=>m.by===id&&!m.demo).sort((a,c)=>c.at-a.at),fol=isFollowing(n),
     sn=k=>k+' song'+(k===1?'':'s'),fwing=follows.filter(f=>f.by===id).length;
   const tile=(k,cov,t,sub)=>`<button class="ptile" data-pl="${k}" data-from="person"><span class="pt-c">${cov}</span><b>${t}</b><span class="small">${sub}</span></button>`;
-  $('prof').innerHTML=`<div class="phead pperson"><button class="backlink pback" data-pback="1">‹ Back</button>
+  $('prof').innerHTML=`<div class="phead pperson"><button class="backlink pback" data-pback="1"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Back</span></button>
     <span class="avwrap">${av(id,'l').replace('<button','<span').replace('</button>','</span>')}</span>
     <h2>${esc(n)}</h2>${p.un?`<div class="un-h">@${esc(p.un)}</div>`:''}${p.town?`<div class="small loc">${ico('pin')}${esc(p.town)}</div>`:''}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:''}
     <div class="counts"><div><b>${pls.length}</b><span class="small">Playlists</span></div><div><b>${followersOf(n)}</b><span class="small">Followers</span></div><div><b>${fwing}</b><span class="small">Following</span></div></div>
@@ -2828,7 +2828,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
       +tile('mine','Your uploads','#e9e9e9',`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>`):'')+`</div>`
       +(artists.length?`<div class="sec-h" style="margin-top:26px"><h3>Artists</h3></div><div class="hscroll">`+artists.map(m=>`<button class="hcard round" data-artistpage="${esc(artistOf(m))}"><span class="pc">${cover({...m,title:artistOf(m)})}</span><b>${esc(artistOf(m))}${vbadge(artistOf(m))}</b><span class="small">Artist</span></button>`).join('')+`</div>`:'');return}
   if(libCat==='artist'){artistName=artistOf({artist:artistName})||artistName;const an=artistName.trim().toLowerCase(),AK=akey(artistName),A=music.filter(m=>akey(artistOf(m))===AK).sort((a,b)=>(plCount[b.id]||0)-(plCount[a.id]||0)||b.at-a.at),feat=music.filter(m=>artistOf(m).trim().toLowerCase()!==an&&String(m.feat||'').toLowerCase().split(/,|&| and /).map(x=>x.trim()).includes(an)),any=A[0]||{title:artistName},tp=A.reduce((t,m)=>t+(plCount[m.id]||0),0),owner=(artReg[AK]&&artReg[AK].by)||(A.find(m=>m.by)||{}).by,rel=albums.filter(a=>relLive(a)&&akey(a.artist)===AK);
-    $('libHero').innerHTML=`<button class="backlink" data-plback="1" style="grid-column:1/-1">‹ ${plFrom==='me'?'Profile':plFrom==='person'?esc(nm(personFrom)||'Profile'):plFrom==='library'?'Library':plFrom==='search'?'Search':'Home'}</button><div class="ha round">${cover({...any,title:artistName})}</div><div>${isVerified(artistName)?`<span class="vlabel">${VSVG}Verified artist</span>`:'<span class="small">Artist</span>'}<h2>${esc(artistName)}</h2><span class="small">${(n=>n?n.toLocaleString()+' monthly listener'+(n===1?'':'s')+' · ':'')(monthlyListeners(AK))}${(n=>n+' follower'+(n===1?'':'s'))(followersOf(artistName))}${tp?' · '+fmtPlays(tp):''} · ${A.length} song${A.length===1?'':'s'}</span>
+    $('libHero').innerHTML=`<button class="backlink" data-plback="1" style="grid-column:1/-1"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>${plFrom==='me'?'Profile':plFrom==='person'?esc(nm(personFrom)||'Profile'):plFrom==='library'?'Library':plFrom==='search'?'Search':'Home'}</span></button><div class="ha round">${cover({...any,title:artistName})}</div><div>${isVerified(artistName)?`<span class="vlabel">${VSVG}Verified artist</span>`:'<span class="small">Artist</span>'}<h2>${esc(artistName)}</h2><span class="small">${(n=>n?n.toLocaleString()+' monthly listener'+(n===1?'':'s')+' · ':'')(monthlyListeners(AK))}${(n=>n+' follower'+(n===1?'':'s'))(followersOf(artistName))}${tp?' · '+fmtPlays(tp):''} · ${A.length} song${A.length===1?'':'s'}</span>
       <div class="hacts"><button class="bigplay" id="heroPlay" aria-label="Play"${A.some(m=>m.asset)?'':' disabled'}>${PLAYSVG}</button><button class="icb${shuffleOn?' on':''}" id="heroShuf" aria-label="Shuffle">${ico('shuf')}</button><button class="fbtn${isFollowing(artistName)?' on':''}" data-follow="${esc(artistName)}">${isFollowing(artistName)?'Following':'Follow'}</button>${owner?`<button class="fbtn ghostb" data-person="${esc(owner)}">Profile</button>`:''}</div></div>`;
     $('heroPlay').onclick=()=>startList(A,null);$('heroShuf').onclick=()=>{shuffleOn=!shuffleOn;renderMusic();syncNP()};
     $('muList').innerHTML=(A.length?`<div class="sec-h"><h3>Popular</h3></div>`+A.map((s,i)=>rowHTML(s,i,true)).join(''):'<div class="empty">No songs from this artist yet.</div>')+(()=>{const inAl=new Set();albums.forEach(x=>(x.songs||[]).length>1&&(x.songs||[]).forEach(i=>inAl.add(i)));const big=rel.filter(x=>(x.songs||[]).length>1&&String(x.type||'Album')!=='Single'),sAl=rel.filter(x=>!big.includes(x)),sgl=A.filter(m=>!inAl.has(m.id)&&!sAl.some(x=>(x.songs||[]).includes(m.id))).sort((x,y)=>(y.releaseAt||y.at)-(x.releaseAt||x.at)),yr=t=>new Date(t||Date.now()).getFullYear();
@@ -2871,7 +2871,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
     if(artists.length)html+=`<div class="sec-h"><h3>Artists</h3></div><div class="hscroll">`+artists.map(m=>`<button class="hcard round" data-artist="${esc(artistOf(m))}"><span class="pc">${cover({...m,title:artistOf(m),art:m.art})}</span><b>${esc(artistOf(m))}${vbadge(artistOf(m))}</b><span class="small">${isFollowing(artistOf(m))?'Following':'Artist'}</span></button>`).join('')+`</div>`;
     $('muList').innerHTML=html;return}
   const likedSet=new Set(sLikes.filter(l=>l.by===me).map(l=>l.song)),list=libCat.startsWith('al:')?((alAny()||{}).songs||[]).map(i=>(music.find(m=>m.id===i)||(alMine(alAny())&&musicRaw.find(m=>m.id===i)))).filter(Boolean):FLAG[libCat]?flagList(libCat).filter(m=>match(m)):libCat.startsWith('pl:')?((plAny()||{}).songs||[]).map(i=>music.find(m=>m.id===i)).filter(Boolean):(libCat==='mine'?musicRaw.filter(m=>me&&m.by===me&&match(m)):music.filter(m=>(libCat==='liked'?likedSet.has(m.id):catOf(m)===libCat)&&match(m))).sort((a,b)=>a.at-b.at),tot=list.reduce((a,m)=>a+(m.dur||0),0);
-  $('libHero').innerHTML=`<button class="backlink" data-plback="1" style="grid-column:1/-1">‹ ${plFrom==='me'?'Profile':plFrom==='person'?esc(nm(personFrom)||'Profile'):plFrom==='library'?'Library':plFrom==='search'?'Search':'Home'}</button><div class="ha">${libCat.startsWith('al:')?alCover(alAny()||{}):libCat.startsWith('pl:')?plCover(plAny()||{}):libCat==='mine'?tCov('mine'):libCat==='liked'?'<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>':FLAG[libCat]?flagCov(libCat):heroCover(libCat)}</div><div><span class="small">${libCat.startsWith('al:')?esc((alAny()||{}).type||'Album'):libCat.startsWith('pl:')&&(plAny()||{}).private?'<span class="plpriv">'+LOCK+'Private playlist</span>':'Playlist'}</span><h2>${libCat.startsWith('al:')?esc((alAny()||{title:'Album'}).title):FLAG[libCat]?FLAG[libCat].name:libCat.startsWith('pl:')?esc((plAny()||{name:'Playlist'}).name):libCat==='gospel'?'Anyuak Gospel':libCat==='comedy'?'Anyuak Comedy':libCat==='podcast'?'Anyuak Podcast':libCat==='liked'?'Liked Songs':libCat==='mine'?'Your uploads':'Trending Songs Right Now'}</h2>
+  $('libHero').innerHTML=`<button class="backlink" data-plback="1" style="grid-column:1/-1"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>${plFrom==='me'?'Profile':plFrom==='person'?esc(nm(personFrom)||'Profile'):plFrom==='library'?'Library':plFrom==='search'?'Search':'Home'}</span></button><div class="ha">${libCat.startsWith('al:')?alCover(alAny()||{}):libCat.startsWith('pl:')?plCover(plAny()||{}):libCat==='mine'?tCov('mine'):libCat==='liked'?'<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>':FLAG[libCat]?flagCov(libCat):heroCover(libCat)}</div><div><span class="small">${libCat.startsWith('al:')?esc((alAny()||{}).type||'Album'):libCat.startsWith('pl:')&&(plAny()||{}).private?'<span class="plpriv">'+LOCK+'Private playlist</span>':'Playlist'}</span><h2>${libCat.startsWith('al:')?esc((alAny()||{title:'Album'}).title):FLAG[libCat]?FLAG[libCat].name:libCat.startsWith('pl:')?esc((plAny()||{name:'Playlist'}).name):libCat==='gospel'?'Anyuak Gospel':libCat==='comedy'?'Anyuak Comedy':libCat==='podcast'?'Anyuak Podcast':libCat==='liked'?'Liked Songs':libCat==='mine'?'Your uploads':'Trending Songs Right Now'}</h2>
     <span class="small">${libCat.startsWith('al:')&&alAny()?alMeta(alAny())+' · ':''}${list.length} ${libCat==='podcast'?'episode':'song'}${list.length===1?'':'s'}${tot?' · '+Math.round(tot/60)+' min':''}</span>
     <div class="hacts"><button class="bigplay" id="heroPlay" aria-label="Play"${list.some(m=>m.asset)?'':' disabled'}>${PLAYSVG}</button><button class="icb${shuffleOn?' on':''}" id="heroShuf" aria-label="Shuffle" aria-pressed="${shuffleOn}">${ico('shuf')}</button>${libCat==='gospel'||libCat==='music'||libCat==='comedy'?`<button class="icb" id="muNew" aria-label="Upload music">${ico('plus')}</button>`:'<span id="muNew" hidden></span>'}${libCat.startsWith('al:')&&alAny()&&alMine(alAny())?`<button class="icb" data-aledit="${esc(libCat.slice(3))}" aria-label="Edit release"><svg class="gi" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>`:''}${curPl()?`<button class="icb" data-plmore="1" aria-label="Playlist options" style="font-size:22px"><svg class="gi" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>`:''}</div></div>
     ${curPl()&&openMore==='pl'?`<div class="menu wrap plmenu" style="grid-column:1/-1"><button data-plorder="1">Edit songs</button><button data-pledit="1">Edit details</button><button data-pledit="1" data-plcov="1">Change cover</button><button class="danger" data-pldel="1">Delete playlist</button><button data-plmore="1">Cancel</button></div><div id="plRenBox" class="newplbox" hidden style="grid-column:1/-1"><input id="plRenIn" maxlength="60"><button class="btn" data-plrensave="1">Save</button></div>`:''}`;
@@ -4148,7 +4148,7 @@ async function unwrapMp3(s){if(UNW[s.id])return UNW[s.id];const u=new Uint8Array
   return UNW[s.id]=URL.createObjectURL(new Blob([mdat],{type:'audio/mpeg'}))}
 function playUnwrapped(s){if(!UNW[s.id]&&!amCached.has(s.id)&&amStreamOK()){amStreamPlay(s);return}playUnwrappedFull(s)}
 function playUnwrappedFull(s){audio.loop=true;audio.src=SILENT;audio.play().catch(()=>{});$('npCur')&&($('npCur').textContent='…');
-  unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.loop=false;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>{if(!cur||cur.id!==s.id)return;audio.loop=false;audio.src=BLOB(s.asset);audio.play().catch(()=>msg('This song can’t play on this device.'))})}
+  unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.loop=false;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>{if(!cur||cur.id!==s.id)return;audio.loop=false;audio.src=BLOB(s.asset);audio.play().catch(()=>{if(!cur||cur.id!==s.id)return;msg('“'+(s.title||'This song')+'” isn’t available right now. Playing the next song.');setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1400)})})}
 audio.addEventListener('error',()=>{if(amAdPlaying){amAdEnd();return}if(mode!=='lib'||!cur||cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id])return;unwTried[cur.id]=1;const s=cur;
   unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>{if(!cur||cur.id!==s.id)return;msg('“'+(s.title||'This song')+'” can’t play right now. Playing the next song.');amWD.id='';setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1200)})});
 audio.addEventListener('error',()=>{if(amAdPlaying){amAdEnd();return}if(mode!=='lib'||!cur)return;if(cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id]){const s=cur;if(amWD.errFor===s.id)return;amWD.errFor=s.id;msg('“'+(s.title||'This song')+'” can’t play right now. Playing the next song.');setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1200)}});
@@ -4350,6 +4350,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=e76febe6">
+<link rel="stylesheet" href="/am-type.css?v=826c8de8">
 </body>
 </html>
