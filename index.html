@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add("noir");try{var t=localStorage.getItem("am-theme")||"noir";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
+<script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anyuak Music · Listen to Anyuak (Anywaa) songs, gospel and podcasts</title><meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#0b0a09">
+<title>Anyuak Music · Listen to Anyuak (Anywaa) songs, gospel and podcasts</title><meta name="theme-color" content="#f6f6f6">
 <meta name="description" content="Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy and podcasts from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -2307,7 +2307,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const CATN={gospel:'Gospel',music:'Trending Songs Right Now',comedy:'Anyuak Comedy',podcast:'Anyuak Podcast'};
 const ICON={podcast:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',gospel:'<svg viewBox="0 0 24 24" fill="#fff"><rect x="10.5" y="2" width="3" height="20" rx="1"/><rect x="5" y="7" width="14" height="3" rx="1"/></svg>',
   music:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3v11.5A3.5 3.5 0 1 0 11 18V8h8V3z"/></svg>',
-  comedy:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.2c1 1.6 2.3 2.4 4 2.4s3-.8 4-2.4"/><path d="M8.6 9.6h.01M15.4 9.6h.01" stroke-width="2.6"/></svg>'};
+  comedy:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7.5L7 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8.5 11.6c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/></svg>'};
 const art=c=>`<div class="art ${c==='gospel'||c==='comedy'?c:'music'}">${ICON[c==='gospel'||c==='comedy'?c:'music']}<div class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i></div></div>`;
 let db=null,user=null,assets=null,tts=null,room=null,me=null,canEdit=false,profReady=false;
 let events=[],posts=[],music=[],stations=[],cmts=[],likes=[],rsvps=[],dms=[],friends=[],chat=[],reqs=[],views=0,peers=[],names={},profs={},showPast=false;
@@ -2808,13 +2808,13 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
       if(R.pls.length)html+=`<div class="sec-h"><h3>Playlists</h3></div>`+R.pls.map(p=>`<button class="librow" data-pl="${p.k}" data-from="search" data-rs="${esc(raw)}"><span class="lc">${p.cov}</span><span style="min-width:0"><b>${p.name}</b><span class="small">Playlist · ${p.n} song${p.n===1?'':'s'}</span></span><span class="chev">›</span></button>`).join('');
       $('muList').innerHTML=html;return}
     let recent=[];try{recent=JSON.parse(lsGet('aciel-rs')||'[]')}catch(e){}
-    const tile=(k,t,col,icon)=>`<button class="btile${TCOV[k]?' tc':''}" data-pl="${k}" data-from="search" style="background:${col}">${TCOV[k]?`<span class="bt-cv" aria-hidden="true">${tCov(k)}</span><span class="vh">${t}</span>`:`<span class="bart" aria-hidden="true">${(()=>{try{return BART[k]||''}catch(e){return ''}})()}</span><b>${t}</b>`}</button>`;
+    const tile=(k,t,col,icon)=>`<button class="btile bt2" data-pl="${k}" data-from="search"><b>${t}</b><span class="bt-ic" aria-hidden="true">${icon}</span></button>`;
     const artists=[...new Map(music.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].slice(0,12);
     $('muList').innerHTML=(recent.length?`<div class="sec-h"><h3>Recent searches</h3><button data-rsclear="1">Clear</button></div><div class="chips" style="flex-wrap:wrap;margin-bottom:24px">`+recent.map(r=>`<button data-rsq="${esc(r)}">${esc(r)}</button>`).join('')+`</div>`:'')
       +`<div class="sec-h"><h3>Browse all</h3></div><div class="btiles">`
-      +tile('heat','Top Trending','#3b3b3b',ICON.music)+tile('podcast','Anyuak Podcast','#6c6c6c',ICON.podcast)
-      +tile('music','Trending Songs Right Now','linear-gradient(135deg,#1fb0b7,#06383c)',ICON.music)
-      +tile('gospel','Gospel','linear-gradient(135deg,#a7a7a7,#5f5f5f)',ICON.gospel)+tile('comedy','Anyuak Comedy','#c6c6c6',ICON.comedy)
+      +tile('heat','Top Trending','',ICON.music)+tile('podcast','Podcasts','',ICON.podcast)
+      +tile('music','New & trending','',ICON.music)
+      +tile('gospel','Gospel','linear-gradient(135deg,#a7a7a7,#5f5f5f)',ICON.gospel)+tile('comedy','Comedy','',ICON.comedy)
       +(me?tile('liked','Liked Songs','linear-gradient(135deg,#ff6a4d,#7a1f12)','<svg viewBox="0 0 24 24" fill="#fff"><use href="#i-heart"/></svg>')
       +tile('mine','Your uploads','#e9e9e9',`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>`):'')+`</div>`
       +(artists.length?`<div class="sec-h" style="margin-top:26px"><h3>Artists</h3></div><div class="hscroll">`+artists.map(m=>`<button class="hcard round" data-artistpage="${esc(artistOf(m))}"><span class="pc">${cover({...m,title:artistOf(m)})}</span><b>${esc(artistOf(m))}${vbadge(artistOf(m))}</b><span class="small">Artist</span></button>`).join('')+`</div>`:'');return}
@@ -2963,7 +2963,7 @@ async function toggleFollow(n){if(!need())return;const k=fkey(n),id='follows/'+k
 function tasteArtist(n,w){const k=String(n||'').trim().toLowerCase();if(!k)return;taste.a[k]=(taste.a[k]||0)+w;tSave()}
 
 /* ===== THEME (Light / Noir / Auto, kept on this device) ===== */
-function amTheme(){try{return localStorage.getItem('am-theme')||'noir'}catch(e){return 'noir'}}
+function amTheme(){try{return localStorage.getItem('am-theme')||'light'}catch(e){return 'light'}}
 function amApplyTheme(){const t=amTheme(),dk=t==='noir'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('noir',dk);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dk?'#0b0a09':'#f6f6f6')}
 function amSetTheme(t){try{localStorage.setItem('am-theme',t)}catch(e){}document.documentElement.classList.add('thm-anim');amApplyTheme();setTimeout(()=>document.documentElement.classList.remove('thm-anim'),450)}
 amApplyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',amApplyTheme)}catch(e){}
@@ -4295,6 +4295,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=f79e37bc">
+<link rel="stylesheet" href="/am-type.css?v=8547c723">
 </body>
 </html>
