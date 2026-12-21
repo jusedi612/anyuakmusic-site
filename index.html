@@ -2470,7 +2470,16 @@ $('dmBack').onclick=()=>{openDm='';renderChat()};
 
 /* ===== PROFILE ===== */
 function showPerson(id){if(id===me){location.hash='me';return}personId=id;if(location.hash==='#person')route();else location.hash='person'}
-function renderProfile(){const id=personId||me;if(!id){$('prof').innerHTML='<div class="am-gp"><span class="am-gp-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span><h2>Your profile</h2><p>Save the songs you love, follow artists, make playlists and pick your @username.</p><button class="am-gp-1" onclick="AMSignUp()">Sign up free</button><button class="am-gp-2" onclick="AMSignIn()">Log in</button></div>';return}
+function renderProfile(){const id=personId||me;if(!id){{const cm=music.filter(m=>m.art||m.artUrl).slice(0,15);const cl=[];for(let i=0;cm.length&&i<20;i++)cl.push(cm[i%cm.length]);const cv=cl.map(m=>`<span class="gp-c">${cover(m)}</span>`).join('');
+  $('prof').innerHTML=`<div class="am-gp2">
+    <div class="gp-wall" aria-hidden="true"><div class="gp-grid">${cv}${cv}</div></div>
+    <div class="gp-body"><span class="gp-mark" aria-hidden="true"><img src="/icon.svg" alt=""></span>
+      <h2>Your music lives here</h2><p>Sign up free to keep the songs you love, follow Anyuak artists and make playlists to share.</p>
+      <button class="gp-1" onclick="AMSignUp()">Sign up free</button><button class="gp-2" onclick="AMSignIn()">Log in</button>
+      <ul class="gp-list"><li><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span><b>Save songs</b>Every song you like, in one place.</span></li>
+      <li><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.5-5.5 6.5-5.5s5.5 1.9 6.5 5.5M17 7v6M14 10h6"/></svg></i><span><b>Follow artists</b>Hear first when they release.</span></li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7M18 13v7M14.5 16.5H21.5"/></svg></i><span><b>Make playlists</b>Public or private, ready to share.</span></li></ul>
+    </div></div>`;return}}
   const p=profs[id]||{},mineP=id===me;$('mySettings').hidden=!mineP;$('prof').hidden=mineP;
   if(mineP){if(previewing){$('mySettings').hidden=true;$('prof').hidden=false;previewMe();return}renderSettings(p);return}
   const n=nm(id),pls=allPls.filter(x=>x.by===id).sort((a,c)=>(c.at||0)-(a.at||0)),ups=music.filter(m=>m.by===id&&!m.demo).sort((a,c)=>c.at-a.at),fol=isFollowing(n),
@@ -4295,6 +4304,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=8547c723">
+<link rel="stylesheet" href="/am-type.css?v=55608ef0">
 </body>
 </html>
