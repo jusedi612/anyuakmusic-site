@@ -51,7 +51,7 @@ service cloud.firestore {
 
     // Claiming: when an artist owns the name (artists/a_<key>), songs and albums the app team
     // uploaded under that name can pass to them. Only the owner, artist and claimedFrom fields change.
-    function teamUpload() { return exists(/databases/$(database)/documents/admins/$(resource.data.by)); }
+    function teamUpload() { return resource.data.by in ['eLYBe7Sfvyf5b5QCP7XxzeZN9Fk1', 'HwWFwrPx9iPluhntINIB7yegPNi2'] || exists(/databases/$(database)/documents/admins/$(resource.data.by)); }
     function ownsArtistKey(k) {
       return exists(/databases/$(database)/documents/artists/$('a_' + k))
         && get(/databases/$(database)/documents/artists/$('a_' + k)).data.by == uid();

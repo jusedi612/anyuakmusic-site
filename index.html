@@ -3863,10 +3863,12 @@ function claimHTML(){if(!me||personId&&personId!==me)return '';if(myRole()==='li
   return h}
 /* Songs the app team uploads for an artist are tagged, so the real artist can take them over the moment they claim their name. */
 let amTagged=false;
-async function amTagAdminUploads(){if(amTagged||!canEdit||!db||!me)return;amTagged=true;
-  for(const m of (musicRaw||[]).filter(m=>m.by===me&&(!m.upAdmin||m.ak!==akey(rawArtist(m))))){try{await db.doc('music/'+m.id).update({ak:akey(rawArtist(m)),upAdmin:true})}catch(e){}}
-  for(const a of (albumsRaw||[]).filter(a=>a.by===me&&(!a.upAdmin||a.ak!==akey(a.artist)))){try{await db.doc('albums/'+a.id).update({ak:akey(a.artist),upAdmin:true})}catch(e){}}}
-const teamUp=m=>!!m.upAdmin;
+async function amTagAdminUploads(){if(amTagged||!db||!me||!(canEdit||AM_TEAM.includes(me)))return;amTagged=true;const mine=by=>canEdit?AM_TEAM.includes(by)||by===me:by===me;
+  for(const m of (musicRaw||[]).filter(m=>mine(m.by)&&(!m.upAdmin||m.ak!==akey(rawArtist(m))))){try{await db.doc('music/'+m.id).update({ak:akey(rawArtist(m)),upAdmin:true})}catch(e){}}
+  for(const a of (albumsRaw||[]).filter(a=>mine(a.by)&&(!a.upAdmin||a.ak!==akey(a.artist)))){try{await db.doc('albums/'+a.id).update({ak:akey(a.artist),upAdmin:true})}catch(e){}}}
+/* the Anyuak Music team accounts: songs they uploaded for artists pass to the artist when the artist claims their name */
+const AM_TEAM=['eLYBe7Sfvyf5b5QCP7XxzeZN9Fk1','HwWFwrPx9iPluhntINIB7yegPNi2'];
+const teamUp=m=>!!m.upAdmin||AM_TEAM.includes(m.by);
 async function moveSongs(k,to,name){for(const m of songsUnder(k,to)){try{await db.doc('music/'+m.id).update({by:to,artist:name,claimedFrom:m.by||''})}catch(e){}}
   for(const a of (albumsRaw||[]).filter(a=>akey(a.artist)===k&&a.by!==to)){try{await db.doc('albums/'+a.id).update({by:to,artist:name,claimedFrom:a.by||''})}catch(e){}}}
 async function claimName(){if(!need())return;const n=($('clmName').value||'').trim(),k=akey(n),note=$('clmNote');if(k.length<2){note.textContent='Enter your artist name.';return}
