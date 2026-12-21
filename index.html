@@ -2522,7 +2522,7 @@ function renderSettings(p){const fc=myFriends().length,ps=posts.filter(x=>x.by==
         <button class="rowi" data-edit="1">${ico('pen')}Name<span class="v">${esc(p.name||'')}</span>${chev}</button><button class="rowi" data-roletog="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Account type<span class="v">${myRole()==='listener'?'Listener':'Artist'}</span>${chev}</button>
         <button class="rowi" data-edit="1">${ico('pin')}Town or village<span class="v">${esc(p.town||'Add')}</span>${chev}</button>
         <button class="rowi" data-edit="1">${ico('doc')}About you<span class="v">${esc(p.bio||'Add')}</span>${chev}</button></div>
-      ${canEdit?vReviewHTML()+repReviewHTML():''}<div class="grp-h">Privacy and about</div><div class="group">
+      ${canEdit?vReviewHTML()+repReviewHTML()+adsAdminHTML():''}<div class="grp-h">Privacy and about</div><div class="group">
         <div class="rowi" style="cursor:default;align-items:flex-start">${ico('lock')}<span class="pnote">Songs you upload can be played by everyone in Anyuak Music. Your playlists and listening taste stay private to you.</span></div>
         <div class="rowi" style="cursor:default">${ico('info')}About<span class="v">Anyuak Music</span></div><button class="rowi" data-blocked="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>Blocked accounts<span class="v">${blocked.size||'None'}</span>${chev}</button></div><div class="group" style="margin-top:22px"><button class="rowi" onclick="AMAuth.signOut()">Sign out</button></div><div class="group" style="margin-top:12px"><button class="rowi rdanger" data-delacct="1">Delete account</button></div><p class="delnote">Deletes your profile, playlists, likes, follows and uploads from Anyuak Music.</p>
     </div></div>`;
@@ -3104,7 +3104,7 @@ function playLib(){const nx=queue[qi];if(cur&&nx&&cur.id!==nx.id&&mode==='lib'&&
 $('pPlay').onclick=()=>{if(mode==='st'&&audio.paused){if(!djBusy)tuneTo(tuned);return}audio.paused?audio.play().catch(()=>{}):audio.pause()};
 $('pNext').onclick=()=>{if(mode==='st'){audio.pause();tuned='';mode='';$('player').classList.remove('on');$('np').hidden=true;if(room)try{room.presence({st:openSt})}catch(e){};renderRadio();return}
   if(queue.length){if(qi===queue.length-1&&cur&&!repeatOn){const more=recsFor(music.filter(m=>m.asset&&catOf(m)===catOf(cur)&&!queue.some(q=>q.id===m.id)),6);if(more.length){queue.push(...more);msg('Playing songs picked for you')}}lastStart=Date.now()-60000;qi=(qi+1)%queue.length;playLib()}};
-audio.onended=()=>{if(audio.src===SILENT||audio.currentSrc===SILENT)return;if(mode==='lib'&&cur){tSong(cur,1.5);lastStart=0}if(mode==='st')betweenSongs();else if(repeatOn){audio.currentTime=0;audio.play().catch(()=>{})}else $('pNext').click()};
+audio.onended=()=>{if(audio.src===SILENT||audio.currentSrc===SILENT)return;if(amAdPlaying){amAdEnd();return}if(mode==='lib'&&cur){tSong(cur,1.5);lastStart=0;amAdSongs++;if(!repeatOn&&amAdMaybe())return}if(mode==='st')betweenSongs();else if(repeatOn){audio.currentTime=0;audio.play().catch(()=>{})}else $('pNext').click()};
 audio.onplay=()=>{document.body.classList.add('isplaying');try{if($('np').classList.contains('hasvid'))$('npVid').play().catch(()=>{})}catch(e){}if(fx&&fx.ctx.state!=='running')fx.ctx.resume().catch(()=>{});syncNP();amRender()};audio.onpause=()=>{if(document.body.classList.contains('isloading'))return;document.body.classList.remove('isplaying');try{$('npVid').pause()}catch(e){}syncNP();amRender()};
 audio.addEventListener('playing',()=>amLoading(false));audio.addEventListener('error',()=>amLoading(false));
 /* ===== instant play: warm the next song, start fetching on touch, draw the screen after the music starts ===== */
@@ -3160,6 +3160,51 @@ document.addEventListener('click',()=>{if(amTouch){amTouch=0;clearTimeout(amTouc
 document.addEventListener('pointercancel',()=>setTimeout(amRelease,80),true);
 document.addEventListener('pointerup',()=>{if(amTouch){clearTimeout(amTouchT);amTouchT=setTimeout(amRelease,400)}},true);
 let amRT=0;function amRender(){if(amRT)return;amRT=requestAnimationFrame(()=>{amRT=0;try{renderMusic()}catch(e){}try{renderRadio()}catch(e){}try{amFlSync()}catch(e){}})}
+/* ===== AUDIO ADS: a short sponsor message between songs, the way free Spotify works.
+   Only real sponsor ads the app team adds in Settings play; with none, nothing plays.
+   At most one ad after every 3 finished songs and never more than once every 12 minutes. ===== */
+var amAdPlaying=false,amAdSongs=0,amAdsList=[],amAdCur=null;
+const amAdLast=()=>{try{return +lsGet('am-adlast')||0}catch(e){return 0}};
+const amAdsLive=()=>amAdsList.filter(a=>a&&a.on!==false&&a.asset&&(!a.until||a.until>Date.now()));
+function amAdMaybe(){try{const L=amAdsLive();if(!L.length||amAdSongs<3||Date.now()-amAdLast()<12*60e3||canEdit&&lsGet('am-adtest')!=='1')return false;
+  const ad=L[Math.floor(Math.random()*L.length)];amAdPlay(ad);return true}catch(e){return false}}
+function amAdPlay(ad){amAdPlaying=true;amAdCur=ad;amAdSongs=0;try{lsSet('am-adlast',String(Date.now()))}catch(e){}
+  try{amNoStream()}catch(e){}audio.loop=false;audio.src=BLOB(ad.asset);audio.play().catch(()=>amAdEnd());
+  document.body.classList.add('adon');amAdBar();
+  try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Advertisement',artist:ad.sponsor||'Sponsor',album:'Anyuak Music',artwork:ad.art?[{src:BLOB(ad.art),sizes:'512x512'}]:[]})}}catch(e){}
+  try{db.doc('ads/'+ad.id).update({plays:(ad.plays||0)+1}).catch(()=>{})}catch(e){}}
+function amAdEnd(){if(!amAdPlaying)return;amAdPlaying=false;amAdCur=null;document.body.classList.remove('adon');const b=$('adBar');if(b)b.hidden=true;setTimeout(()=>$('pNext').click(),60)}
+function amAdBar(){let b=$('adBar');if(!b){b=document.createElement('div');b.id='adBar';b.setAttribute('role','status');document.body.appendChild(b);
+    audio.addEventListener('timeupdate',()=>{if(!amAdPlaying)return;const t=$('adLeft');if(t&&audio.duration)t.textContent=Math.max(0,Math.ceil(audio.duration-audio.currentTime))+'s'})}
+  const a=amAdCur;b.hidden=false;
+  b.innerHTML=`<span class="ab-art">${a.art?`<img src="${BLOB(a.art)}" alt="">`:'<img src="/icon.svg" alt="">'}</span><span class="ab-tx"><span class="ab-k">Advertisement · <span id="adLeft"></span></span><b>${esc(a.title||a.sponsor||'Sponsored')}</b><span>${esc(a.sponsor||'')}</span></span>${a.link&&safeUrl(a.link)?`<a class="ab-go" href="${esc(a.link)}" target="_blank" rel="noopener sponsored">Learn more</a>`:''}<button class="ab-pp" data-adpp="1" aria-label="Pause or play"><svg viewBox="0 0 24 24"><path class="i-pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>`}
+/* during an ad: skipping waits, pause still works */
+document.addEventListener('click',e=>{if(!amAdPlaying)return;const t=e.target.closest&&e.target.closest('#pNext,#npNext,#pPrev,#npPrev,[data-play],[data-psong],[data-flplay],#npSeek,.np-wave');if(t){e.preventDefault();e.stopPropagation();msg('Your music continues after this short ad.');return}
+  const pp=e.target.closest&&e.target.closest('[data-adpp]');if(pp){e.preventDefault();e.stopPropagation();audio.paused?audio.play().catch(()=>{}):audio.pause()}},true);
+/* admin: add, pause and remove audio ads */
+function adsAdminHTML(){const L=amAdsList.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+  return `<div class="grp-h">Audio ads</div><div class="group ad-admin">
+    ${L.length?L.map(a=>`<div class="rowi ad-row"><span class="ad-th">${a.art?`<img src="${BLOB(a.art)}" alt="">`:''}</span><span class="ad-meta"><b>${esc(a.title||'Ad')}</b><span class="small">${esc(a.sponsor||'')} · ${a.plays||0} plays${a.on===false?' · paused':''}</span></span><button class="ad-tg" data-adtoggle="${esc(a.id)}">${a.on===false?'Resume':'Pause'}</button><button class="ad-rm" data-addel="${esc(a.id)}" aria-label="Remove">Remove</button></div>`).join(''):`<div class="rowi small" style="cursor:default">No audio ads yet. Add a sponsor’s 15–30 second message and it plays between songs.</div>`}
+    <details class="ad-new"><summary>Add an audio ad</summary>
+      <input id="adSponsor" class="up-in" maxlength="60" placeholder="Sponsor (for example, Gambella Coffee)">
+      <input id="adTitle" class="up-in" maxlength="80" placeholder="Headline shown while it plays">
+      <input id="adLink" class="up-in" maxlength="300" placeholder="Link for “Learn more” (https://…)" inputmode="url">
+      <label class="ad-f">Audio, 15–30 seconds (MP3 or M4A)<input id="adAudio" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav"></label>
+      <label class="ad-f">Square picture (optional)<input id="adArt" type="file" accept="image/*"></label>
+      <label class="up-rights"><input type="checkbox" id="adOk"><span>The sponsor owns this ad and agreed to it running on Anyuak Music.</span></label>
+      <button class="btn" data-adsave="1">Save ad</button><div class="small" id="adNote"></div></details>
+    <label class="rowi" style="cursor:pointer"><span>Hear ads on this device (for testing)</span><input type="checkbox" id="adTest" ${lsGet('am-adtest')==='1'?'checked':''} style="margin-left:auto"></label></div>`}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='adTest'){lsSet('am-adtest',e.target.checked?'1':'0');if(e.target.checked){lsSet('am-adlast','0');amAdSongs=3;msg('An ad will play after the song that is playing ends.')}}});
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-adsave],[data-adtoggle],[data-addel]');if(!t||!canEdit)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
+  if(d.adtoggle){const a=amAdsList.find(x=>x.id===d.adtoggle);if(a)await db.doc('ads/'+a.id).update({on:a.on===false}).catch(err=>msg('Couldn’t change it: '+(err.code||err.message)));return}
+  if(d.addel){if(!confirm('Remove this ad?'))return;await db.doc('ads/'+d.addel).delete().catch(err=>msg('Couldn’t remove it: '+(err.code||err.message)));return}
+  const N=$('adNote'),f=$('adAudio').files[0],im=$('adArt').files[0],sp=$('adSponsor').value.trim(),ti=$('adTitle').value.trim(),ln=$('adLink').value.trim();
+  if(!sp||!f){N.textContent='Add the sponsor and the audio.';return}if(!$('adOk').checked){N.textContent='Confirm the sponsor agreed to this ad.';return}if(ln&&!safeUrl(ln)){N.textContent='The link must start with https://';return}
+  const dur=await fileDur(f);if(dur&&dur>45){N.textContent='Audio ads should be 30 seconds or less (this one is '+Math.round(dur)+' s).';return}
+  t.disabled=true;N.textContent='Uploading…';try{const asset=(await assets.upload(f)).id;let art='';if(im)art=(await assets.upload(im)).id;const id='ad'+Date.now().toString(36);
+    await db.doc('ads/'+id).set({sponsor:sp,title:ti||sp,link:ln,asset,art,dur:Math.round(dur||0),on:true,plays:0,by:me,at:Date.now()});N.textContent='Saved. It will play between songs.';['adSponsor','adTitle','adLink'].forEach(x=>$(x).value='');$('adAudio').value='';$('adArt').value='';$('adOk').checked=false}
+  catch(err){N.textContent='Couldn’t save the ad: '+(err.code||err.message)+(String(err.code||'').includes('permission')?' (the ads rule needs to be published once).':'')}t.disabled=false},true);
+function amAdsRefresh(){try{const w=$('amAdWrap');if(w){Object.keys(amAdNodes).forEach(k=>delete amAdNodes[k]);w.innerHTML='';amAdsPlace()}}catch(e){}}
 /* ===== ADS: a few calm ad spots that keep the app free.
    Google AdSense fills them once AM_ADS.client is set; until then they show Anyuak Music's own "Advertise with us" card.
    Ad spots live outside the songs: never in the player, never between tracks, never in messages. ===== */
@@ -3169,7 +3214,8 @@ function amAdsScript(){if(amAdsLoaded||!AM_ADS.client)return;amAdsLoaded=true;co
 
 function amAdNode(where){if(amAdNodes[where])return amAdNodes[where];const d=document.createElement('div');d.className='am-ad';
   if(AM_ADS.client&&AM_ADS.slots[where]){amAdsScript();d.innerHTML=`<span class="am-ad-k">Sponsored</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(AM_ADS.client)}" data-ad-slot="${esc(AM_ADS.slots[where])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50)}
-  else d.innerHTML=`<span class="am-ad-k">Sponsored</span><a class="am-house" href="mailto:help@anyuakmusic.com?subject=Advertising%20on%20Anyuak%20Music" target="_blank" rel="noopener"><span class="ah-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="ah-tx"><b>Advertise on Anyuak Music</b><span>Reach Anyuak listeners in Gambella and around the world. Promote your business, event or new release.</span></span><span class="ah-go">Get in touch</span></a>`;
+  else{const sp=(typeof amAdsLive==='function'?amAdsLive():[]).filter(a=>a.art);if(sp.length){const a=sp[Math.floor(Math.random()*sp.length)];d.innerHTML=`<a class="am-spon" href="${a.link&&safeUrl(a.link)?esc(a.link):'#'}" target="_blank" rel="noopener sponsored"><span class="sp-art"><img src="${BLOB(a.art)}" alt=""></span><span class="sp-tx"><span class="sp-k">Sponsored</span><b>${esc(a.title||a.sponsor)}</b><span>${esc(a.sponsor||'')}</span></span>${a.link?'<span class="sp-go">Learn more</span>':''}</a>`;amAdNodes[where]=d;return d}
+  d.innerHTML=`<a class="am-spon am-house2" href="mailto:help@anyuakmusic.com?subject=Advertising%20on%20Anyuak%20Music" target="_blank" rel="noopener"><span class="sp-art"><img src="/img/vinyl-1200.jpg?v=2" alt=""></span><span class="sp-tx"><span class="sp-k">Sponsored</span><b>Your ad here</b><span>Reach Anyuak listeners in Gambella and worldwide, on screen and between songs.</span></span><span class="sp-go">Advertise</span></a>`}
   amAdNodes[where]=d;return d}
 /* one fixed spot under the Home and Search lists: it is never redrawn, so an ad is never reloaded or refreshed */
 function amAdsPlace(){try{const L=document.getElementById('muList');if(!L)return;let w=document.getElementById('amAdWrap');if(!w){w=document.createElement('div');w.id='amAdWrap';L.after(w)}
@@ -4103,9 +4149,9 @@ async function unwrapMp3(s){if(UNW[s.id])return UNW[s.id];const u=new Uint8Array
 function playUnwrapped(s){if(!UNW[s.id]&&!amCached.has(s.id)&&amStreamOK()){amStreamPlay(s);return}playUnwrappedFull(s)}
 function playUnwrappedFull(s){audio.loop=true;audio.src=SILENT;audio.play().catch(()=>{});$('npCur')&&($('npCur').textContent='…');
   unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.loop=false;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>{if(!cur||cur.id!==s.id)return;audio.loop=false;audio.src=BLOB(s.asset);audio.play().catch(()=>msg('This song can’t play on this device.'))})}
-audio.addEventListener('error',()=>{if(mode!=='lib'||!cur||cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id])return;unwTried[cur.id]=1;const s=cur;
+audio.addEventListener('error',()=>{if(amAdPlaying){amAdEnd();return}if(mode!=='lib'||!cur||cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id])return;unwTried[cur.id]=1;const s=cur;
   unwrapMp3(s).then(url=>{if(!cur||cur.id!==s.id)return;audio.src=url;audio.play().catch(()=>msg('Tap play to start.'))}).catch(()=>{if(!cur||cur.id!==s.id)return;msg('“'+(s.title||'This song')+'” can’t play right now. Playing the next song.');amWD.id='';setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1200)})});
-audio.addEventListener('error',()=>{if(mode!=='lib'||!cur)return;if(cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id]){const s=cur;if(amWD.errFor===s.id)return;amWD.errFor=s.id;msg('“'+(s.title||'This song')+'” can’t play right now. Playing the next song.');setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1200)}});
+audio.addEventListener('error',()=>{if(amAdPlaying){amAdEnd();return}if(mode!=='lib'||!cur)return;if(cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id]){const s=cur;if(amWD.errFor===s.id)return;amWD.errFor=s.id;msg('“'+(s.title||'This song')+'” can’t play right now. Playing the next song.');setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1200)}});
 /* watchdog: a song that never starts, or freezes, gets one retry and is then skipped, so the player never sits there 'playing' silence */
 var amWD={id:'',t0:0,lastCT:-1,lastMove:0,retried:false,started:false,errFor:''};
 function amWatchStart(){amWD={id:cur&&cur.id,t0:Date.now(),lastCT:-1,lastMove:Date.now(),retried:false,started:false,errFor:''}}
@@ -4293,7 +4339,7 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
   const sub=(ref,set)=>ref.onSnapshot(s=>{set(s.docs.map(x=>({id:x.id,...x.data()})));later()},()=>{});
   db.collection('profiles').onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());profs=o;
     if(!s.metadata||!s.metadata.fromCache){const was=profReady;profReady=true;if(!was)route()}later()},()=>{profReady=false});
-  sub(db.collection('posts'),v=>{postsRaw=v;posts=v.filter(x=>!blocked.has(x.by))});if(me)sub(db.collection('blocks').where('by','==',me),v=>{blockDocs=v;blocked=new Set(v.map(b=>b.who));posts=postsRaw.filter(x=>!blocked.has(x.by));relApply()});if(canEdit)sub(db.collection('reports'),v=>{reports=v});sub(db.collection('events'),v=>events=v);sub(db.collection('music'),v=>{window.__muReady=true;setTimeout(amTagAdminUploads,1500);musicRaw=v.map(m=>m.title?{...m,title:cleanTitle(m.title)}:m);canonC=null;relApply()});sub(db.collection('albums'),v=>{albumsRaw=v;relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+(p.n||1)});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
+  sub(db.collection('posts'),v=>{postsRaw=v;posts=v.filter(x=>!blocked.has(x.by))});if(me)sub(db.collection('blocks').where('by','==',me),v=>{blockDocs=v;blocked=new Set(v.map(b=>b.who));posts=postsRaw.filter(x=>!blocked.has(x.by));relApply()});if(canEdit)sub(db.collection('reports'),v=>{reports=v});sub(db.collection('events'),v=>events=v);sub(db.collection('ads'),v=>{amAdsList=v;try{amAdsRefresh()}catch(e){}});sub(db.collection('music'),v=>{window.__muReady=true;setTimeout(amTagAdminUploads,1500);musicRaw=v.map(m=>m.title?{...m,title:cleanTitle(m.title)}:m);canonC=null;relApply()});sub(db.collection('albums'),v=>{albumsRaw=v;relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+(p.n||1)});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
   sub(db.collection('cmts'),v=>cmts=v);sub(db.collection('follows'),v=>{const gone=['a:demo artist','a:demo beats','a:demo vocals'];follows=v.filter(f=>!gone.includes(f.key));v.forEach(f=>{if(gone.includes(f.key)&&f.by===me&&f.id){try{db.doc('follows/'+f.id).delete()}catch(e){}}})});sub(db.collection('clikes'),v=>clikes=v);sub(db.collection('likes'),v=>likes=v);sub(db.collection('rsvp'),v=>rsvps=v);sub(db.collection('vo'),v=>vos=v);sub(db.collection('donations'),v=>camps=v);sub(db.collection('gifts'),v=>gifts=v);sub(db.collection('slikes'),v=>{sLikes=v;syncNP();renderAddTo()});if(me)sub(db.collection('pls').where('by','==',me),v=>{myPls=v;renderAddTo();syncNP()});sub(db.collection('pls'),v=>allPls=v.filter(x=>!x.private||x.by===me));
   if(me){let fa=[],fb=[];sub(db.collection('friends').where('a','==',me),v=>{fa=v;friends=[...fa,...fb]});sub(db.collection('friends').where('b','==',me),v=>{fb=v;friends=[...fa,...fb]});
     let a=[],b=[];sub(db.collection('msgs').where('to','==',me),v=>{a=v.filter(x=>!blocked.has(x.by));dms=[...a,...b]});sub(db.collection('msgs').where('by','==',me),v=>{b=v.filter(x=>x.pair!=='all');dms=[...a,...b]})}
@@ -4304,6 +4350,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=55608ef0">
+<link rel="stylesheet" href="/am-type.css?v=e76febe6">
 </body>
 </html>
