@@ -368,3 +368,7 @@ html body #msg{position:fixed!important;left:50%!important;right:auto!important;
 html body #msg.show{opacity:1!important;transform:translate(-50%,0)!important}
 html.noir body #msg{background:rgba(241,238,233,.95)!important;color:#0b0a09!important;-webkit-text-fill-color:#0b0a09!important}
 html body #msg{width:max-content!important;max-width:min(88vw,420px)!important}
+/* back: just the round arrow, like Spotify and Apple Music (the page name stays for screen readers) */
+html body .backlink{padding:0!important;gap:0!important;margin:-2px 0 10px -2px!important}
+html body .backlink > span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+html body .backlink .bk-i{width:38px!important;height:38px!important;padding:9px!important}
