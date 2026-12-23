@@ -480,3 +480,8 @@ html body .player .dbar, html body .player .db-right{display:none}
   html body .am-gp2 .gp-body{background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--gpf) 70%,transparent) 80px,color-mix(in srgb,var(--gpf) 90%,transparent) 150px,color-mix(in srgb,var(--gpf) 94%,transparent))!important}
 }
 @media (max-width:1023px){html body .am-gp2{min-height:calc(100svh - 92px - env(safe-area-inset-bottom))!important}}
+/* ===== iPhone app: Sign in with Apple button (Apple's black style; white in Noir) ===== */
+html body #amS button.pv.ap{background:#000!important;color:#fff!important;border-color:#000!important}
+html.noir body #amS button.pv.ap{background:#fff!important;color:#000!important;border-color:#fff!important}
+html body #amS button.pv.ap > svg{width:21px!important;height:21px!important;margin-top:-2px!important}
+html.am-native body{-webkit-touch-callout:none}

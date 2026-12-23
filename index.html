@@ -21,7 +21,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="/am-firebase.js?v=8b5834e8"></script>
+<script src="/am-firebase.js?v=7d812931"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -3234,6 +3234,16 @@ function amAdsRefresh(){try{const w=$('amAdWrap');if(w){Object.keys(amAdNodes).f
   audio.addEventListener('timeupdate',sync);audio.addEventListener('loadedmetadata',sync);audio.addEventListener('emptied',sync);
   const st=()=>{document.body.classList.toggle('dplaying',!audio.paused);try{P('dShuf').classList.toggle('on',P('npShuf').classList.contains('on'));P('dRep').classList.toggle('on',P('npRep').classList.contains('on'));P('dLike').classList.toggle('on',P('npLike').classList.contains('on')||P('npLike').getAttribute('aria-pressed')==='true')}catch(e){}};
   audio.addEventListener('play',st);audio.addEventListener('pause',st);document.addEventListener('click',()=>setTimeout(st,60),true);setInterval(st,2000)}
+/* ===== the Anyuak Music iPhone app (App Store): native share sheet, status bar that follows the theme, no web ad network ===== */
+var AM_NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+if(AM_NATIVE){document.documentElement.classList.add('am-native');
+  const P=Capacitor.Plugins||{};
+  if(P.Share){const sh=d=>P.Share.share({title:d&&d.title||'Anyuak Music',text:d&&d.text||'',url:d&&d.url||undefined,dialogTitle:'Share'}).catch(e=>{if(!/cancel/i.test(String(e&&e.message)))throw e;const er=new Error('AbortError');er.name='AbortError';throw er});
+    try{Object.defineProperty(navigator,'share',{configurable:true,value:d=>sh(d&&d.files&&!d.url?{title:d.title,text:d.text}:d)});Object.defineProperty(navigator,'canShare',{configurable:true,value:d=>!(d&&d.files)})}catch(e){}}
+  if(P.StatusBar){const sb=()=>{try{P.StatusBar.setStyle({style:document.documentElement.classList.contains('noir')?'DARK':'LIGHT'})}catch(e){}};sb();new MutationObserver(sb).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}
+  if(P.SplashScreen)setTimeout(()=>{try{P.SplashScreen.hide({fadeOutDuration:250})}catch(e){}},300);
+  if(P.Haptics)document.addEventListener('click',e=>{if(e.target.closest('#pPlay,#npPlay,.fl-play,[data-like],#npLike'))try{P.Haptics.impact({style:'LIGHT'})}catch(_){}},true);
+}
 /* ===== ADS: a few calm ad spots that keep the app free.
    Google AdSense fills them once AM_ADS.client is set; until then they show Anyuak Music's own "Advertise with us" card.
    Ad spots live outside the songs: never in the player, never between tracks, never in messages. ===== */
@@ -3242,7 +3252,7 @@ const amAdNodes={};let amAdsLoaded=false;
 function amAdsScript(){if(amAdsLoaded||!AM_ADS.client)return;amAdsLoaded=true;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(AM_ADS.client);document.head.appendChild(sc)}
 
 function amAdNode(where){if(amAdNodes[where])return amAdNodes[where];const d=document.createElement('div');d.className='am-ad';
-  if(AM_ADS.client&&AM_ADS.slots[where]){amAdsScript();d.innerHTML=`<span class="am-ad-k">Sponsored</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(AM_ADS.client)}" data-ad-slot="${esc(AM_ADS.slots[where])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50)}
+  if(AM_ADS.client&&AM_ADS.slots[where]&&!AM_NATIVE){amAdsScript();d.innerHTML=`<span class="am-ad-k">Sponsored</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(AM_ADS.client)}" data-ad-slot="${esc(AM_ADS.slots[where])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50)}
   else{const sp=(typeof amAdsLive==='function'?amAdsLive():[]).filter(a=>a.art);if(sp.length){const a=sp[Math.floor(Math.random()*sp.length)];d.innerHTML=`<a class="am-spon" href="${a.link&&safeUrl(a.link)?esc(a.link):'#'}" target="_blank" rel="noopener sponsored"><span class="sp-art"><img src="${BLOB(a.art)}" alt=""></span><span class="sp-tx"><span class="sp-k">Sponsored</span><b>${esc(a.title||a.sponsor)}</b><span>${esc(a.sponsor||'')}</span></span>${a.link?'<span class="sp-go">Learn more</span>':''}</a>`;amAdNodes[where]=d;return d}
   d.innerHTML=`<a class="am-spon am-house2" href="mailto:help@anyuakmusic.com?subject=Advertising%20on%20Anyuak%20Music" target="_blank" rel="noopener"><span class="sp-art"><img src="/img/vinyl-1200.jpg?v=2" alt=""></span><span class="sp-tx"><span class="sp-k">Sponsored</span><b>Your ad here</b><span>Reach Anyuak listeners in Gambella and worldwide, on screen and between songs.</span></span><span class="sp-go">Advertise</span></a>`}
   amAdNodes[where]=d;return d}
@@ -3853,7 +3863,8 @@ async function deleteAccount(){if(!db||!me)return;msg('Deleting your account…'
   try{const a=myArt();if(a)await db.doc('artists/'+a.id).delete()}catch(e){}
   try{await db.doc('profiles/'+me).delete()}catch(e){}try{await AMAuth.deleteUser()}catch(e){}
   try{Object.keys(localStorage).filter(k=>k.startsWith('aciel-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
-  sheetOpen=false;msg('Your account was deleted');location.hash='listen';try{route()}catch(e){}}
+  let gone=true;try{if(window.AMAuth&&AMAuth.deleteUser)gone=await AMAuth.deleteUser()}catch(e){gone=false}
+  sheetOpen=false;msg(gone?'Your account was deleted':'Your data was deleted. Email help@anyuakmusic.com to finish closing the account.');location.hash='listen';try{route()}catch(e){}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-report],[data-pmore],[data-delacct],[data-blocked],[data-repdel],[data-repok]');if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
   if(d.report){openTrackMenu='';try{renderMusic()}catch(_){}reportIt(d.report,d.rid);return}
   if(d.pmore){const id=d.pmore;actSheet(nm(id),'',[{label:'Report account',fn:()=>reportIt('user',id)},{label:blocked.has(id)?'Unblock':'Block',danger:!blocked.has(id),fn:()=>blocked.has(id)?unblock(id):actSheet('Block '+nm(id)+'?','They won’t be able to message you, and you won’t see their songs or posts.',[{label:'Block',danger:true,fn:()=>blockUser(id)}])}]);return}
@@ -4417,6 +4428,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=6a1ab967">
+<link rel="stylesheet" href="/am-type.css?v=b5cab987">
 </body>
 </html>

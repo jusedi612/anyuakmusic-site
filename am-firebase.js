@@ -227,6 +227,27 @@
   };
 
   /* ---------- sign in ---------- */
+  /* the Anyuak Music iPhone app: Apple and Google sign in with Apple's and Google's own sign-in screens */
+  var CAP = window.Capacitor, NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+  var FA = NATIVE && CAP.Plugins && CAP.Plugins.FirebaseAuthentication;
+  function nativeCred(p) {
+    var call = p === 'apple' ? FA.signInWithApple({ skipNativeAuth: true }) : FA.signInWithGoogle({ skipNativeAuth: true });
+    return call.then(function (r) {
+      var c = r && r.credential; if (!c || !c.idToken) throw { code: 'auth/cancelled' };
+      var cred = p === 'apple' ? new firebase.auth.OAuthProvider('apple.com').credential({ idToken: c.idToken, rawNonce: c.nonce })
+                               : firebase.auth.GoogleAuthProvider.credential(c.idToken, c.accessToken || null);
+      return { cred: cred, code: c.authorizationCode, r: r };
+    });
+  }
+  function nativeSignIn(p) {
+    note('');
+    nativeCred(p).then(function (x) {
+      return auth.signInWithCredential(x.cred).then(function (u) {
+        try { var pr = x.r && x.r.additionalUserInfo && x.r.additionalUserInfo.profile, nm = pr && [pr.firstName || pr.given_name, pr.lastName || pr.family_name].filter(Boolean).join(' ');
+          if (nm && u && u.user && !u.user.displayName) u.user.updateProfile({ displayName: nm }); } catch (e) {}
+      });
+    }).catch(function (e) { var m = String((e && (e.code || e.message)) || ''); if (/cancel|1001|12501/i.test(m)) return; note(niceErr(e)); });
+  }
   var inApp = /AnyuakMusic|wv\)/.test(navigator.userAgent) || (!!(window.webkit && window.webkit.messageHandlers) && !/Safari\//.test(navigator.userAgent));
   var css = '' +
     '#amS{position:fixed;inset:0;z-index:99990;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s}' +
@@ -288,6 +309,7 @@
     return 'Something went wrong (' + (c.replace('auth/', '') || 'unknown') + '). Try again or use another way to sign in.';
   }
   function provider(p) {
+    if (NATIVE && FA && (p === 'google' || p === 'apple')) return nativeSignIn(p);
     note('');
     var pr = p === 'google' ? new firebase.auth.GoogleAuthProvider() : new firebase.auth.FacebookAuthProvider();
     if (p === 'facebook') pr.addScope('email');
@@ -307,8 +329,9 @@
     el.innerHTML = '<div class="sh"><div class="am-art" aria-hidden="true"></div><div class="gr"></div><button class="x" aria-label="Close" data-a="close">×</button>' +
       '<h2 id="amTtl">Log in to Anyuak Music</h2><p class="why" id="amWhy">Save songs, follow artists, make playlists and upload your music.</p>' +
       '<div data-p="home">' +
+        (NATIVE ? '<button class="pv ap" data-a="apple">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>' + 'Continue with Apple</button>' : '') +
         '<button class="pv" data-a="google">' + G + 'Continue with Google</button>' +
-        '<button class="pv fb" data-a="facebook">' + F + 'Continue with Facebook</button>' +
+        (NATIVE ? '' : '<button class="pv fb" data-a="facebook">' + F + 'Continue with Facebook</button>') +
         '<button class="pv" data-a="phone">' + P + 'Continue with phone</button>' +
         '<button class="pv dk" data-a="email">' + E + 'Continue with email</button>' +
         '<div class="note"></div>' +
@@ -343,7 +366,7 @@
       var b = e.target.closest('[data-a]'); if (!b) return;
       var a = b.dataset.a;
       if (a === 'close') close();
-      else if (a === 'google' || a === 'facebook') provider(a);
+      else if (a === 'google' || a === 'facebook' || a === 'apple') provider(a);
       else if (a === 'email') step('email');
       else if (a === 'phone') step('phone');
       else if (a === 'back') step('home');
@@ -436,7 +459,24 @@
   window.AMSignIn = open; window.AMSignUp = function (why) { open(why, 'signup'); };
   window.AMAuth = {
     signOut: function () { return auth.signOut(); },
-    deleteUser: function () { var u = auth.currentUser; return u ? u.delete().catch(function () {}) : Promise.resolve(); },
+    deleteUser: function () {
+      var u = auth.currentUser; if (!u) return Promise.resolve(true);
+      var prov = (u.providerData || []).map(function (x) { return x.providerId; });
+      var apple = prov.indexOf('apple.com') >= 0, google = prov.indexOf('google.com') >= 0, code = null;
+      function reauth() {
+        if (NATIVE && FA && (apple || google)) return nativeCred(apple ? 'apple' : 'google').then(function (x) { code = x.code; return u.reauthenticateWithCredential(x.cred); });
+        if (google) { var pr = new firebase.auth.GoogleAuthProvider(); return u.reauthenticateWithPopup(pr); }
+        if (prov.indexOf('facebook.com') >= 0) return u.reauthenticateWithPopup(new firebase.auth.FacebookAuthProvider());
+        throw { code: 'auth/requires-recent-login' };
+      }
+      function revoke() { try { if (apple && code && auth.revokeAccessToken) return auth.revokeAccessToken(code).catch(function () {}); } catch (e) {} }
+      return u.delete().then(function () { return true; }).catch(function (e) {
+        if (!/requires-recent-login/.test(String(e && e.code))) return auth.signOut().then(function () { return false; });
+        return Promise.resolve().then(reauth).then(function () { return revoke(); }).then(function () { return u.delete(); }).then(function () { return true; })
+          .catch(function () { return auth.signOut().then(function () { return false; }); });
+      });
+    },
+    native: NATIVE,
     current: function () { return auth.currentUser; }
   };
 
