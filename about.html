@@ -18,161 +18,171 @@ location.replace('/');}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anyuakmusic.com/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f7;--card:#fff;--ink:#111;--ink2:#3a3a3a;--mute:#8a8a8a;--line:#ececec;--blue:#1d9bf0}
+:root{--bg:#f6f6f6;--card:#fff;--ink:#111;--ink2:#3c3c3c;--mute:#7c7c7c;--line:rgba(0,0,0,.08);--soft:#ececec;--inv:#111;--invt:#fff;--sh:0 1px 0 rgba(0,0,0,.03),0 18px 40px -24px rgba(0,0,0,.25)}
+html.noir{--bg:#0b0a09;--card:#161412;--ink:#f1eee9;--ink2:#cfc9c1;--mute:#8f887f;--line:rgba(255,255,255,.08);--soft:#1f1c19;--inv:#f1eee9;--invt:#0b0a09;--sh:0 0 0 1px rgba(255,255,255,.05)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Jost,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;font-size:17px}
+h1,h2,h3,.brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(247,247,247,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .2s}
-nav.sc{border-bottom-color:var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em}
-.brand svg{width:32px;height:32px}
-.nav-l{display:flex;align-items:center;gap:26px;font-size:15px;color:var(--ink2)}
-.nav-l a:not(.btn){display:none}
-@media(min-width:720px){.nav-l a:not(.btn){display:inline}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:22px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;letter-spacing:-.005em;transition:transform .15s,opacity .2s}
-.btn:active{transform:scale(.97)}
-.btn.sm{height:38px;padding:0 18px;font-size:14px}
-.btn.ghost{background:#e9e9e9;color:var(--ink)}
-.btn svg{width:18px;height:18px}
+#nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid transparent;transition:border-color .25s}
+#nav.sc{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px;border-radius:50%;display:block}
+.nav-l{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--ink2)}
+.nav-l a:not(.btn){display:none;transition:color .2s}.nav-l a:not(.btn):hover{color:var(--ink)}
+@media(min-width:760px){.nav-l a:not(.btn){display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;background:var(--inv);color:var(--invt);font-weight:600;font-size:16px;letter-spacing:-.01em;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.97)}
+.btn.sm{height:34px;padding:0 16px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 35%,transparent)}
+.btn svg{width:17px;height:17px}
 /* hero */
-.hero{padding:64px 0 40px;display:grid;gap:44px;align-items:center}
-@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;padding:96px 0 72px}}
-.kick{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:#ececec;font-size:13px;font-weight:500;color:var(--ink2)}
-.kick i{width:7px;height:7px;border-radius:50%;background:#2fbf71}
-h1{font-size:clamp(40px,7.4vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.04em;margin:18px 0 18px}
-.lede{font-size:clamp(17px,2.2vw,20px);color:#5c5c5c;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.fine{font-size:13px;color:var(--mute);margin-top:14px}
-/* vinyl photo */
-.vin{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:1;background:#161412;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 40px 80px -30px rgba(0,0,0,.45),0 12px 30px -12px rgba(0,0,0,.25)}
-.vin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.hero{text-align:center;padding-top:88px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:-.005em}
+.kick i{width:7px;height:7px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.15)}
+h1{font-size:clamp(44px,8.6vw,92px);line-height:.98;font-weight:700;letter-spacing:-.045em;margin:18px auto 22px;max-width:11em;text-wrap:balance}
+h2,.lede,.sh p{text-wrap:balance}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.45;color:var(--mute);max-width:32em;margin:0 auto;letter-spacing:-.01em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;justify-content:center}
+.fine{font-size:13px;color:var(--mute);margin-top:16px}
+.vin{margin:64px auto 0;border-radius:32px;overflow:hidden;aspect-ratio:16/9;max-width:1000px;background:#161412;box-shadow:0 50px 100px -40px rgba(0,0,0,.5),0 18px 40px -20px rgba(0,0,0,.3)}
+.vin img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.02);transition:transform 2s cubic-bezier(.2,.8,.2,1)}
 .vin:hover img{transform:scale(1.05)}
-/* covers */
-.covers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cv{container-type:size;aspect-ratio:1;border-radius:20px;display:grid;align-content:end;padding:12% 11%;background:linear-gradient(145deg,#ececec,#d3d3d3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);overflow:hidden}
-.cv span{font-weight:500;font-size:7cqw;letter-spacing:.32em;color:#7a7a7a;white-space:nowrap}
-.cv b{font-weight:700;font-size:var(--fs,22cqw);line-height:.92;letter-spacing:-.02em;color:#161616;margin-top:3cqw;white-space:nowrap}
-.cv.dark{background:linear-gradient(145deg,#2a2a2a,#111)}.cv.dark b{color:#fff}.cv.dark span{color:#9a9a9a}
-.cv.l2{background:linear-gradient(145deg,#f6f6f6,#e0e0e0)}
-.cv.l3{background:linear-gradient(145deg,#e4e4e4,#c8c8c8)}
-.cv:nth-child(2){transform:translateY(28px)}.cv:nth-child(4){transform:translateY(28px)}
+@media(max-width:640px){.hero{padding-top:52px}.vin{aspect-ratio:4/5;border-radius:24px;margin-top:44px}.cta .btn{flex:1 1 100%}}
 /* sections */
-section{padding:64px 0}
-.sh{max-width:640px;margin-bottom:34px}
-.sh small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-h2{font-size:clamp(30px,4.6vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.035em;margin-top:10px}
-.sh p{font-size:17px;color:#5c5c5c;margin-top:12px}
-.grid{display:grid;gap:14px}
-@media(min-width:720px){.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g2{grid-template-columns:repeat(2,1fr)}}
-.card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04)}
-.card .ic{width:46px;height:46px;border-radius:14px;background:#f1f1f1;display:grid;place-items:center;margin-bottom:18px}
-.card .ic svg{width:23px;height:23px}
-.card h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
-.card p{font-size:15px;color:#6a6a6a;margin-top:6px}
+section{padding:112px 0 0}
+.sh{max-width:680px;margin:0 auto 44px;text-align:center}
+.sh small{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:-.005em}
+h2{font-size:clamp(34px,5.4vw,56px);line-height:1.04;font-weight:700;letter-spacing:-.04em;margin-top:10px}
+.sh p{font-size:clamp(17px,1.8vw,19px);color:var(--mute);margin-top:14px;line-height:1.5}
+/* bento tiles */
+.bento{display:grid;gap:16px}
+@media(min-width:860px){.bento{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto}.bento .t1{grid-row:span 2}}
+.tile{background:var(--card);border-radius:28px;padding:34px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;min-height:220px}
+.tile .ic{width:52px;height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:auto}
+.tile .ic svg{width:25px;height:25px}
+.tile h3{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.025em;margin-top:28px}
+.tile p{font-size:16px;color:var(--mute);line-height:1.5;max-width:28em}
+.tile.t1{background:#111;color:#fff;justify-content:flex-end;min-height:460px;position:relative;overflow:hidden}
+html.noir .tile.t1{background:#1a1714}
+.tile.t1 .ic{background:rgba(255,255,255,.1);position:absolute;top:34px;left:34px;margin:0}
+.tile.t1 h3{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.035em}
+.tile.t1 p{color:#a7a29b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{height:34px;padding:0 15px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;background:rgba(255,255,255,.1);color:#fff}
+.eq{position:absolute;right:34px;top:40px;display:flex;align-items:flex-end;gap:5px;height:56px}
+.eq i{width:6px;border-radius:3px;background:#fff;opacity:.85;animation:eq 1.2s ease-in-out infinite}
+.eq i:nth-child(1){height:40%;animation-delay:-.2s}.eq i:nth-child(2){height:90%;animation-delay:-.5s}.eq i:nth-child(3){height:60%;animation-delay:-.8s}.eq i:nth-child(4){height:75%;animation-delay:-.1s}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}.eq i{transform-origin:bottom}
 /* artists band */
-.band{background:#111;color:#fff;border-radius:28px;padding:40px 26px;display:grid;gap:34px}
-@media(min-width:900px){.band{grid-template-columns:1fr 1fr;padding:56px;align-items:center}}
-.band h2{color:#fff}.band .sh p{color:#a3a3a3}.band .sh small{color:#8a8a8a}
-.steps{display:grid;gap:10px}
-.step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:#1c1c1c}
-.step b{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:14px;font-weight:600}
-.step span{display:grid;gap:2px}.step strong{font-weight:600;font-size:16px}.step em{font-style:normal;font-size:14px;color:#a3a3a3}
-.vb{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;margin-left:.2em}
+.band{background:#111;color:#fff;border-radius:32px;padding:48px 28px;display:grid;gap:40px}
+html.noir .band{background:#1a1714}
+@media(min-width:900px){.band{grid-template-columns:1fr 1fr;padding:72px;align-items:center}}
+.band .sh{text-align:left;margin:0}.band h2{color:#fff}.band .sh p{color:#a7a29b}.band .sh small{color:#8f887f}
+.band .cta{justify-content:flex-start}
 .band .btn{background:#fff;color:#111}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.step b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:14px;font-weight:700}
+.step span{display:grid;gap:3px}.step strong{font-weight:600;font-size:17px;letter-spacing:-.01em}.step em{font-style:normal;font-size:15px;color:#a7a29b;line-height:1.45}
+.vb{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;margin-left:.25em}
+/* story */
+.story{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:56px}
+@media(min-width:860px){.story{grid-template-columns:1fr 1.4fr;gap:64px}}
+.story h2{margin:0}
+.story p{font-size:19px;line-height:1.6;color:var(--ink2);margin:0 0 18px;letter-spacing:-.01em}
+.story p:first-child::first-letter{font-weight:700}
+/* faq */
+.faq{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:56px}
+@media(min-width:860px){.faq{grid-template-columns:1fr 1.4fr;gap:64px}}
+.faq h2{margin:0}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq details:first-of-type{padding-top:4px}
+.faq summary{list-style:none;cursor:pointer;font-weight:600;font-size:18px;line-height:1.35;letter-spacing:-.015em;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:12px 44px 0 0;color:var(--mute);line-height:1.6;font-size:16.5px}
+.faq a{text-decoration:underline;text-underline-offset:3px}
 /* final */
-.final{text-align:center;padding:84px 0 72px}
-.final h2{max-width:14em;margin:0 auto}
-.final .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mute)}
+.final{text-align:center;padding-top:128px;padding-bottom:112px}
+.final h2{max-width:12em;margin:0 auto}
+.final p{color:var(--mute);margin-top:14px;font-size:19px}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--mute)}
 .foot{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
-.foot nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;display:flex;gap:20px}
+.foot .fl{display:flex;flex-wrap:wrap;gap:8px 22px}.foot .fl a:hover{color:var(--ink)}
 /* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.brand{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif!important;font-weight:400!important;font-size:13.5px!important;letter-spacing:.3em!important;text-transform:uppercase;white-space:nowrap}.brand img{width:32px;height:32px;border-radius:50%;display:block}.about-more,.faq{max-width:760px;margin:88px auto 0}.about-more h2,.faq h2{font:600 clamp(28px,4vw,40px)/1.1 Jost,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
-.about-more p{font-size:17px;line-height:1.65;color:#444;margin:0 0 14px}
-.faq details{border-top:1px solid #e6e6e6;padding:18px 0}.faq details:last-child{border-bottom:1px solid #e6e6e6}
-.faq summary{list-style:none;cursor:pointer;font:500 17.5px/1.35 Inter,sans-serif;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:22px;line-height:1;color:#888;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}.faq p{margin:10px 0 0;color:#555;line-height:1.6;font-size:16px}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.eq i{animation:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://anyuakmusic.com/#org", "name": "Anyuak Music", "alternateName": ["Anywaa Music", "AnyuakMusic"], "url": "https://anyuakmusic.com/", "logo": "https://anyuakmusic.com/icon-512.png", "email": "hello@anyuakmusic.com", "sameAs": ["https://www.instagram.com/anyuakmusics/"]}, {"@type": "AboutPage", "url": "https://anyuakmusic.com/about.html", "name": "About Anyuak Music", "about": {"@id": "https://anyuakmusic.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Anyuak Music?", "acceptedAnswer": {"@type": "Answer", "text": "Anyuak Music is a free music streaming website and app at anyuakmusic.com, made for Anyuak (Anywaa) people. It brings Anyuak songs, gospel, comedy and podcasts together in one place, from artists in Gambella and from Anyuak communities around the world."}}, {"@type": "Question", "name": "Is Anyuak Music free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anyone can listen for free on anyuakmusic.com, on a phone or a computer, without making an account. A free account lets you like songs, follow artists and make your own playlists."}}, {"@type": "Question", "name": "Where can I listen to Anyuak (Anywaa) music?", "acceptedAnswer": {"@type": "Answer", "text": "Open anyuakmusic.com in any browser. You can play new Anyuak songs, gospel and worship, comedy and podcasts, search for artists, and listen to featured playlists like Top Trending."}}, {"@type": "Question", "name": "Who is Anyuak Music for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyuak listeners and artists everywhere: in Gambella, Ethiopia, and across the diaspora in Kenya, South Sudan, the United States, Canada, Australia, the United Kingdom and beyond."}}, {"@type": "Question", "name": "How do artists upload music?", "acceptedAnswer": {"@type": "Answer", "text": "Sign up free, choose Artist, and tap Upload. You can upload a single or release a full album with cover art, credits, lyrics and a release date. Songs, MP3, M4A, WAV and music videos are all supported."}}, {"@type": "Question", "name": "How do artists get verified?", "acceptedAnswer": {"@type": "Answer", "text": "Artists get the verified check automatically when they reach 50,000 streams or 5,000 followers on Anyuak Music."}}, {"@type": "Question", "name": "How do I contact Anyuak Music?", "acceptedAnswer": {"@type": "Answer", "text": "Email hello@anyuakmusic.com."}}]}]}</script>
+<script>try{if(localStorage.getItem('am-theme')==='noir'){document.documentElement.classList.add('noir');document.querySelector('meta[name=theme-color]')&&document.querySelector('meta[name=theme-color]').setAttribute('content','#0b0a09')}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://anyuakmusic.com/#org", "name": "Anyuak Music", "alternateName": ["Anywaa Music", "AnyuakMusic"], "url": "https://anyuakmusic.com/", "logo": "https://anyuakmusic.com/icon-512.png", "email": "hello@anyuakmusic.com", "sameAs": ["https://www.instagram.com/anyuakmusics/"]}, {"@type": "AboutPage", "url": "https://anyuakmusic.com/about.html", "name": "About Anyuak Music", "about": {"@id": "https://anyuakmusic.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Anyuak Music?", "acceptedAnswer": {"@type": "Answer", "text": "Anyuak Music is a free music streaming website and app at anyuakmusic.com, made for Anyuak (Anywaa) people. It brings Anyuak songs, gospel, comedy and podcasts together in one place, from artists in Gambella and from Anyuak communities around the world."}}, {"@type": "Question", "name": "Is Anyuak Music free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anyone can listen for free on anyuakmusic.com, on a phone or a computer, without making an account. A free account lets you like songs, follow artists and make your own playlists."}}, {"@type": "Question", "name": "Where can I listen to Anyuak (Anywaa) music?", "acceptedAnswer": {"@type": "Answer", "text": "Open anyuakmusic.com in any browser. You can play new Anyuak songs, gospel and worship, comedy and podcasts, search for artists, and listen to featured playlists like Top Trending."}}, {"@type": "Question", "name": "Who is Anyuak Music for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyuak listeners and artists everywhere: in Gambella, Ethiopia, and across the diaspora in Kenya, South Sudan, the United States, Canada, Australia, the United Kingdom and beyond."}}, {"@type": "Question", "name": "How do artists upload music?", "acceptedAnswer": {"@type": "Answer", "text": "Sign up free, choose Artist, and tap Upload. Upload a single or release a full album or EP with cover art, credits, lyrics and a release date. MP3, M4A, WAV and FLAC files are supported, and every upload is checked so it plays in full."}}, {"@type": "Question", "name": "How do artists get verified?", "acceptedAnswer": {"@type": "Answer", "text": "Artists get the verified check automatically when they reach 50,000 streams or 5,000 followers on Anyuak Music."}}, {"@type": "Question", "name": "How do I contact Anyuak Music?", "acceptedAnswer": {"@type": "Answer", "text": "Email hello@anyuakmusic.com."}}]}]}</script>
 </head>
 <body>
 <nav id="nav"><div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Anyuak Music home"><img src="/icon.svg" alt="" width="32" height="32">Anyuak Music</a>
-  <div class="nav-l"><a href="#listen">Listen</a><a href="#artists">For artists</a><a class="btn sm" href="/">Open the app</a></div>
+  <a class="brand" href="/" aria-label="Anyuak Music"><img src="/icon.svg" alt="" width="30" height="30">Anyuak Music</a>
+  <div class="nav-l"><a href="#listen">Listen</a><a href="#artists">For artists</a><a href="#faq">Questions</a><a class="btn sm" href="/">Open the app</a></div>
 </div></nav>
-
-<main id="top" class="wrap">
-  <div class="hero">
+<main id="top">
+  <div class="wrap hero">
     <div class="rv">
-      <span class="kick"><i></i>Now streaming</span>
+      <span class="kick"><i></i>Free to listen. No account needed.</span>
       <h1>The home of Anyuak music.</h1>
-      <p class="lede">Anyuak Music (anyuakmusic.com) is a free streaming website for Anyuak (Anywaa) music: trending songs, gospel, comedy and podcasts from Anyuak artists, all in one clean, simple app.</p>
+      <p class="lede">Trending songs, gospel, comedy and podcasts from Anyuak (Anywaa) artists, all in one place, from Gambella to everywhere Anyuak live.</p>
       <div class="cta"><a class="btn" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Listen now</a><a class="btn ghost" href="#artists">I’m an artist</a></div>
-      <p class="fine">Free to listen at anyuakmusic.com. No account needed to play music.</p>
     </div>
     <figure class="vin rv"><picture><source srcset="/img/vinyl-1200.webp?v=2" type="image/webp"><img src="/img/vinyl-1200.jpg?v=2" width="1200" height="1200" alt="A black vinyl record with an Anyuak Music label, in soft winter light" fetchpriority="high"></picture></figure>
   </div>
-
-  <section id="listen">
+  <section id="listen" class="wrap">
     <div class="sh rv"><small>For listeners</small><h2>Music that sounds like home.</h2><p>Follow the artists you love, build playlists, and hear what’s trending in the community.</p></div>
-    <div class="grid g3">
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><h3>Four kinds of listening</h3><p>Trending songs, gospel, comedy and podcasts, each kept separate so your queue never mixes.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/></svg></div><h3>Your playlists</h3><p>Make playlists with your own covers, reorder songs, and keep each one public or private.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg></div><h3>Clean, even sound</h3><p>Every upload is checked and leveled, so songs play at a steady volume, with lyrics and credits.</p></div>
+    <div class="bento">
+      <div class="tile t1 rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h3>Four ways to listen, never mixed.</h3><p>Each kind of listening keeps its own queue, so gospel never runs into comedy.</p>
+        <div class="chips"><span>Trending</span><span>Gospel</span><span>Comedy</span><span>Podcasts</span></div></div>
+      <div class="tile rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/></svg></span><h3>Playlists that are yours.</h3><p>Add your own covers, reorder songs, and keep each playlist public or private.</p></div>
+      <div class="tile rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg></span><h3>Clean, even sound.</h3><p>Every upload is checked and every song plays at the same steady volume, with lyrics and credits.</p></div>
     </div>
   </section>
-
-  <section id="artists">
+  <section id="artists" class="wrap">
     <div class="band rv">
-      <div class="sh" style="margin:0"><small>For artists</small><h2>Share your music with the community.</h2><p>Upload a single, or release a full album or EP with its own covers, credits and release date.</p><div class="cta"><a class="btn" href="/">Start uploading</a></div></div>
+      <div class="sh"><small>For artists</small><h2>Share your music with the community.</h2><p>Upload a single, or release a full album or EP with its own covers, credits and release date.</p><div class="cta"><a class="btn" href="/">Start uploading</a></div></div>
       <div class="steps">
         <div class="step"><b>1</b><span><strong>Choose Artist when you sign up</strong><em>You can switch any time in Settings.</em></span></div>
-        <div class="step"><b>2</b><span><strong>Claim your artist name</strong><em>No one else can upload as you. Your songs already on the app move to your account.</em></span></div>
+        <div class="step"><b>2</b><span><strong>Claim your artist name</strong><em>No one else can upload as you. Songs already on the app move to your account.</em></span></div>
         <div class="step"><b>3</b><span><strong>Get verified automatically<svg class="vb" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9L3.2 15.8l1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.3 12.3l2.5 2.4 4.9-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></strong><em>Reach 50K streams or 5K followers and the blue check is yours.</em></span></div>
       </div>
     </div>
   </section>
-
-
-  <section class="about-more rv" id="about">
-    <h2>About Anyuak Music</h2>
-    <p>Anyuak Music started with a simple idea: Anyuak music deserves a home of its own. Songs by Anyuak artists are spread across many channels and pages. Anyuak Music gathers them into one clean place where anyone can press play, from Gambella to Nairobi, Juba, Minneapolis, Omaha, Calgary, Melbourne and everywhere Anyuak live.</p>
-    <p>It is built for our community: music in Anyuak (Dha-Anywaa) and the languages our artists sing in, gospel kept separate from secular songs, and fair, clear rules for artists so no one can upload under someone else's name.</p>
+  <section id="about" class="wrap">
+    <div class="story rv">
+      <h2>About Anyuak Music</h2>
+      <div><p>Anyuak Music started with a simple idea: Anyuak music deserves a home of its own. Songs by Anyuak artists are spread across many channels and pages. Anyuak Music gathers them into one clean place where anyone can press play, from Gambella to Nairobi, Juba, Minneapolis, Omaha, Calgary, Melbourne and everywhere Anyuak live.</p>
+      <p>It is built for our community: music in Anyuak (Dha-Anywaa) and the languages our artists sing in, gospel kept separate from secular songs, and fair, clear rules for artists so no one can upload under someone else’s name.</p></div>
+    </div>
   </section>
-  <section class="faq rv" id="faq">
-    <h2>Questions</h2>
-    <details><summary>What is Anyuak Music?</summary><p>Anyuak Music is a free music streaming website and app at anyuakmusic.com, made for Anyuak (Anywaa) people. It brings Anyuak songs, gospel, comedy and podcasts together in one place, from artists in Gambella and from Anyuak communities around the world.</p></details>
-    <details><summary>Is Anyuak Music free?</summary><p>Yes. Anyone can listen for free on anyuakmusic.com, on a phone or a computer, without making an account. A free account lets you like songs, follow artists and make your own playlists.</p></details>
-    <details><summary>Where can I listen to Anyuak (Anywaa) music?</summary><p>Open anyuakmusic.com in any browser. You can play new Anyuak songs, gospel and worship, comedy and podcasts, search for artists, and listen to featured playlists like Top Trending.</p></details>
-    <details><summary>Who is Anyuak Music for?</summary><p>Anyuak listeners and artists everywhere: in Gambella, Ethiopia, and across the diaspora in Kenya, South Sudan, the United States, Canada, Australia, the United Kingdom and beyond.</p></details>
-    <details><summary>How do artists upload music?</summary><p>Sign up free, choose Artist, and tap Upload. You can upload a single or release a full album with cover art, credits, lyrics and a release date. Songs, MP3, M4A, WAV and music videos are all supported.</p></details>
-    <details><summary>How do artists get verified?</summary><p>Artists get the verified check automatically when they reach 50,000 streams or 5,000 followers on Anyuak Music.</p></details>
-    <details><summary>How do I contact Anyuak Music?</summary><p>Email hello@anyuakmusic.com.</p></details>
+  <section id="faq" class="wrap">
+    <div class="faq rv">
+      <h2>Questions</h2>
+      <div><details><summary>What is Anyuak Music?</summary><p>Anyuak Music is a free music streaming website and app at anyuakmusic.com, made for Anyuak (Anywaa) people. It brings Anyuak songs, gospel, comedy and podcasts together in one place, from artists in Gambella and from Anyuak communities around the world.</p></details><details><summary>Is Anyuak Music free?</summary><p>Yes. Anyone can listen for free on anyuakmusic.com, on a phone or a computer, without making an account. A free account lets you save songs, follow artists and make your own playlists.</p></details><details><summary>Where can I listen to Anyuak (Anywaa) music?</summary><p>Open anyuakmusic.com in any browser. You can play new Anyuak songs, gospel and worship, comedy and podcasts, search for artists, and listen to featured playlists like Top Trending.</p></details><details><summary>Who is Anyuak Music for?</summary><p>Anyuak listeners and artists everywhere: in Gambella, Ethiopia, and across the diaspora in Kenya, South Sudan, the United States, Canada, Australia, the United Kingdom and beyond.</p></details><details><summary>How do artists upload music?</summary><p>Sign up free, choose Artist, and tap Upload. Upload a single or release a full album or EP with cover art, credits, lyrics and a release date. MP3, M4A, WAV and FLAC files are supported, and every upload is checked so it plays in full.</p></details><details><summary>How do artists get verified?</summary><p>Artists get the verified check automatically when they reach 50,000 streams or 5,000 followers on Anyuak Music.</p></details><details><summary>How do I contact Anyuak Music?</summary><p>Email <a href="mailto:hello@anyuakmusic.com">hello@anyuakmusic.com</a>.</p></details></div>
+    </div>
   </section>
-  <div class="final rv">
-    <h2>Press play on the Anyuak sound.</h2>
+  <div class="wrap final rv">
+    <h2>Press play on the Anyuak sound.</h2><p>Free on your phone and your computer.</p>
     <div class="cta"><a class="btn" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Open Anyuak Music</a></div>
   </div>
 </main>
-
-<footer><div class="wrap foot"><span>© <span id="yr">2026</span> Anyuak Music</span><nav><a href="#listen">Listen</a><a href="#artists">For artists</a><a href="mailto:hello@anyuakmusic.com">Contact</a></nav></div></footer>
-
+<footer><div class="wrap foot"><span>© <span id="yr">2026</span> Anyuak Music · Made for the Anyuak (Anywaa) people, everywhere</span><div class="fl"><a href="/">Open the app</a><a href="#faq">Questions</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@anyuakmusic.com">Contact</a></div></div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 </script>
 </body>
