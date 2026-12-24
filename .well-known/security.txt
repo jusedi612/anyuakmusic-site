@@ -1,0 +1,5 @@
+Contact: mailto:hello@anyuakmusic.com
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://anyuakmusic.com/.well-known/security.txt
+Policy: https://anyuakmusic.com/terms.html

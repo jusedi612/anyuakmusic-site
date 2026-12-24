@@ -496,3 +496,36 @@ html.am-native body{-webkit-touch-callout:none}
 }
 @keyframes amFlash{0%,100%{background:transparent}20%,60%{background:rgba(196,122,28,.16)}}
 html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
+/* desktop player: play and pause sit exactly in the middle of the round button */
+@media (min-width:1024px){
+  html body .player .db-play{position:relative;padding:0!important;width:42px;height:42px}
+  html body .player .db-play svg{position:absolute!important;inset:0!important;margin:auto!important;width:16px!important;height:16px!important;transform:none!important}
+  html body .player .db-play .i-pl{transform:translateX(1.5px)!important}
+  html body .player .db-ctl{gap:20px}
+}
+/* ===== upload on a computer: a centred window (like Apple Music's dialogs), one scroll area, a roomy footer ===== */
+@media (min-width:1024px){
+  html body:has(#muForm.upsheet.open)::before{content:"";position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  html body #muForm.upsheet.open{inset:auto!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 64px))!important;height:min(880px,calc(100vh - 56px))!important;border-radius:26px!important;overflow:hidden;box-shadow:0 50px 140px -30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06)!important}
+  html.noir body #muForm.upsheet.open{box-shadow:0 50px 140px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.07)!important}
+  html body #muForm .up-top{height:60px;padding:0 18px!important;border-bottom:1px solid rgba(0,0,0,.07)}
+  html.noir body #muForm .up-top{border-bottom-color:rgba(255,255,255,.07)}
+  html body #muForm .up-body{max-width:none!important;padding:22px 34px 30px!important;scrollbar-width:thin}
+  html body #muForm .up-foot{max-width:none!important;padding:16px 34px 22px!important;display:flex;flex-direction:column;gap:14px}
+  html body #muForm .up-foot .up-note{margin:0!important}
+  html body #muForm .up-rights{margin:0!important;align-items:center}
+  html body #muForm .up-rights span{font-size:13px!important;line-height:1.45}
+  html body #muForm .up-foot .btn{margin:0!important;min-height:50px!important;font-size:16px!important;letter-spacing:-.01em!important;text-transform:none!important;font-weight:600!important}
+  html body #muForm details.up-link{margin-top:14px}
+  /* Type: four tidy cards in one row */
+  html body #muForm #muSeg.seg.kind{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}
+  html body #muForm #muSeg.seg.kind>button{min-height:0!important;padding:14px 14px 13px!important;border-radius:16px!important;align-items:flex-start!important;text-align:left}
+  html body #muForm #muSeg.seg.kind>button .ki{width:32px!important;height:32px!important;border-radius:10px!important;margin-bottom:14px!important}
+  html body #muForm #muSeg.seg.kind>button .ki svg{width:17px!important;height:17px!important}
+  html body #muForm #muSeg.seg.kind>button .kt b{font-size:14.5px!important;letter-spacing:-.01em;line-height:1.2}
+  html body #muForm #muSeg.seg.kind>button .kt small{font-size:12px!important;line-height:1.3;margin-top:2px;display:block}
+}
+@media (min-width:1024px){
+  html body #muForm #muSeg.seg.kind>button{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-height:132px!important}
+  html body #muForm #muSeg.seg.kind>button .kt{margin-top:auto!important;display:block}
+}

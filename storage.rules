@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Anyuak Music storage
+// Anyone can play songs and see covers.
+// Only the signed-in owner can upload into their own folder.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // users/{uid}/songs/..., users/{uid}/covers/..., users/{uid}/avatar/...
+    match /users/{uid}/{allPaths=**} {
+      allow read: if true;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && (
+          // audio up to 60 MB (MP3 songs are stored wrapped in MP4, which counts as video)
+          (request.resource.contentType.matches('audio/.*') && request.resource.size < 60 * 1024 * 1024)
+          // video (song covers, clips, reels) up to 150 MB
+          || (request.resource.contentType.matches('video/.*') && request.resource.size < 150 * 1024 * 1024)
+          // pictures up to 10 MB: photos only (no SVG, which can carry scripts)
+          || (request.resource.contentType.matches('image/(jpeg|png|webp|gif|heic|heif|avif)') && request.resource.size < 10 * 1024 * 1024)
+        );
+    }
+
+    // everything else is closed
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

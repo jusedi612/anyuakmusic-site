@@ -12,6 +12,11 @@ service cloud.firestore {
     function keepsOwner() { return request.resource.data.by == resource.data.by; }
     function ownerEdit() { return isAdmin() || (ownsIt() && keepsOwner()); }
     function ownerDelete() { return isAdmin() || ownsIt(); }
+    // No oversized records: a document may hold at most 60 fields.
+    function sane() { return request.resource.data.keys().size() <= 60; }
+    // A calendar day as 20261224, for today in any time zone.
+    function ymd(t) { return t.year() * 10000 + t.month() * 100 + t.day(); }
+    function today(d) { return d == ymd(request.time) || d == ymd(request.time - duration.value(14, 'h')) || d == ymd(request.time + duration.value(14, 'h')); }
 
     // Admins are listed by hand in the console; nobody can add themselves.
     match /admins/{id} {
@@ -37,16 +42,16 @@ service cloud.firestore {
 
     match /profiles/{id} {
       allow read: if true;
-      allow create, update: if signedIn() && id == uid();
+      allow create, update: if signedIn() && id == uid() && sane();
       allow delete: if signedIn() && (id == uid() || isAdmin());
     }
 
     // Public content: anyone can read; signed-in people create their own; owners or admins edit and delete.
     match /{col}/{id} {
-      allow read: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'];
-      allow create: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'] && createsOwn();
-      allow update: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'] && ownerEdit();
-      allow delete: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'slikes', 'likes', 'clikes', 'rsvp', 'plays', 'chat', 'seen', 'air', 'room'] && ownerDelete();
+      allow read: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'likes', 'clikes', 'rsvp', 'chat', 'seen', 'air', 'room'];
+      allow create: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'likes', 'clikes', 'rsvp', 'chat', 'seen', 'air', 'room'] && createsOwn() && sane();
+      allow update: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'likes', 'clikes', 'rsvp', 'chat', 'seen', 'air', 'room'] && ownerEdit() && sane();
+      allow delete: if col in ['music', 'albums', 'posts', 'cmts', 'events', 'stations', 'donations', 'gifts', 'vo', 'follows', 'likes', 'clikes', 'rsvp', 'chat', 'seen', 'air', 'room'] && ownerDelete();
     }
 
     // Claiming: when an artist owns the name (artists/a_<key>), songs and albums the app team
@@ -64,13 +69,38 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['by', 'artist', 'claimedFrom']);
     }
     match /music/{id} { allow update: if claimTransfer(); }
+
+    // Plays: one per person, per song, per day, counted once. Nobody can change a play's count, add plays for
+    // other days, or add plays as someone else, so Top Trending and verification can't be faked.
+    match /plays/{id} {
+      allow read: if true;
+      allow create: if createsOwn()
+        && request.resource.data.keys().hasOnly(['song', 'by', 'day', 'at', 'n'])
+        && request.resource.data.n == 1 && request.resource.data.song is string && request.resource.data.day is int
+        && today(request.resource.data.day)
+        && id == request.resource.data.song.replace('[^A-Za-z0-9_-]', '') + '_' + uid() + '_' + string(request.resource.data.day);
+      allow update: if false;
+      allow delete: if ownerDelete();
+    }
+
+    // Saved songs: one per person per song.
+    match /slikes/{id} {
+      allow read: if true;
+      allow create: if createsOwn() && request.resource.data.song is string && id == request.resource.data.song + '_' + uid() && sane();
+      allow update: if false;
+      allow delete: if ownerDelete();
+    }
     match /albums/{id} { allow update: if claimTransfer(); }
 
     // Song requests on a radio show: the listener asks, the host accepts or declines.
+    // Only the host of the show (or an admin) accepts or declines; a listener can't answer anyone's request.
     match /requests/{id} {
       allow read: if true;
-      allow create: if createsOwn();
-      allow update: if signedIn() && request.resource.data.by == resource.data.by;
+      allow create: if createsOwn() && request.resource.data.status == 'pending' && sane();
+      allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['accepted', 'declined']
+        && (isAdmin() || (resource.data.show is string && resource.data.show.matches('^st-.+')
+            && get(/databases/$(database)/documents/stations/$(resource.data.show.replace('^st-', ''))).data.by == uid()));
       allow delete: if ownerDelete();
     }
 
@@ -118,10 +148,15 @@ service cloud.firestore {
     }
 
     // Friends: the two people involved.
+    // Friends: a request starts as pending, and only the person it was sent to can accept it.
     match /friends/{id} {
       allow read: if signedIn() && (resource.data.a == uid() || resource.data.b == uid());
-      allow create: if signedIn() && (request.resource.data.a == uid() || request.resource.data.b == uid());
-      allow update, delete: if signedIn() && (resource.data.a == uid() || resource.data.b == uid());
+      allow create: if signedIn() && (request.resource.data.a == uid() || request.resource.data.b == uid())
+        && request.resource.data.from == uid() && request.resource.data.status == 'pending' && sane();
+      allow update: if signedIn() && resource.data.to == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'at'])
+        && request.resource.data.status == 'accepted';
+      allow delete: if signedIn() && (resource.data.a == uid() || resource.data.b == uid());
     }
 
     // Direct messages: only sender and recipient can read.
