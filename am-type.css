@@ -485,3 +485,12 @@ html body #amS button.pv.ap{background:#000!important;color:#fff!important;borde
 html.noir body #amS button.pv.ap{background:#fff!important;color:#000!important;border-color:#fff!important}
 html body #amS button.pv.ap > svg{width:21px!important;height:21px!important;margin-top:-2px!important}
 html.am-native body{-webkit-touch-callout:none}
+/* ===== signed-out Profile on a phone: covers pinned to the whole screen, from under the clock to behind the tab bar ===== */
+@media (max-width:1023px){
+  html body .am-gp2{position:relative;z-index:0;margin:0!important;width:auto!important;overflow:visible!important}
+  html body .am-gp2 .gp-wall{position:fixed!important;inset:0!important;height:auto!important;z-index:-1;overflow:hidden}
+  html body .am-gp2 .gp-grid{width:190%!important;margin-left:-45%!important;grid-template-columns:repeat(5,1fr)!important;gap:12px!important}
+  html body .am-gp2 .gp-wall::after{background:linear-gradient(180deg,color-mix(in srgb,var(--gpf) 18%,transparent) 0,transparent 12%,transparent 30%,color-mix(in srgb,var(--gpf) 70%,transparent) 44%,color-mix(in srgb,var(--gpf) 90%,transparent) 56%,color-mix(in srgb,var(--gpf) 93%,transparent) 100%)!important}
+  html body .am-gp2 .gp-body{background:none!important;position:relative;z-index:1}
+  html body:has(.am-gp2) .prof, html body:has(.am-gp2) main.wrap{background:transparent!important}
+}
