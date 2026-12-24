@@ -2363,7 +2363,15 @@ const NAVOF={home:'community',events:'community',chat:'community',give:'communit
 function view(){if(needSetup())return'setup';const h=location.hash.slice(1);if(h.startsWith('st-')||h==='radio'||h==='library'||h==='search')return'listen';if(h==='person')return'me';return VIEWS.includes(h)?h:'listen'}
 function navKey(){const h=location.hash.slice(1),v=view();if(v==='listen')return h==='search'?'search':h==='library'?'me':(plFrom==='me'&&libCat!=='all'&&libCat!=='search')?'me':'listen';return NAVOF[v]||v}
 const needSetup=()=>(profReady&&me&&!profs[me])||editing;
-function route(){{const h0=location.hash;if(h0.startsWith('#@')||h0.startsWith('#u-')){const key=decodeURIComponent(h0.slice(h0[1]==='@'?2:3));const id=h0[1]==='@'?unOwner(unNorm(key)):(profs[key]?key:'');if(id){history.replaceState(null,'',location.pathname+location.search);if(id===me){location.hash='me'}else{personId=id;location.hash='person'}return}if(profReady){msg('We couldn’t find that profile.');location.replace('#listen')}return}}
+function route(){{const h0=location.hash;
+  /* links from Google and shared pages: #a/<artist> opens that artist's page, #s/<song id> opens the song on its artist's page */
+  if(h0.startsWith('#a/')||h0.startsWith('#s/')){if(!window.__muReady||!music.length){setTimeout(route,350);return}
+    const key=decodeURIComponent(h0.slice(3));let nameA=key,song=null;
+    if(h0[1]==='s'){song=music.find(m=>m.id===key);if(!song){msg('That song isn’t on Anyuak Music right now.');location.replace('#listen');return}nameA=artistOf(song)}
+    else{const k=akey(key),hit=music.find(m=>akey(artistOf(m))===k);if(hit)nameA=artistOf(hit);else{msg('We couldn’t find that artist.');location.replace('#listen');return}}
+    plFrom='all';artistName=nameA;libCat='artist';location.replace('#listen');
+    if(song)setTimeout(()=>{const el=document.querySelector(`[data-psong="${CSS.escape(song.id)}"],[data-play="${CSS.escape(song.id)}"],[data-id="${CSS.escape(song.id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('am-flash');setTimeout(()=>el.classList.remove('am-flash'),2400)}msg('Tap play to listen to “'+song.title+'”')},500);
+    return}if(h0.startsWith('#@')||h0.startsWith('#u-')){const key=decodeURIComponent(h0.slice(h0[1]==='@'?2:3));const id=h0[1]==='@'?unOwner(unNorm(key)):(profs[key]?key:'');if(id){history.replaceState(null,'',location.pathname+location.search);if(id===me){location.hash='me'}else{personId=id;location.hash='person'}return}if(profReady){msg('We couldn’t find that profile.');location.replace('#listen')}return}}
   const v=view(),ns=location.hash.startsWith('#st-')?location.hash.slice(4):'';
   if(location.hash!=='#person')personId='';sheetOpen=false;if(location.hash!=='#me')previewing=false;
   openSt=ns;{const hh=location.hash.slice(1);if(ns||hh==='radio')setLs('radio');else if(hh==='library'){setLs('lib');libCat='library'}else if(hh==='search'){setLs('lib');libCat='search';setTimeout(()=>{try{$('libQ').focus()}catch(e){}},50)}else if(v==='listen'&&(hh===''||hh==='listen')){setLs('lib');if(libCat==='library'||libCat==='search')libCat='all'}}
@@ -4428,6 +4436,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=d39afb1d">
+<link rel="stylesheet" href="/am-type.css?v=c8b8827f">
 </body>
 </html>

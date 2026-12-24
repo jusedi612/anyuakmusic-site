@@ -494,3 +494,5 @@ html.am-native body{-webkit-touch-callout:none}
   html body .am-gp2 .gp-body{background:none!important;position:relative;z-index:1}
   html body:has(.am-gp2) .prof, html body:has(.am-gp2) main.wrap{background:transparent!important}
 }
+@keyframes amFlash{0%,100%{background:transparent}20%,60%{background:rgba(196,122,28,.16)}}
+html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
