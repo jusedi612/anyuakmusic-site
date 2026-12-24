@@ -1,0 +1,30 @@
+name: Search pages
+# Rebuilds the artist, songs, gospel, comedy and podcast pages (and the sitemap) from the live song list,
+# so Google always has the newest Anyuak music to show. Turn it off any time under Actions.
+on:
+  schedule:
+    - cron: "17 9 * * *"   # every day, 3:17 AM Central
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages
+        run: python3 tools/seo_pages.py
+      - name: Save changes
+        run: |
+          git config user.name "Anyuak Music"
+          git config user.email "hello@anyuakmusic.com"
+          git add -A artist artists songs gospel comedy podcasts sitemap.xml
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Search pages: update from the song list"
+          git push
