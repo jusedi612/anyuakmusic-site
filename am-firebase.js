@@ -18,6 +18,35 @@
   try { fdb.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
   var store = firebase.storage();
 
+  /* ---------- smooth sign-in / log-out: one calm cover instead of flashing screens ---------- */
+  // While the app switches accounts it reloads once. A full-screen cover in the app's own colour,
+  // with the logo, hides that reload so the person goes straight from the sign-in sheet to their app.
+  function covDark() { try { var t = localStorage.getItem('am-theme') || 'light'; return t === 'noir' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; } }
+  (function () {
+    var bg = covDark() ? '#0b0a09' : '#f7f7f7';
+    var st = document.createElement('style'); st.id = 'amCovCss';
+    st.textContent = 'html.am-cov::after{content:"";position:fixed;inset:0;z-index:2147483646;background:' + bg + ' url(/icon.svg) center/76px no-repeat;opacity:1;transition:opacity .32s ease;pointer-events:none}' +
+      'html.am-cov.am-cov-in::after{animation:amCovIn .22s ease both}@keyframes amCovIn{from{opacity:0}to{opacity:1}}' +
+      'html.am-cov.am-cov-off::after{opacity:0}html.am-authwait .am-gp2{visibility:hidden}';
+    (document.head || document.documentElement).appendChild(st);
+    var tr = ''; try { tr = sessionStorage.getItem('am-tr') || ''; sessionStorage.removeItem('am-tr'); } catch (e) {}
+    if (tr) document.documentElement.classList.add('am-cov');
+    try { if (localStorage.getItem('am-in') === '1') document.documentElement.classList.add('am-authwait'); } catch (e) {}
+  })();
+  function cover(kind) {
+    try { sessionStorage.setItem('am-tr', kind); } catch (e) {}
+    var h = document.documentElement; h.classList.remove('am-cov-off'); h.classList.add('am-cov', 'am-cov-in');
+  }
+  window.amUncover = function () {
+    var h = document.documentElement; h.classList.remove('am-authwait');
+    if (!h.classList.contains('am-cov')) return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      h.classList.remove('am-cov-in'); h.classList.add('am-cov-off');
+      setTimeout(function () { h.classList.remove('am-cov', 'am-cov-off'); }, 360);
+    }); });
+  };
+  setTimeout(function () { try { window.amUncover(); } catch (e) {} }, 4000);
+
   /* ---------- files ---------- */
   // Files from the first version of the app live beside the page in /media (id + extension).
   var LEGACY = {
@@ -160,7 +189,19 @@
   });
   var ready = firstUser.then(function (u) {
     me = u ? u.uid : null;
-    auth.onAuthStateChanged(function (x) { if ((x ? x.uid : null) !== me) location.reload(); });
+    try { if (me) localStorage.setItem('am-in', '1'); else localStorage.removeItem('am-in'); } catch (e) {}
+    if (!me) document.documentElement.classList.remove('am-authwait');
+    auth.onAuthStateChanged(function (x) {
+      var nx = x ? x.uid : null; if (nx === me) return;
+      try { if (nx) localStorage.setItem('am-in', '1'); else localStorage.removeItem('am-in'); } catch (e) {}
+      cover(nx ? 'in' : 'out');
+      try { close(); } catch (e) {}
+      setTimeout(function () {
+        // Logging out lands on Home; signing in stays on the page the person was on.
+        if (!nx) try { history.replaceState(null, '', location.pathname + '#listen'); } catch (e) {}
+        location.reload();
+      }, 240);
+    });
     if (!u) return;
     return fdb.doc('admins/' + u.uid).get().then(function (d) { isAdmin = d.exists; }).catch(function () {});
   });
