@@ -598,7 +598,7 @@ html body .phead .pban-ed{position:absolute;right:14px;bottom:12px;z-index:2;dis
   background:rgba(20,18,16,.45);color:#fff;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer}
 html body .phead .pban-ed svg{width:15px;height:15px}
 /* buttons that sit on the banner get a glass circle */
-html body .phead:has(.pban)>.shareic,html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback{position:absolute!important;z-index:3;top:calc(10px + env(safe-area-inset-top) - 14px)!important;width:38px!important;height:38px!important;border-radius:50%!important;
+html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback{position:absolute!important;z-index:3;top:calc(10px + env(safe-area-inset-top) - 14px)!important;width:38px!important;height:38px!important;border-radius:50%!important;
   background:rgba(20,18,16,.42)!important;color:#fff!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid!important;place-items:center;padding:0!important;min-height:0!important}
 html body .phead:has(.pban)>.menuic{right:14px!important;left:auto!important}
 html body .phead:has(.pban)>.pback{left:14px!important;right:auto!important}
@@ -610,5 +610,5 @@ html.noir body .phead:has(.pban) .avwrap .av.l{box-shadow:0 0 0 4px #121110,0 8p
   html body .phead .pban{width:auto;margin:0 0 0;height:220px;border-radius:22px}
   html body .phead:has(.pban) .avwrap{margin-top:-64px!important;margin-left:28px!important}
   html body .phead:has(.pban) .avwrap .av.l{width:132px!important;height:132px!important}
-  html body .phead:has(.pban)>.shareic,html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback{top:14px!important}
+  html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback{top:14px!important}
 }
