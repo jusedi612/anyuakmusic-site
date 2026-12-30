@@ -274,6 +274,21 @@
   /* the Anyuak Music iPhone app: Apple and Google sign in with Apple's and Google's own sign-in screens */
   var CAP = window.Capacitor, NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   var FA = NATIVE && CAP.Plugins && CAP.Plugins.FirebaseAuthentication;
+  /* the Xcode app (a SwiftUI web view): Sign in with Apple runs Apple's own sheet through a small bridge, the same shape
+     as the Capacitor plugin above. Google blocks sign-in inside app web views, so the app offers Apple, phone and email. */
+  var WRAP = !NATIVE && !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.amApple);
+  function sha256hex(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+  function wrapApple() {
+    var raw = Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    return sha256hex(raw).then(function (h) {
+      return new Promise(function (res, rej) {
+        window.__amAppleCb = function (r) { window.__amAppleCb = null; if (!r || r.error || !r.idToken) return rej({ code: 'auth/cancelled', message: r && r.error });
+          res({ credential: { idToken: r.idToken, nonce: raw, authorizationCode: r.code || null }, additionalUserInfo: { profile: { firstName: r.given || '', lastName: r.family || '' } } }); };
+        window.webkit.messageHandlers.amApple.postMessage({ nonce: h });
+      });
+    });
+  }
+  if (WRAP) { NATIVE = true; FA = { signInWithApple: wrapApple, signInWithGoogle: function () { return Promise.reject({ code: 'auth/cancelled' }); } }; }
   function nativeCred(p) {
     var call = p === 'apple' ? FA.signInWithApple({ skipNativeAuth: true }) : FA.signInWithGoogle({ skipNativeAuth: true });
     return call.then(function (r) {
@@ -374,7 +389,7 @@
       '<h2 id="amTtl">Log in to Anyuak Music</h2><p class="why" id="amWhy">Save songs, follow artists, make playlists and upload your music.</p>' +
       '<div data-p="home">' +
         (NATIVE ? '<button class="pv ap" data-a="apple">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>' + 'Continue with Apple</button>' : '') +
-        '<button class="pv" data-a="google">' + G + 'Continue with Google</button>' +
+        (WRAP ? '' : '<button class="pv" data-a="google">' + G + 'Continue with Google</button>') +
         (NATIVE ? '' : '<button class="pv fb" data-a="facebook">' + F + 'Continue with Facebook</button>') +
         '<button class="pv" data-a="phone">' + P + 'Continue with phone</button>' +
         '<button class="pv dk" data-a="email">' + E + 'Continue with email</button>' +
