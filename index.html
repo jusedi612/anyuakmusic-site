@@ -3450,7 +3450,7 @@ var MU_KIND={
   gospel:{h:'Upload gospel',t:'Song title',a:'Artist or choir (blank = your name)',pick:'Choose a song',f:'Featuring',ly:'Lyrics',lyp:'Paste the words to your song',r:'song',music:1},
   comedy:{h:'Upload comedy',t:'Clip title',a:'Comedian or group (blank = your name)',pick:'Choose the clip',f:'With',ly:'About',lyp:'One or two lines about the clip',r:'clip'},
   podcast:{h:'Upload an episode',t:'Episode title',a:'Show name (blank = your name)',pick:'Choose the episode',f:'Guests',ly:'Episode notes',lyp:'What this episode covers, who is on it',r:'episode'}};
-function muPick(){const k=MU_KIND[muCat]||MU_KIND.music;return k.pick+'<span class="small">'+(k.music?'MP3, M4A, WAV or MP4':'MP3, M4A, WAV, or an MP4 video')+'</span>'}
+function muPick(c){const k=MU_KIND[c||muCat]||MU_KIND.music;return k.pick+'<span class="small">'+(k.music?'MP3, M4A, WAV or MP4':'MP3, M4A, WAV, or an MP4 video')+'</span>'}
 function muKind(c){try{const k=MU_KIND[c]||MU_KIND.music,F=$('muForm');if(!F)return;F.dataset.kind=c;
   const set=(sel,fn)=>{const e=F.querySelector(sel);if(e)fn(e)};
   set('.up-h',e=>e.textContent=k.h);$('muTitle').placeholder=k.t;$('muArtist').placeholder=k.a;
@@ -3459,7 +3459,7 @@ function muKind(c){try{const k=MU_KIND[c]||MU_KIND.music,F=$('muForm');if(!F)ret
   {const r=row('muFeat');if(r){const sp=r.querySelector('span');if(sp)sp.textContent=k.f;$('muFeat').placeholder=k.music?'Add artist':'Add names'}}
   {const r=row('muLyr');if(r){const sp=r.querySelector('span');if(sp)sp.textContent=k.ly;$('muLyr').placeholder=k.lyp}}
   {const lb=[...F.querySelectorAll('.up-lbl')].find(x=>/^Credits/.test(x.textContent));if(lb)lb.firstChild.textContent=k.music?'Credits ':'People '}
-  if(!$('muFile').files[0])$('muFileName').innerHTML=muPick();
+  if(!$('muFile').files[0])$('muFileName').innerHTML=muPick(c);
   set('.up-rights span',e=>e.textContent='I own this '+k.r+', or I have the owner’s permission to share it. Uploading someone else’s work can get it removed.');
   /* choose the type first: move the picker to the top of the form once */
   const sg=$('muSeg'),body=F.querySelector('.up-body');if(sg&&body&&!sg.dataset.top){const lb=sg.previousElementSibling;sg.dataset.top='1';body.prepend(sg);if(lb&&lb.classList.contains('up-lbl'))body.prepend(lb)}
