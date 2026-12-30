@@ -3429,6 +3429,29 @@ $('pForm').onsubmit=async e=>{e.preventDefault();if(!need())return;const t=$('pT
 $('evForm').onsubmit=async e=>{e.preventDefault();if(await save('events/'+newId(),{title:$('evTitle').value.trim(),date:$('evDate').value,time:$('evTime').value,place:$('evPlace').value.trim(),desc:$('evDesc').value.trim()},'evForm'))msg('Event posted')};
 $('dmForm').onsubmit=async e=>{e.preventDefault();if(!need()||!openDm||!isFriend(openDm))return;const t=$('dmIn').value.trim();if(!t)return;$('dmIn').value='';
   try{await put('msgs/'+newId(),{text:t,to:openDm,pair:pairKey(me,openDm)});$('dmMsgs').dataset.init=''}catch(err){msg('Could not send.');$('dmIn').value=t}};
+/* reads a song file's own header: sample rate, channels and bit depth (WAV, AIFF, MP3, M4A/MP4), like DistroKid's sound check */
+async function amAudioInfo(f){const head=new Uint8Array(await f.slice(0,524288).arrayBuffer()),dv=new DataView(head.buffer),tag=(o)=>String.fromCharCode(head[o],head[o+1],head[o+2],head[o+3]);
+  try{if(tag(0)==='RIFF'&&tag(8)==='WAVE'){let o=12;while(o+8<head.length){const id=tag(o),z=dv.getUint32(o+4,true);if(id==='fmt ')return {fmt:'WAV',ch:dv.getUint16(o+10,true),sr:dv.getUint32(o+12,true),bits:dv.getUint16(o+22,true)};o+=8+z+(z&1)}}
+    if(tag(0)==='FORM'&&/AIF[FC]/.test(tag(8))){let o=12;while(o+8<head.length){const id=tag(o),z=dv.getUint32(o+4);if(id==='COMM'){const e=dv.getUint16(o+16)&0x7fff,m=dv.getUint32(o+18);return {fmt:'AIFF',ch:dv.getUint16(o+8),bits:dv.getUint16(o+14),sr:Math.round(m*Math.pow(2,e-16383-31))}}o+=8+z+(z&1)}}
+    if(tag(4)==='ftyp'){const find=b=>{for(let i=0;i+40<b.length;i++)if(b[i]===0x6d&&b[i+1]===0x70&&b[i+2]===0x34&&b[i+3]===0x61){const d=new DataView(b.buffer,b.byteOffset+i+4);const ch=d.getUint16(16),sr=d.getUint32(24)>>>16;if(ch>0&&ch<9&&sr>7000)return {fmt:'M4A',ch,sr}}return null};
+      return find(head)||find(new Uint8Array(await f.slice(Math.max(0,f.size-1048576)).arrayBuffer()))||{fmt:'M4A'}}
+    let o=0;if(tag(0).slice(0,3)==='ID3')o=10+((head[6]&127)<<21|(head[7]&127)<<14|(head[8]&127)<<7|(head[9]&127));
+    for(let i=o;i+4<head.length;i++){if(head[i]===0xff&&(head[i+1]&0xe0)===0xe0){const v=(head[i+1]>>3)&3,l=(head[i+1]>>1)&3,si=(head[i+2]>>2)&3,mode=head[i+3]>>6;if(v===1||l===0||si===3)continue;
+      const base=[44100,48000,32000][si],sr=v===3?base:v===2?base/2:base/4;return {fmt:'MP3',ch:mode===3?1:2,sr}}}}catch(e){}return {}}
+/* upload check, the way Spotify and Apple Music screen a release before it goes live: broken, cut-off or silent files are
+   stopped with a clear reason; low-quality audio or a small cover gets a warning the artist can accept with a second tap. */
+async function amQual(f,cat){const out={block:'',warn:[]};if(!f)return out;const vid=upIsVid(f);let d=0;try{d=await fileDur(f)}catch(e){}
+  if(d&&isFinite(d)){if(d<5||(cat==='music'&&d<10)){out.block='This file is only '+Math.max(1,Math.round(d))+' seconds long. Upload the full '+(cat==='podcast'?'episode':cat==='comedy'?'clip':'song')+'.';return out}
+    if(!vid&&!/\.(wav|aiff?|flac)$/i.test(f.name)){const kb=f.size*8/d/1000;if(kb<96)out.warn.push('The sound quality is low ('+Math.round(kb)+' kbps). Spotify and Apple Music take WAV or 320 kbps MP3. Export at 256 kbps or higher for clean sound.')}}
+  if(muMx&&isFinite(muMx.lufs)&&muMx.lufs<-50){out.block='This file is silent. Check that the right file is chosen, then export it again.';return out}
+  let ai={};if(!vid)try{ai=await amAudioInfo(f)}catch(e){}
+  if(ai.sr&&ai.sr<44100)out.warn.push('The sample rate is '+(ai.sr/1000)+' kHz. Spotify and DistroKid expect 44.1 kHz or 48 kHz, so export it again at 44.1 kHz.');
+  if(ai.bits&&ai.bits<16)out.warn.push('The file is '+ai.bits+'-bit. Export at 16-bit or 24-bit.');
+  if(ai.ch===1&&cat==='music')out.warn.push('This song is mono (one channel). Most releases are stereo.');
+  if(muMx&&isFinite(muMx.peak)&&muMx.peak>=-0.01)out.warn.push('The song peaks at 0 dB, so its loudest parts can clip and crackle. Master it to peak at -1 dB, the level Spotify recommends.');
+  try{const im=covMode==='video'?null:(muArtBlob||$('muArt').files[0]);if(im&&!vid){const b=await createImageBitmap(im);const w=b.width,h=b.height;try{b.close()}catch(e){}
+    if(Math.min(w,h)<640)out.warn.push('The cover is small ('+w+' × '+h+'). Spotify asks for at least 640 × 640, and 3000 × 3000 looks sharpest.')}}catch(e){}
+  return out}
 $('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return;if(muShrinking){$('muNote').textContent='Your video is still being made smaller. Keep this screen open.';return}const f=muSmall||$('muFile').files[0],link=$('muLink').value.trim();
   if(!db||!me){AMSignIn('Log in to upload.');return}
   if(!$('muTitle').value.trim()){$('muNote').textContent='Add a song title.';$('muTitle').focus();return}
@@ -3437,6 +3460,8 @@ $('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return
   if(upTooBig(f)){if(upIsVid(f)&&!muSmall&&shrinkOK()){muAutoUp=true;window.amDoShrink();return}$('muNote').textContent=upBigMsg(f);return}
   if(f&&upBadType(f)){$('muNote').textContent=UPBAD;return}
   if(!$('muRights').checked){$('muNote').textContent=f&&upIsVid(f)?'Confirm you own this video or have permission to share it.':'Confirm you own this song or have permission to share it.';$('muRights').focus();return}
+  if(f){const qc=await amQual(f,muCat);if(qc.block){$('muNote').textContent=qc.block;return}const sig=f.name+'|'+f.size+'|'+(muArtBlob?muArtBlob.size:0);
+    if(qc.warn.length&&$('muForm').dataset.qok!==sig){$('muForm').dataset.qok=sig;$('muNote').textContent=qc.warn.join(' ')+' Tap Upload again to post it anyway.';return}}
   let asset='',dur=0;if(f){if(!assets){$('muNote').textContent='Uploading isn’t available for your access — paste a link instead.';return}
     $('muSave').disabled=true;dur=await fileDur(f);$('muNote').textContent='Uploading '+(f.size/1048576).toFixed(1)+' MB…';$('muSave').textContent='Uploading…';
     upFmt='';try{let up=f,opt;const kind=await sniffAudio(f),isVidF=upIsVid(f)&&kind==='mp4';const isMp3=kind?kind==='mp3':(/\.mp3$/i.test(f.name)||/audio\/(mpeg|mp3)/.test(f.type)),isM4a=!isVidF&&(kind==='mp4'||kind==='aac'||(!kind&&(/\.(m4a|aac|mp4a)$/i.test(f.name)||/audio\/(mp4|x-m4a|aac)/.test(f.type))));
@@ -3939,6 +3964,20 @@ let amTagged=false;
 async function amTagAdminUploads(){if(amTagged||!db||!me||!(canEdit||AM_TEAM.includes(me)))return;amTagged=true;const mine=by=>canEdit?AM_TEAM.includes(by)||by===me:by===me;
   for(const m of (musicRaw||[]).filter(m=>mine(m.by)&&(!m.upAdmin||m.ak!==akey(rawArtist(m))))){try{await db.doc('music/'+m.id).update({ak:akey(rawArtist(m)),upAdmin:true})}catch(e){}}
   for(const a of (albumsRaw||[]).filter(a=>mine(a.by)&&(!a.upAdmin||a.ak!==akey(a.artist)))){try{await db.doc('albums/'+a.id).update({ak:akey(a.artist),upAdmin:true})}catch(e){}}}
+/* instant start for older uploads: some songs were saved with their index at the end of the file, so the player had to
+   fetch the end before the first note. When an admin is signed in and the connection is good, each such song is re-saved
+   once with the index at the front (lossless, same audio) and the song points to the new copy. The old file is kept. */
+let amFastRan=false;async function amFastFix(){if(amFastRan||!canEdit||!db||!me||document.hidden||typeof AMFaststart!=='function')return;try{if(amSlow())return}catch(e){}amFastRan=true;let n=0;const bad=[];
+  for(const m of (musicRaw||[]).filter(m=>m.asset&&String(m.asset).includes('/')&&!m.fast&&!m.src)){
+    try{const u=BLOB(m.asset),hr=await fetch(u,{headers:{Range:'bytes=0-4095'},mode:'cors',credentials:'omit'});if(!hr.ok){bad.push(m.title||'Untitled');continue}const tot=+((hr.headers.get('content-range')||'').split('/')[1]||0);if(tot&&tot<40000){bad.push(m.title||'Untitled');continue}const h=new Uint8Array(await hr.arrayBuffer());const dv=new DataView(h.buffer);let o=0,first='';
+      while(o+8<=h.length){const t=String.fromCharCode(h[o+4],h[o+5],h[o+6],h[o+7]);if(t==='moov'||t==='mdat'||t==='moof'){first=t;break}const z=dv.getUint32(o);if(z<8)break;o+=z}
+      if(first!=='mdat'){if(first)await db.doc('music/'+m.id).update({fast:1}).catch(()=>{});continue}
+      const r=await fetch(u,{mode:'cors',credentials:'omit'});if(!r.ok)continue;const ab=await r.arrayBuffer(),bl=AMFaststart(ab);if(!bl||bl.size!==ab.byteLength)continue;
+      const ext=(String(m.asset).split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4)||'mp4';
+      const up=await assets.upload(new File([bl],'song.'+ext,{type:r.headers.get('content-type')||'video/mp4'}));if(!up||!up.id)continue;
+      await db.doc('music/'+m.id).update({asset:up.id,fast:1});n++}catch(e){}}
+  if(n)try{msg(n===1?'1 song now starts instantly.':n+' songs now start instantly.')}catch(e){}
+  if(bad.length)setTimeout(()=>{try{msg((bad.length===1?'1 song won’t play: ':bad.length+' songs won’t play: ')+bad.slice(0,3).join(', ')+(bad.length>3?'…':'')+'. Ask the artist to upload it again.')}catch(e){}},n?4500:0)}
 /* the Anyuak Music team accounts: songs they uploaded for artists pass to the artist when the artist claims their name */
 const AM_TEAM=['eLYBe7Sfvyf5b5QCP7XxzeZN9Fk1','HwWFwrPx9iPluhntINIB7yegPNi2'];
 const teamUp=m=>!!m.upAdmin||AM_TEAM.includes(m.by);
@@ -4439,7 +4478,7 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
   const sub=(ref,set)=>ref.onSnapshot(s=>{set(s.docs.map(x=>({id:x.id,...x.data()})));later()},()=>{});
   db.collection('profiles').onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());profs=o;
     if(!s.metadata||!s.metadata.fromCache){const was=profReady;profReady=true;if(!was)route()}later()},()=>{profReady=false});
-  sub(db.collection('posts'),v=>{postsRaw=v;posts=v.filter(x=>!blocked.has(x.by))});if(me)sub(db.collection('blocks').where('by','==',me),v=>{blockDocs=v;blocked=new Set(v.map(b=>b.who));posts=postsRaw.filter(x=>!blocked.has(x.by));relApply()});if(canEdit)sub(db.collection('reports'),v=>{reports=v});sub(db.collection('events'),v=>events=v);sub(db.collection('ads'),v=>{amAdsList=v;try{amAdsRefresh()}catch(e){}});sub(db.collection('music'),v=>{window.__muReady=true;setTimeout(amTagAdminUploads,1500);setTimeout(amMxFill,9000);setTimeout(()=>{try{amPrewarm()}catch(e){}},2500);musicRaw=v.map(m=>m.title?{...m,title:cleanTitle(m.title)}:m);canonC=null;relApply()});sub(db.collection('albums'),v=>{albumsRaw=v;relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+1});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
+  sub(db.collection('posts'),v=>{postsRaw=v;posts=v.filter(x=>!blocked.has(x.by))});if(me)sub(db.collection('blocks').where('by','==',me),v=>{blockDocs=v;blocked=new Set(v.map(b=>b.who));posts=postsRaw.filter(x=>!blocked.has(x.by));relApply()});if(canEdit)sub(db.collection('reports'),v=>{reports=v});sub(db.collection('events'),v=>events=v);sub(db.collection('ads'),v=>{amAdsList=v;try{amAdsRefresh()}catch(e){}});sub(db.collection('music'),v=>{window.__muReady=true;setTimeout(amTagAdminUploads,1500);setTimeout(()=>{try{amFastFix()}catch(e){}},12000);setTimeout(amMxFill,9000);setTimeout(()=>{try{amPrewarm()}catch(e){}},2500);musicRaw=v.map(m=>m.title?{...m,title:cleanTitle(m.title)}:m);canonC=null;relApply()});sub(db.collection('albums'),v=>{albumsRaw=v;relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+1});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
   sub(db.collection('cmts'),v=>cmts=v);sub(db.collection('follows'),v=>{const gone=['a:demo artist','a:demo beats','a:demo vocals'];follows=v.filter(f=>!gone.includes(f.key));v.forEach(f=>{if(gone.includes(f.key)&&f.by===me&&f.id){try{db.doc('follows/'+f.id).delete()}catch(e){}}})});sub(db.collection('clikes'),v=>clikes=v);sub(db.collection('likes'),v=>likes=v);sub(db.collection('rsvp'),v=>rsvps=v);sub(db.collection('vo'),v=>vos=v);sub(db.collection('donations'),v=>camps=v);sub(db.collection('gifts'),v=>gifts=v);sub(db.collection('slikes'),v=>{sLikes=v;syncNP();renderAddTo()});if(me)sub(db.collection('pls').where('by','==',me),v=>{myPls=v;renderAddTo();syncNP()});sub(db.collection('pls'),v=>allPls=v.filter(x=>!x.private||x.by===me));
   if(me){let fa=[],fb=[];sub(db.collection('friends').where('a','==',me),v=>{fa=v;friends=[...fa,...fb]});sub(db.collection('friends').where('b','==',me),v=>{fb=v;friends=[...fa,...fb]});
     let a=[],b=[];sub(db.collection('msgs').where('to','==',me),v=>{a=v.filter(x=>!blocked.has(x.by));dms=[...a,...b]});sub(db.collection('msgs').where('by','==',me),v=>{b=v.filter(x=>x.pair!=='all');dms=[...a,...b]})}
