@@ -719,3 +719,19 @@ html body .msgs .b.typing i:nth-child(2){animation-delay:.15s}html body .msgs .b
 html body section[data-view=chat] .person,html body #amPpl .ppl-it{border-top:0!important;border-bottom:0!important;box-shadow:none!important}
 html body section[data-view=chat] .person{padding:10px 0!important}
 html body section[data-view=chat] #findIn{margin-bottom:10px!important}
+/* ===== Now Playing record: when a song plays the record slides out of the sleeve so its label, printed with the
+   song's cover, shows and spins like a real 45 ===== */
+@media (max-width:1023px){
+  html body .np-vinyl{width:min(46vw,232px)!important;height:min(46vw,232px)!important;transform:translateX(26%)!important;transition:transform .7s cubic-bezier(.2,.8,.2,1)!important}
+  html body.isplaying .np-vinyl{transform:translateX(50%)!important;animation:amSpin 4s linear infinite!important}
+  html body.isplaying .np-stage .np-art{transform:translateX(-15%)!important}
+}
+@media (min-width:1024px){
+  html body.isplaying .np-vinyl{animation:amSpinD 4s linear infinite!important}
+}
+@keyframes amSpin{from{transform:translateX(50%) rotate(0)}to{transform:translateX(50%) rotate(360deg)}}
+@keyframes amSpinD{from{transform:translateX(38%) rotate(0)}to{transform:translateX(38%) rotate(360deg)}}
+/* the label: the cover art, sharp, with a fine gloss ring and a clean spindle hole */
+html body .np-vinyl::before{inset:29%!important;background:var(--lab,none) center/cover no-repeat,radial-gradient(circle,#ececec,#cfcfcf)!important;
+  box-shadow:0 0 0 1.5px #000,0 0 0 3px #2a2a2a,inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 14px rgba(0,0,0,.25)!important;image-rendering:auto}
+html body .np-vinyl::after{width:4.2%!important;height:4.2%!important;background:#0c0c0c!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 0 3px rgba(0,0,0,.35)!important}
