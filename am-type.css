@@ -645,3 +645,22 @@ html body .rowi .tgl{margin-left:auto!important;flex:none}
 html body .rowi .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
 html body .rowi[data-polish] .v{display:none!important}
 @media (min-width:1024px){html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback,html body .phead>.pinbox{top:14px!important}}
+/* ===== Messages tab ===== */
+html body #nav a#navMsg{position:relative}
+html body #nav .ndot{position:absolute;top:6px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px var(--bg,#f7f7f7)}
+html body #nav .ndot[hidden]{display:none}
+/* ===== Messages screen ===== */
+html body section[data-view=chat] .msg-bar h2{font-size:32px!important;font-weight:700!important;letter-spacing:-.025em!important;margin:6px 0 14px!important}
+html body section[data-view=chat] #chatSeg{display:grid!important;grid-template-columns:1fr 1fr!important}
+html body section[data-view=chat] #chatSeg button[hidden]{display:none!important}
+html body .msg-empty{display:grid;justify-items:center;text-align:center;gap:6px;padding:44px 20px 36px}
+html body .msg-empty .me-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.05);margin-bottom:8px}
+html body .msg-empty .me-i svg{width:28px;height:28px}
+html body .msg-empty b{font-size:19px;font-weight:650}
+html body .msg-empty span:not(.me-i){font-size:14.5px;color:#8a8a8a;max-width:280px;line-height:1.45}
+html body .msg-empty .msg-find{margin-top:14px;height:42px;padding:0 22px;border-radius:21px;border:0;background:#111;color:#fff;font:600 15px inherit;cursor:pointer}
+html.noir body .msg-empty .me-i{background:rgba(255,255,255,.07)}html.noir body .msg-empty .msg-find{background:#f1eee9;color:#111}
+html body .msg-lbl{font-size:13px;font-weight:600;color:#8a8a8a;margin:20px 0 6px}
+html body .msg-go{height:34px;padding:0 16px;border-radius:17px;border:0;background:#111;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+html.noir body .msg-go{background:#f1eee9;color:#111}
+html body .msg-note{text-align:center;font-size:12.5px!important;color:#9a9a9a!important;margin-top:18px!important}
