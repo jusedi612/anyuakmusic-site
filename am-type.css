@@ -493,6 +493,15 @@ html.am-native body{-webkit-touch-callout:none}
   html body .am-gp2 .gp-wall::after{background:linear-gradient(180deg,color-mix(in srgb,var(--gpf) 18%,transparent) 0,transparent 12%,transparent 30%,color-mix(in srgb,var(--gpf) 70%,transparent) 44%,color-mix(in srgb,var(--gpf) 90%,transparent) 56%,color-mix(in srgb,var(--gpf) 93%,transparent) 100%)!important}
   html body .am-gp2 .gp-body{background:none!important;position:relative;z-index:1}
   html body:has(.am-gp2) .prof, html body:has(.am-gp2) main.wrap{background:transparent!important}
+  /* edge to edge: the wall scrolls with the page (iPhone Safari paints a solid bar over fixed layers at the top),
+     starts under the clock and runs on behind the tab bar; the tab bar turns to frosted glass */
+  html body:has(.am-gp2) main.wrap{position:relative!important;isolation:isolate;min-height:100lvh}
+  html body .am-gp2{position:static!important}
+  html body .am-gp2 .gp-wall{position:absolute!important;inset:auto 0 auto 0!important;top:0!important;bottom:-160px!important;height:auto!important;z-index:-1}
+  html body .am-gp2 .gp-wall::after{background:linear-gradient(180deg,color-mix(in srgb,var(--gpf) 18%,transparent) 0,transparent 12%,transparent 30%,color-mix(in srgb,var(--gpf) 70%,transparent) 44%,color-mix(in srgb,var(--gpf) 90%,transparent) 56%,color-mix(in srgb,var(--gpf) 90%,transparent) 76%,color-mix(in srgb,var(--gpf) 72%,transparent) 100%) 0 0/100% 100lvh no-repeat,linear-gradient(color-mix(in srgb,var(--gpf) 72%,transparent),color-mix(in srgb,var(--gpf) 72%,transparent)) 0 100lvh/100% 100% no-repeat!important}
+  html body:has(.am-gp2) .tabbar, html body:has(.am-gp2) #nav{background:rgba(247,247,247,.58)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border-top-color:transparent!important}
+  html body:has(.am-gp2) #nav{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.noir body:has(.am-gp2) .tabbar{background:rgba(18,17,16,.6)!important}
 }
 @keyframes amFlash{0%,100%{background:transparent}20%,60%{background:rgba(196,122,28,.16)}}
 html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
