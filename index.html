@@ -3258,6 +3258,7 @@ function amAdsRefresh(){try{const w=$('amAdWrap');if(w){Object.keys(amAdNodes).f
   audio.addEventListener('play',st);audio.addEventListener('pause',st);document.addEventListener('click',()=>setTimeout(st,60),true);setInterval(st,2000)}
 /* ===== the Anyuak Music iPhone app (App Store): native share sheet, status bar that follows the theme, no web ad network ===== */
 var AM_NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+var AM_APP=AM_NATIVE||/AnyuakMusicApp/.test(navigator.userAgent);if(AM_APP)document.documentElement.classList.add('am-app');
 if(AM_NATIVE){document.documentElement.classList.add('am-native');
   const P=Capacitor.Plugins||{};
   if(P.Share){const sh=d=>P.Share.share({title:d&&d.title||'Anyuak Music',text:d&&d.text||'',url:d&&d.url||undefined,dialogTitle:'Share'}).catch(e=>{if(!/cancel/i.test(String(e&&e.message)))throw e;const er=new Error('AbortError');er.name='AbortError';throw er});
@@ -3274,7 +3275,7 @@ const amAdNodes={};let amAdsLoaded=false;
 function amAdsScript(){if(amAdsLoaded||!AM_ADS.client)return;amAdsLoaded=true;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(AM_ADS.client);document.head.appendChild(sc)}
 
 function amAdNode(where){if(amAdNodes[where])return amAdNodes[where];const d=document.createElement('div');d.className='am-ad';
-  if(AM_ADS.client&&AM_ADS.slots[where]&&!AM_NATIVE){amAdsScript();d.innerHTML=`<span class="am-ad-k">Sponsored</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(AM_ADS.client)}" data-ad-slot="${esc(AM_ADS.slots[where])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50)}
+  if(AM_ADS.client&&AM_ADS.slots[where]&&!AM_APP){amAdsScript();d.innerHTML=`<span class="am-ad-k">Sponsored</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(AM_ADS.client)}" data-ad-slot="${esc(AM_ADS.slots[where])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50)}
   else{const sp=(typeof amAdsLive==='function'?amAdsLive():[]).filter(a=>a.art);if(sp.length){const a=sp[Math.floor(Math.random()*sp.length)];d.innerHTML=`<a class="am-spon" href="${a.link&&safeUrl(a.link)?esc(a.link):'#'}" target="_blank" rel="noopener sponsored"><span class="sp-art"><img src="${BLOB(a.art)}" alt=""></span><span class="sp-tx"><span class="sp-k">Sponsored</span><b>${esc(a.title||a.sponsor)}</b><span>${esc(a.sponsor||'')}</span></span>${a.link?'<span class="sp-go">Learn more</span>':''}</a>`;amAdNodes[where]=d;return d}
   d.innerHTML=`<a class="am-spon am-house2" href="mailto:help@anyuakmusic.com?subject=Advertising%20on%20Anyuak%20Music" target="_blank" rel="noopener"><span class="sp-art"><img src="/img/vinyl-1200.jpg?v=2" alt=""></span><span class="sp-tx"><span class="sp-k">Sponsored</span><b>Your ad here</b><span>Reach Anyuak listeners in Gambella and worldwide, on screen and between songs.</span></span><span class="sp-go">Advertise</span></a>`}
   amAdNodes[where]=d;return d}
