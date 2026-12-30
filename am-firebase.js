@@ -36,6 +36,48 @@
   };
   var TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', flac: 'audio/flac', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', '3gp': 'video/3gpp',
     jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', heic: 'image/heic' };
+
+  /* ---------- fast start ----------
+     MP4/M4A files saved with their index (moov) at the end make the player wait for a second download
+     before the first note. This moves the index to the front and fixes the sample offsets.
+     Lossless: the audio bytes are not touched. Returns null when the file is already fast-start. */
+  window.AMFaststart = function (ab) {
+    var dv = new DataView(ab), n = ab.byteLength, o = 0, top = [];
+    function typ(p) { return String.fromCharCode(dv.getUint8(p + 4), dv.getUint8(p + 5), dv.getUint8(p + 6), dv.getUint8(p + 7)); }
+    while (o + 8 <= n) {
+      var sz = dv.getUint32(o), hd = 8, t = typ(o);
+      if (sz === 1) { if (o + 16 > n) return null; sz = dv.getUint32(o + 8) * 4294967296 + dv.getUint32(o + 12); hd = 16; }
+      else if (sz === 0) sz = n - o;
+      if (sz < hd || o + sz > n) return null;
+      top.push({ t: t, o: o, s: sz }); o += sz;
+    }
+    var mi = -1, di = -1;
+    top.forEach(function (a, i) { if (a.t === 'moov' && mi < 0) mi = i; if (a.t === 'mdat' && di < 0) di = i; });
+    if (mi < 0 || di < 0 || mi < di) return null;
+    if (top.some(function (a) { return a.t === 'moof'; })) return null;
+    var mv = top[mi], moov = new Uint8Array(ab.slice(mv.o, mv.o + mv.s)), md = new DataView(moov.buffer), delta = mv.s;
+    var C = { moov: 1, trak: 1, mdia: 1, minf: 1, stbl: 1, edts: 1, mvex: 1, dinf: 1 }, bad = false;
+    (function walk(a, b) {
+      while (a + 8 <= b) {
+        var z = md.getUint32(a), t = String.fromCharCode(moov[a + 4], moov[a + 5], moov[a + 6], moov[a + 7]);
+        if (z < 8 || a + z > b) { bad = true; return; }
+        if (C[t]) walk(a + 8, a + z);
+        else if (t === 'stco') { var c = md.getUint32(a + 12); for (var i = 0; i < c; i++) { var q = a + 16 + i * 4, v = md.getUint32(q) + delta; if (v > 4294967295) { bad = true; return; } md.setUint32(q, v); } }
+        else if (t === 'co64') { var c2 = md.getUint32(a + 12); for (var j = 0; j < c2; j++) { var q2 = a + 16 + j * 8, v2 = md.getUint32(q2) * 4294967296 + md.getUint32(q2 + 4) + delta; md.setUint32(q2, Math.floor(v2 / 4294967296)); md.setUint32(q2 + 4, v2 % 4294967296); } }
+        a += z;
+      }
+    })(8, moov.length);
+    if (bad) return null;
+    var parts = [];
+    top.forEach(function (a, i) { if (i === di) parts.push(moov); if (i !== mi) parts.push(new Uint8Array(ab, a.o, a.s)); });
+    return new Blob(parts, { type: 'video/mp4' });
+  };
+  function fastFile(file) {
+    var ext = ((file && file.name || '').split('.').pop() || '').toLowerCase();
+    var mp4ish = /^(mp4|m4a|m4v|mov|3gp)$/.test(ext) || /mp4|quicktime|m4a/.test(file && file.type || '');
+    if (!mp4ish || !file.arrayBuffer || file.size > 160 * 1024 * 1024) return Promise.resolve(file);
+    return file.arrayBuffer().then(function (ab) { var b = null; try { b = window.AMFaststart(ab); } catch (e) {} return b && b.size === file.size ? b : file; }).catch(function () { return file; });
+  }
   var assets = {
     upload: function (file, opt) {
       var u = auth.currentUser;
@@ -45,11 +87,13 @@
       var type = (opt && opt.type) || ft || TYPES[ext] || 'application/octet-stream';
       var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       var path = 'users/' + u.uid + '/' + id + '.' + ext;
-      var task = store.ref(path).put(file, { contentType: type, cacheControl: 'public,max-age=31536000' });
-      if (opt && typeof opt.onProgress === 'function') {
-        task.on('state_changed', function (snap) { try { if (snap.totalBytes) opt.onProgress(snap.bytesTransferred / snap.totalBytes); } catch (e) {} });
-      }
-      return task.then(function () { return { id: path }; });
+      return fastFile(file).then(function (body) {
+        var task = store.ref(path).put(body, { contentType: type, cacheControl: 'public,max-age=31536000' });
+        if (opt && typeof opt.onProgress === 'function') {
+          task.on('state_changed', function (snap) { try { if (snap.totalBytes) opt.onProgress(snap.bytesTransferred / snap.totalBytes); } catch (e) {} });
+        }
+        return task.then(function () { return { id: path }; });
+      });
     }
   };
 
