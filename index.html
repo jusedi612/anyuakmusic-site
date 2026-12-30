@@ -2570,7 +2570,8 @@ function renderSettings(p){const fc=myFriends().length,ps=posts.filter(x=>x.by==
 function profMusicHTML(){const nL=music.filter(m=>isLiked(m.id)).length,nM=music.filter(m=>me&&m.by===me).length,sn=n=>n+' song'+(n===1?'':'s');
   const tile=(k,cov,t,sub)=>`<button class="ptile" data-pl="${k}" data-from="me"><span class="pt-c">${cov}</span><b>${t}</b><span class="small">${sub}</span></button>`;
   const fw=myFollowing();const fRow=fw.length?`<div class="pm-bar"><span class="pm-h">Following</span></div><div class="hscroll frow">`+fw.map(f=>{const s=music.find(m=>artistOf(m).trim().toLowerCase()===f.key.slice(2))||{title:f.name};return `<button class="hcard round" data-artist="${esc(f.name)}"><span class="pc">${cover({...s,title:f.name})}</span><b>${esc(f.name)}</b><span class="small">Artist</span></button>`}).join('')+`</div>`:'';
-  return fRow+`<div class="pm-bar"><span class="pm-h">Your music</span><button class="pm-new" data-pnewopen="1">${ico('plus')}New playlist</button></div>
+  /* who you follow lives behind the Following count at the top, not repeated here */
+  return `<div class="pm-bar"><span class="pm-h">Your music</span><button class="pm-new" data-pnewopen="1">${ico('plus')}New playlist</button></div>
     <div id="pNewBox" ${pNewOpen?'':'hidden'} class="newplbox"><input id="pNewIn" placeholder="Playlist name" maxlength="60"><button class="btn" data-pnewsave="1">Create</button></div>
     <div class="pgrid">`
     +tile('liked','<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>','Liked Songs',sn(nL))
