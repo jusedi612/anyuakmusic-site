@@ -160,6 +160,15 @@ service cloud.firestore {
     }
 
     // Direct messages: only sender and recipient can read.
+    // Read receipts and typing: one small record per person per chat, seen only by the two people in it.
+    match /dmstate/{id} {
+      allow read: if signedIn() && (resource.data.by == uid() || resource.data.to == uid());
+      allow create, update: if signedIn() && request.resource.data.by == uid()
+        && request.resource.data.keys().hasOnly(['by', 'to', 'pair', 'read', 'typing', 'at'])
+        && id == request.resource.data.pair + '_' + uid();
+      allow delete: if signedIn() && resource.data.by == uid();
+    }
+
     match /msgs/{id} {
       allow read: if signedIn() && (resource.data.by == uid() || resource.data.to == uid());
       allow create: if createsOwn();

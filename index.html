@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798598328">
+<meta name="am-build" content="1798598646">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
 <meta charset="utf-8">
@@ -2434,7 +2434,7 @@ $('setForm').onsubmit=async e=>{e.preventDefault();if(!db||!me)return;const name
   const had=!!profs[me];let photo=(profs[me]&&profs[me].photo)||'';
   if(setFile){if(!assets){$('setNote').textContent='Photo uploads aren’t available for your access — saving without photo.'}
     else{$('setSave').disabled=true;$('setNote').textContent='Uploading photo…';try{photo=(await assets.upload(setFile)).id;$('setNote').textContent=''}catch(err){$('setNote').textContent='Photo upload failed; saved without a new photo.'}$('setSave').disabled=false}}
-  try{await db.doc('profiles/'+me).set({name,un,town:$('setTown').value.trim(),bio:$('setBio').value.trim(),photo,by:me,...(profs[me]&&profs[me].priv?{priv:true}:{}),...(profs[me]&&profs[me].banner?{banner:profs[me].banner}:{}),...(profs[me]&&profs[me].dm?{dm:profs[me].dm}:{}),at:(profs[me]&&profs[me].at)||Date.now()});unClaim(un,oldUn);
+  try{await db.doc('profiles/'+me).set({name,un,town:$('setTown').value.trim(),bio:$('setBio').value.trim(),photo,by:me,...(profs[me]&&profs[me].priv?{priv:true}:{}),...(profs[me]&&profs[me].banner?{banner:profs[me].banner}:{}),...(profs[me]&&profs[me].dm?{dm:profs[me].dm}:{}),...(profs[me]&&profs[me].actOff?{actOff:true}:{}),at:(profs[me]&&profs[me].at)||Date.now()});unClaim(un,oldUn);
     profs[me]={...(profs[me]||{}),name,un,town:$('setTown').value.trim(),bio:$('setBio').value.trim(),photo};editing=false;msg('Profile saved');location.hash=had?'me':'listen';route()}
   catch(err){$('setNote').textContent='Could not save. Ask the app owner for “can contribute” access.'}};
 
@@ -2477,15 +2477,34 @@ function renderEvents(){const t=todayStr();
 
 /* ===== CHAT (friends only) ===== */
 const personRow=(id,sub,btns)=>`<div class="person">${av(id)}<div class="who">${nameBtn(id)}<span class="small">${esc(sub||'')}</span></div><div class="acts">${btns}</div></div>`;
+/* ===== read receipts, typing and who's active (like iMessage) =====
+   dmstate/<pair>_<me>: what I've read and whether I'm typing, visible only to the two people in the chat.
+   seen/<uid>: when someone was last active (hidden if they turn off Activity status). */
+var dmst={},seenM={},myDmSt={},amReadM=(()=>{try{return JSON.parse(lsGet('am-read')||'{}')}catch(e){return {}}})();
+function dmStPut(o,patch){if(!db||!me||!o)return;myDmSt[o]={...(myDmSt[o]||{}),by:me,to:o,pair:pairKey(me,o),...patch,at:Date.now()};db.doc('dmstate/'+pairKey(me,o)+'_'+me).set(myDmSt[o]).catch(()=>{})}
+function lastIn(o){let t=0;dms.forEach(d=>{if(d.by===o&&d.to===me&&d.at>t)t=d.at});return t}
+function unreadWith(o){const t=lastIn(o);return t&&t>(amReadM[o]||0)&&!blocked.has(o)}
+function unreadCount(){const os=new Set();dms.forEach(d=>{if(d.to===me&&d.by&&unreadWith(d.by))os.add(d.by)});return os.size}
+function markRead(o){const t=lastIn(o);if(!t)return;if((amReadM[o]||0)<t){amReadM[o]=t;try{lsSet('am-read',JSON.stringify(amReadM))}catch(e){}}if(!myDmSt[o]||(myDmSt[o].read||0)<t)dmStPut(o,{read:t})}
+const actOff=id=>!!(profs[id]&&profs[id].actOff);
+function activeAgo(o){if(actOff(o)||actOff(me))return '';const t=seenM[o]&&seenM[o].at;if(!t)return '';const m=Math.floor((Date.now()-t)/60000);if(m<3)return 'Active now';if(m<60)return 'Active '+m+'m ago';const h=Math.floor(m/60);if(h<24)return 'Active '+h+'h ago';return ''}
+const isLive=o=>activeAgo(o)==='Active now';
+const liveDot=o=>isLive(o)?'<i class="live-dot" aria-label="Active now"></i>':'';
+function isTyping(o){const st=dmst[o];return !!(st&&st.typing&&Date.now()-st.typing<7000)}
+let amBeatT=0;function amBeat(){if(!db||!me||document.hidden)return;if(actOff(me)){if(!amBeat.off){amBeat.off=1;db.doc('seen/'+me).set({by:me,at:0}).catch(()=>{})}return}amBeat.off=0;db.doc('seen/'+me).set({by:me,at:Date.now()}).catch(()=>{})}
+setInterval(amBeat,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)amBeat()});
+setInterval(()=>{try{if(view()==='chat'&&openDm){const ty=$('dmTyping');if(ty)ty.hidden=!isTyping(openDm)}}catch(e){}},2500);
 function convos(){const m=new Map();dms.forEach(d=>{const o=d.by===me?d.to:d.by;if(!o||blocked.has(o))return;const c=m.get(o);if(!c||d.at>c.at)m.set(o,d)});return [...m.entries()].sort((a,b)=>b[1].at-a[1].at)}
 function renderChat(){const inc=incoming();$('reqN').innerHTML=inc.length?`<span class="n">${inc.length}</span>`:'';
   $('chatMain').hidden=!!openDm;$('dmView').hidden=!openDm;
-  if(openDm){$('dmAv').innerHTML=av(openDm);$('dmWho').innerHTML=esc(nm(openDm))+pbadge(openDm);$('dmWho').dataset.person=openDm;
+  if(openDm){$('dmWho').innerHTML=esc(nm(openDm))+pbadge(openDm)+(activeAgo(openDm)?`<small class="dm-act${isLive(openDm)?' on':''}">${esc(activeAgo(openDm))}</small>`:'');$('dmAv').innerHTML=av(openDm)+liveDot(openDm);markRead(openDm);$('dmWho').dataset.person=openDm;
     const el=$('dmMsgs'),atEnd=el.scrollHeight-el.scrollTop-el.clientHeight<60,list=dms.filter(d=>d.pair===pairKey(me,openDm)).sort((a,b)=>a.at-b.at);
-    el.innerHTML=list.length?list.slice(-300).map(m=>`<div class="b${m.by===me?' me':''}">${esc(m.text)}<span class="t">${esc(hm(m.at))}</span></div>`).join(''):`<div class="small" style="margin:auto">Say hello to ${esc(nm(openDm))}!</div>`;
+    const lastMine=[...list].reverse().find(m=>m.by===me),lastAll=list[list.length-1],st=dmst[openDm];
+    const rcpt=lastMine&&lastAll===lastMine?`<div class="rcpt">${st&&st.read>=lastMine.at?'Read '+esc(hm(st.read)):'Delivered'}</div>`:'';
+    el.innerHTML=(list.length?list.slice(-300).map(m=>`<div class="b${m.by===me?' me':''}">${esc(m.text)}<span class="t">${esc(hm(m.at))}</span></div>`).join('')+rcpt:`<div class="small" style="margin:auto">Say hello to ${esc(nm(openDm))}!</div>`)+`<div class="b typing" id="dmTyping"${isTyping(openDm)?'':' hidden'}><i></i><i></i><i></i></div>`;
     if(atEnd||!el.dataset.init){el.scrollTop=el.scrollHeight;el.dataset.init=1}}
   const cv=convos(),fr=[...new Set([...myFriends(),...Object.keys(profs).filter(k=>k!==me&&mutualP(k))])].filter(k=>!blocked.has(k)),talked=new Set(cv.map(c=>c[0]));
-  $('convs').innerHTML=(cv.length?cv.map(([o,d])=>`<button class="person" data-dmto="${esc(o)}" style="width:100%;text-align:start;border-radius:0;background:none">${av(o).replace('<button','<span').replace('</button>','</span>')}<span class="who"><b>${esc(nm(o))}${pbadge(o)}</b><span class="small">${d.by===me?'You: ':''}${esc(d.text)}</span></span><span class="small">${esc(ago(d.at))}</span></button>`).join(''):'')
+  $('convs').innerHTML=(cv.length?cv.map(([o,d])=>`<button class="person cv${unreadWith(o)?' unread':''}" data-dmto="${esc(o)}" style="width:100%;text-align:start;border-radius:0;background:none"><span class="cv-av">${av(o).replace('<button','<span').replace('</button>','</span>')}${liveDot(o)}</span><span class="who"><b>${esc(nm(o))}${pbadge(o)}</b><span class="small">${isTyping(o)?'<em class="cv-ty">typing…</em>':(d.by===me?(dmst[o]&&dmst[o].read>=d.at?'Read · ':'You: '):'')+esc(isTyping(o)?'':d.text)}</span></span><span class="cv-r"><span class="small">${esc(ago(d.at))}</span>${unreadWith(o)?'<i class="cv-dot"></i>':''}</span></button>`).join(''):'')
     +(fr.filter(f=>!talked.has(f)).length?`<div class="msg-lbl">Start a chat</div>`+fr.filter(f=>!talked.has(f)).map(f=>personRow(f,profs[f]&&profs[f].town,`<button class="msg-go" data-dmto="${esc(f)}">Message</button>`)).join(''):'')
     ||`<div class="msg-empty"><span class="me-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L4 20z"/></svg></span><b>No messages yet</b><span>When you and someone follow each other, you can message here.</span><button class="msg-find" data-c="find" type="button">Find people</button></div>`;
   $('reqIn').innerHTML=inc.length?`<div class="lbl">FRIEND REQUESTS</div>`+inc.map(f=>personRow(f.from,profs[f.from]&&profs[f.from].town,friendBtns(f.from))).join(''):'';
@@ -2500,7 +2519,7 @@ function badge(){setTimeout(navDot,0);const seen=+(lsGet('aciel-seen')||0),fr=ne
   const n=incoming().length+(dms.some(m=>m.to===me&&m.at>seen&&!blocked.has(m.by))?1:0);
   $('chatBadge').innerHTML=n&&view()!=='chat'?`<span class="badge">${n}</span>`:incoming().length?`<span class="badge">${incoming().length}</span>`:''}
 function markSeen(){lsSet('aciel-seen',String(Date.now()));badge()}
-function navDot(){try{const seen=+(lsGet('aciel-seen')||0),n=incoming().length+(dms.some(m=>m.to===me&&m.at>seen&&!blocked.has(m.by))?1:0);const d=$('navDot');if(d)d.hidden=!(n&&view()!=='chat')}catch(e){}}
+function navDot(){try{const n=unreadCount();const d=$('navDot');if(d){d.hidden=!n;d.textContent=n>9?'9+':String(n||'')}}catch(e){}}
 function openConv(id){const had=dms.some(d=>d.pair===pairKey(me,id));if(!canDM(id)&&!had){msg(dmMode(id)==='off'?nm(id)+' isn’t taking messages.':'You can message '+nm(id)+' once you follow each other.');showPerson(id);return}
   openDm=id;$('dmMsgs').dataset.init='';if(location.hash!=='#chat')location.hash='chat';else renderChat();markSeen()}
 $('dmBack').onclick=()=>{openDm='';renderChat()};
@@ -2562,6 +2581,7 @@ function renderSettings(p){const fc=myFriends().length,ps=posts.filter(x=>x.by==
         <button class="rowi" data-edit="1">${ico('doc')}About you<span class="v">${esc(p.bio||'Add')}</span>${chev}</button></div>
       ${canEdit?vReviewHTML()+repReviewHTML()+adsAdminHTML():''}<div class="grp-h">Privacy and about</div><div class="group">
         <button class="rowi" data-dmset="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg>Messages<span class="v">${({everyone:'Everyone',mutual:'Mutual follows',off:'No one'})[p.dm||'mutual']}</span>${chev}</button>
+        <button class="rowi" data-acttog="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" stroke-opacity=".4"/></svg>Activity status<span class="tgl${p.actOff?'':' on'}"></span></button>
         <button class="rowi" data-privtog="1">${ico('lock')}Private account<span class="tgl${p.priv?' on':''}"></span></button><div class="pnote" style="padding:0 16px 14px 50px!important;font-size:13px!important">${p.priv?'Only people you follow can see your playlists, your followers and who you follow.':'Anyone can see your playlists, your followers and who you follow. Turn this on to show them only to people you follow.'}</div>
         
         <div class="rowi" style="cursor:default">${ico('info')}About<span class="v">Anyuak Music</span></div><button class="rowi" data-blocked="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>Blocked accounts<span class="v">${blocked.size||'None'}</span>${chev}</button></div><div class="group" style="margin-top:22px"><button class="rowi" onclick="AMAuth.signOut()">Sign out</button></div><div class="group" style="margin-top:12px"><button class="rowi rdanger" data-delacct="1">Delete account</button></div><p class="delnote">Deletes your profile, playlists, likes, follows and uploads from Anyuak Music.</p>
@@ -2584,7 +2604,7 @@ $('quickPhoto').onchange=async()=>{const f0=$('quickPhoto').files[0];$('quickPho
   if(!assets){msg('Photo uploads aren’t available for your access.');return}
   const n=$('photoNote');if(n)n.textContent='Uploading photo…';
   try{const id=(await assets.upload(f)).id,p=profs[me]||{name:nm(me)};
-    await db.doc('profiles/'+me).set({name:p.name||nm(me),town:p.town||'',bio:p.bio||'',photo:id,by:me,...(profs[me]&&profs[me].priv?{priv:true}:{}),...(profs[me]&&profs[me].banner?{banner:profs[me].banner}:{}),...(profs[me]&&profs[me].dm?{dm:profs[me].dm}:{}),at:p.at||Date.now()});
+    await db.doc('profiles/'+me).set({name:p.name||nm(me),town:p.town||'',bio:p.bio||'',photo:id,by:me,...(profs[me]&&profs[me].priv?{priv:true}:{}),...(profs[me]&&profs[me].banner?{banner:profs[me].banner}:{}),...(profs[me]&&profs[me].dm?{dm:profs[me].dm}:{}),...(profs[me]&&profs[me].actOff?{actOff:true}:{}),at:p.at||Date.now()});
     profs[me]={...p,photo:id};msg('Photo updated');renderAll()}
   catch(err){msg('Could not update the photo. Try a smaller JPG or PNG.');if(n)n.textContent='Tap your photo to change it'}
   $('quickPhoto').value=''};
@@ -3463,8 +3483,11 @@ $('pForm').onsubmit=async e=>{e.preventDefault();if(!need())return;const t=$('pT
     try{const id=(await assets.upload(f)).id;if(isV)vid=id;else img=id;$('pNote').textContent=''}catch(err){$('pNote').textContent=isV?'Video upload failed. Try an MP4 under 32 MB.':'Photo upload failed. Try a smaller JPG or PNG.';$('pSend').disabled=false;return}$('pSend').disabled=false}
   if(await save('posts/'+newId(),{text:t,img,vid},'pForm')){pMediaShow();msg('Posted')}};
 $('evForm').onsubmit=async e=>{e.preventDefault();if(await save('events/'+newId(),{title:$('evTitle').value.trim(),date:$('evDate').value,time:$('evTime').value,place:$('evPlace').value.trim(),desc:$('evDesc').value.trim()},'evForm'))msg('Event posted')};
-$('dmForm').onsubmit=async e=>{e.preventDefault();if(!need()||!openDm||!isFriend(openDm))return;const t=$('dmIn').value.trim();if(!t)return;$('dmIn').value='';
-  try{await put('msgs/'+newId(),{text:t,to:openDm,pair:pairKey(me,openDm)});$('dmMsgs').dataset.init=''}catch(err){msg('Could not send.');$('dmIn').value=t}};
+$('dmForm').onsubmit=async e=>{e.preventDefault();if(!need()||!openDm)return;if(!canDM(openDm)&&!dms.some(d=>d.pair===pairKey(me,openDm))){msg('You can message '+nm(openDm)+' once you follow each other.');return}const t=$('dmIn').value.trim();if(!t)return;$('dmIn').value='';try{dmStPut(openDm,{typing:0})}catch(e){}
+  /* show it instantly, like iMessage; the saved copy replaces it a moment later */
+  const tmp={id:'tmp'+Date.now(),by:me,to:openDm,pair:pairKey(me,openDm),text:t,at:Date.now(),pending:1};dms=[...dms,tmp];$('dmMsgs').dataset.init='';renderChat();try{$('dmIn').focus()}catch(e){}
+  try{await put('msgs/'+newId(),{text:t,to:openDm,pair:pairKey(me,openDm)})}catch(err){dms=dms.filter(x=>x!==tmp);renderChat();msg('Not sent. Check your connection and try again.');$('dmIn').value=t}};
+{let tyT=0;$('dmIn').addEventListener('input',()=>{if(!openDm||!$('dmIn').value.trim())return;const n=Date.now();if(n-tyT<2500)return;tyT=n;dmStPut(openDm,{typing:n})})}
 /* reads a song file's own header: sample rate, channels and bit depth (WAV, AIFF, MP3, M4A/MP4), like DistroKid's sound check */
 async function amAudioInfo(f){const head=new Uint8Array(await f.slice(0,524288).arrayBuffer()),dv=new DataView(head.buffer),tag=(o)=>String.fromCharCode(head[o],head[o+1],head[o+2],head[o+3]);
   try{if(tag(0)==='RIFF'&&tag(8)==='WAVE'){let o=12;while(o+8<head.length){const id=tag(o),z=dv.getUint32(o+4,true);if(id==='fmt ')return {fmt:'WAV',ch:dv.getUint16(o+10,true),sr:dv.getUint32(o+12,true),bits:dv.getUint16(o+22,true)};o+=8+z+(z&1)}}
@@ -3590,6 +3613,7 @@ document.addEventListener('click',async e=>{const pp=e.target.closest('[data-ppl
   if(d.shx){$('shSheet').hidden=true;document.body.classList.remove('pled');return}
   if(d.pback){history.length>1?history.back():(location.hash='listen');return}
   if(d.plist){amPeople(d.plist,d.pid);return}
+  if(d.acttog){if(!need())return;const off=!(profs[me]&&profs[me].actOff);db.doc('profiles/'+me).update({actOff:off}).then(()=>{if(profs[me])profs[me].actOff=off;amBeat();renderProfile();msg(off?'Activity status is off. You won’t see others’ either.':'Activity status is on')}).catch(()=>msg('Could not save. Try again.'));return}
   if(d.goinbox){openDm='';location.hash='chat';return}
   if(d.dmset){if(!need())return;const setDm=v=>db.doc('profiles/'+me).update({dm:v}).then(()=>{if(profs[me])profs[me].dm=v;renderProfile();msg('Saved')}).catch(()=>msg('Could not save. Try again.'));
     actSheet('Who can message you','People you’ve already talked with can always reply.',[{label:'Mutual follows',fn:()=>setDm('mutual')},{label:'Everyone',fn:()=>setDm('everyone')},{label:'No one',fn:()=>setDm('off')}]);return}
@@ -4563,7 +4587,9 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
   sub(db.collection('posts'),v=>{postsRaw=v;posts=v.filter(x=>!blocked.has(x.by))});if(me)sub(db.collection('blocks').where('by','==',me),v=>{blockDocs=v;blocked=new Set(v.map(b=>b.who));posts=postsRaw.filter(x=>!blocked.has(x.by));relApply()});if(canEdit)sub(db.collection('reports'),v=>{reports=v});sub(db.collection('events'),v=>events=v);sub(db.collection('ads'),v=>{amAdsList=v;try{amAdsRefresh()}catch(e){}});sub(db.collection('music'),v=>{window.__muReady=true;setTimeout(amTagAdminUploads,1500);setTimeout(()=>{try{amFastFix()}catch(e){}},12000);setTimeout(amMxFill,9000);setTimeout(()=>{try{amPrewarm()}catch(e){}},2500);musicRaw=v.map(m=>m.title?{...m,title:cleanTitle(m.title)}:m);canonC=null;relApply()});sub(db.collection('albums'),v=>{albumsRaw=v;relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+1});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
   sub(db.collection('cmts'),v=>cmts=v);sub(db.collection('follows'),v=>{const gone=['a:demo artist','a:demo beats','a:demo vocals'];follows=v.filter(f=>!gone.includes(f.key));v.forEach(f=>{if(gone.includes(f.key)&&f.by===me&&f.id){try{db.doc('follows/'+f.id).delete()}catch(e){}}})});sub(db.collection('clikes'),v=>clikes=v);sub(db.collection('likes'),v=>likes=v);sub(db.collection('rsvp'),v=>rsvps=v);sub(db.collection('vo'),v=>vos=v);sub(db.collection('donations'),v=>camps=v);sub(db.collection('gifts'),v=>gifts=v);sub(db.collection('slikes'),v=>{sLikes=v;syncNP();renderAddTo()});if(me)sub(db.collection('pls').where('by','==',me),v=>{myPls=v;renderAddTo();syncNP()});sub(db.collection('pls'),v=>allPls=v.filter(x=>!x.private||x.by===me));
   if(me){let fa=[],fb=[];sub(db.collection('friends').where('a','==',me),v=>{fa=v;friends=[...fa,...fb]});sub(db.collection('friends').where('b','==',me),v=>{fb=v;friends=[...fa,...fb]});
-    let a=[],b=[];sub(db.collection('msgs').where('to','==',me),v=>{a=v.filter(x=>!blocked.has(x.by));dms=[...a,...b]});sub(db.collection('msgs').where('by','==',me),v=>{b=v.filter(x=>x.pair!=='all');dms=[...a,...b]})}
+    let a=[],b=[];sub(db.collection('msgs').where('to','==',me),v=>{a=v.filter(x=>!blocked.has(x.by));dms=[...a,...b]});sub(db.collection('msgs').where('by','==',me),v=>{b=v.filter(x=>x.pair!=='all');dms=[...a,...b]});
+    try{sub(db.collection('dmstate').where('to','==',me),v=>{const o={};v.forEach(x=>{if(x.by)o[x.by]=x});dmst=o;try{if(view()==='chat')renderChat()}catch(e){}})}catch(e){}
+    try{sub(db.collection('seen'),v=>{const o={};v.forEach(x=>{if(x.by)o[x.by]=x});seenM=o});setTimeout(amBeat,1500)}catch(e){}}
   watchSt();
 })();
 }
@@ -4571,6 +4597,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=937cc89a">
+<link rel="stylesheet" href="/am-type.css?v=46ab36d8">
 </body>
 </html>
