@@ -735,3 +735,23 @@ html body section[data-view=chat] #findIn{margin-bottom:10px!important}
 html body .np-vinyl::before{inset:29%!important;background:var(--lab,none) center/cover no-repeat,radial-gradient(circle,#ececec,#cfcfcf)!important;
   box-shadow:0 0 0 1.5px #000,0 0 0 3px #2a2a2a,inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 14px rgba(0,0,0,.25)!important;image-rendering:auto}
 html body .np-vinyl::after{width:4.2%!important;height:4.2%!important;background:#0c0c0c!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 0 3px rgba(0,0,0,.35)!important}
+/* ===== the record itself, like a real pressing: deep black, fine grooves, gaps between tracks, a smooth lead-in rim and a soft sheen ===== */
+html body .np-vinyl{background:
+  /* track gaps: smooth, slightly glossier bands */
+  radial-gradient(circle,transparent 0 41.2%,#2a2a2a 41.5% 42.1%,transparent 42.4%),
+  radial-gradient(circle,transparent 0 49.2%,#272727 49.5% 50.1%,transparent 50.4%),
+  radial-gradient(circle,transparent 0 57.6%,#262626 57.9% 58.5%,transparent 58.8%),
+  radial-gradient(circle,transparent 0 66.2%,#252525 66.5% 67.1%,transparent 67.4%),
+  radial-gradient(circle,transparent 0 74.8%,#242424 75.1% 75.7%,transparent 76%),
+  /* run-out area by the label and the smooth outer rim */
+  radial-gradient(circle,transparent 0 33.8%,#161616 34% 38.6%,transparent 38.8%),
+  radial-gradient(circle,transparent 0 95.6%,#1c1c1c 96% 98.6%,#0a0a0a 99%),
+  /* fine grooves */
+  repeating-radial-gradient(circle,#0f0f0f 0 .7px,#1a1a1a .7px 1.4px,#121212 1.4px 2.1px),
+  #101010!important;
+  box-shadow:0 26px 50px -20px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.05)!important}
+/* light catching the grooves */
+html body .np-vinyl i{background:conic-gradient(from 25deg,rgba(255,255,255,0) 0 6%,rgba(255,255,255,.16) 11%,rgba(255,255,255,0) 17% 50%,rgba(255,255,255,.12) 56%,rgba(255,255,255,0) 63%)!important;
+  -webkit-mask:radial-gradient(circle,transparent 0 33%,#000 34%);mask:radial-gradient(circle,transparent 0 33%,#000 34%);mix-blend-mode:screen;opacity:.9}
+/* a bigger label, printed with the cover */
+html body .np-vinyl::before{inset:31%!important;box-shadow:0 0 0 1px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 10px rgba(0,0,0,.22)!important}
