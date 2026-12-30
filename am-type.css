@@ -762,3 +762,14 @@ html body .am-logout:active{transform:scale(.99);opacity:.85}
 html body .am-ver{text-align:center;font-size:12px;color:#9a9a9a;margin:14px 0 30px}
 html body .rowi[data-delacct]{color:inherit!important}
 html body .delnote{display:none}
+/* ===== edit profile: tap the photo itself to change it ===== */
+html body .photoPick{display:grid!important;justify-items:center;gap:8px;margin:14px 0 6px}
+html body .photoPick>label:not(.pp-av){display:none!important}
+html body .photoPick .pp-av{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;min-height:0!important;width:auto!important;height:auto!important}
+html body .photoPick .pp-av .av.l{width:96px!important;height:96px!important}
+html body .photoPick .pp-cam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;box-shadow:0 0 0 3px var(--bg,#f7f7f7)}
+html.noir body .photoPick .pp-cam{background:#f1eee9;color:#111;box-shadow:0 0 0 3px #0b0a09}
+html body .photoPick .pp-cam svg{width:16px;height:16px}
+html body .photoPick .pp-hint{font-size:13px;color:#8a8a8a}
+/* profile stays clean: banner and photo are changed from Settings, or by tapping the photo */
+html body .phead .pban-ed{display:none!important}
