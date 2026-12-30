@@ -545,3 +545,6 @@ html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
   html body section[data-view].on{padding-bottom:8px!important}
   html body:has(.am-gp2) section[data-view].on{padding-bottom:0!important}
 }
+
+/* ===== verified badge: the logo's wave ring as a seal, a vinyl groove inside, a clean check ===== */
+.vb .vb-s{fill:#1d8cf8}.vb .vb-r{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.6}.vb .vb-c{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}html.noir .vb .vb-s{fill:#3d9bff}
