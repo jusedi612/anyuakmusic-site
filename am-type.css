@@ -621,3 +621,27 @@ html body .phead:not(:has(.pban))>.pinbox{display:none}
 html body .pacts .fbtn.pmsg{background:transparent!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor!important}
 @media (min-width:1024px){html body .phead>.pinbox{top:14px}}
 @media (max-width:1023px){html body .phead:has(.pban) .counts{gap:14px!important}html body .phead .counts .small{white-space:nowrap}}
+/* ===== profile header, tidy: one meta line, aligned counts, one row of actions ===== */
+html body .phead .rolepill{display:none!important}
+html body .phead .pmeta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:4px;font-size:14.5px;color:#7a7a7a;line-height:1.4}
+html body .phead .pmeta>*+*::before{content:"·";margin:0 7px;color:#b5b5b5}
+html body .phead .pmeta .pm-loc{display:inline-flex;align-items:center;gap:3px}
+html body .phead .pmeta .pm-loc .ic{width:14px;height:14px}
+html body .phead .pmeta .un-pick{all:unset;color:#111;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+html.noir body .phead .pmeta{color:#9a948c}html.noir body .phead .pmeta .un-pick{color:#f1eee9}
+html body .phead .counts .cnt{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;line-height:1.15}
+html body .phead .counts .cnt b{display:block;line-height:1.1!important;font-size:20px!important;font-weight:700!important}
+html body .phead .counts .cnt .small{display:block;line-height:1.2!important;margin:0!important}
+html body .phead .pbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px!important}
+html body .phead .pbtns.one{grid-template-columns:1fr}
+html body .phead .pbtns button{height:42px!important;min-height:0!important;border-radius:12px!important;font-size:15px!important;font-weight:600!important}
+html body .phead .pbtns button[data-add]{background:#111!important;color:#fff!important}
+html.noir body .phead .pbtns button[data-add]{background:#f1eee9!important;color:#111!important}
+html body .phead:has(.pban) h2{margin-top:14px!important;font-size:26px!important}
+/* buttons on the banner: just under the clock, clear of the photo */
+html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback,html body .phead>.pinbox{top:-12px!important}
+/* settings rows: switches and values on the right, one line */
+html body .rowi .tgl{margin-left:auto!important;flex:none}
+html body .rowi .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+html body .rowi[data-polish] .v{display:none!important}
+@media (min-width:1024px){html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback,html body .phead>.pinbox{top:14px!important}}
