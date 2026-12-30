@@ -664,3 +664,30 @@ html body .msg-lbl{font-size:13px;font-weight:600;color:#8a8a8a;margin:20px 0 6p
 html body .msg-go{height:34px;padding:0 16px;border-radius:17px;border:0;background:#111;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
 html.noir body .msg-go{background:#f1eee9;color:#111}
 html body .msg-note{text-align:center;font-size:12.5px!important;color:#9a9a9a!important;margin-top:18px!important}
+/* ===== profile on a phone, at a calmer scale: smaller banner and photo, tighter type, section titles that match the other pages ===== */
+@media (max-width:1023px){
+  html body .phead .pban{height:calc(124px + env(safe-area-inset-top))!important}
+  html body .phead:has(.pban) .avwrap{margin-top:-40px!important}
+  html body .phead:has(.pban) .avwrap .av.l{width:82px!important;height:82px!important;font-size:30px!important;box-shadow:0 0 0 3px var(--bg,#f7f7f7),0 6px 16px rgba(0,0,0,.14)!important}
+  html.noir body .phead:has(.pban) .avwrap .av.l{box-shadow:0 0 0 3px #121110,0 6px 16px rgba(0,0,0,.4)!important}
+  html body .phead:has(.pban) .counts{margin:0 0 2px!important;gap:6px!important}
+  html body .phead .counts .cnt b{font-size:17px!important}
+  html body .phead .counts .cnt .small{font-size:12px!important}
+  html body .phead:has(.pban) h2{font-size:22px!important;margin-top:10px!important;letter-spacing:-.02em!important}
+  html body .phead:has(.pban) h2 .vb{width:.72em!important;height:.72em!important}
+  html body .phead .pmeta{font-size:13.5px!important;margin-top:2px!important}
+  html body .phead .bio{font-size:14.5px!important;margin-top:8px!important}
+  html body .phead .pbtns{margin-top:14px!important}
+  html body .phead .pbtns button{height:36px!important;font-size:14px!important;border-radius:10px!important}
+  html body .phead .pban-ed{height:28px!important;padding:0 10px!important;font-size:12px!important;bottom:10px!important;right:12px!important}
+  html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback{width:34px!important;height:34px!important}
+  html body #mySettings .pm-bar,html body #prof .pm-bar{margin-top:22px!important}
+  html body .pm-h{font-size:19px!important;font-weight:700!important;letter-spacing:-.02em!important}
+  html body .pgrid{gap:12px!important}
+  html body .ptile b{font-size:14px!important;margin-top:8px!important}
+  html body .ptile .small{font-size:12.5px!important}
+  html body .studio1{padding:16px!important;gap:14px!important;border-radius:18px!important}
+  html body .studio1 b,html body .studio1 h3,html body .studio1 strong{font-size:17px!important}
+  html body .studio1 p,html body .studio1 small,html body .studio1 span{font-size:13px!important;line-height:1.4!important}
+  html body .studio1 button{height:40px!important;min-height:0!important;font-size:14.5px!important}
+}
