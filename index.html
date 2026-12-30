@@ -3464,7 +3464,7 @@ var MU_KIND={
   gospel:{h:'Upload gospel',t:'Song title',a:'Artist or choir (blank = your name)',pick:'Choose a song',f:'Featuring',ly:'Lyrics',lyp:'Paste the words to your song',r:'song',music:1},
   comedy:{h:'Upload comedy',t:'Clip title',a:'Comedian or group (blank = your name)',pick:'Choose the clip',f:'With',ly:'About',lyp:'One or two lines about the clip',r:'clip'},
   podcast:{h:'Upload an episode',t:'Episode title',a:'Show name (blank = your name)',pick:'Choose the episode',f:'Guests',ly:'Episode notes',lyp:'What this episode covers, who is on it',r:'episode'}};
-function muBtn(){return ({music:'Upload song',gospel:'Upload song',comedy:'Upload clip',podcast:'Upload episode'})[muCat]||'Upload'}
+function muBtn(c){return ({music:'Upload song',gospel:'Upload song',comedy:'Upload clip',podcast:'Upload episode'})[c||muCat]||'Upload'}
 function muPick(c){const k=MU_KIND[c||muCat]||MU_KIND.music;return k.pick+'<span class="small">'+(k.music?'MP3, M4A, WAV or MP4':'MP3, M4A, WAV, or an MP4 video')+'</span>'}
 function muKind(c){try{const k=MU_KIND[c]||MU_KIND.music,F=$('muForm');if(!F)return;F.dataset.kind=c;
   const set=(sel,fn)=>{const e=F.querySelector(sel);if(e)fn(e)};
@@ -3476,7 +3476,7 @@ function muKind(c){try{const k=MU_KIND[c]||MU_KIND.music,F=$('muForm');if(!F)ret
   {const lb=[...F.querySelectorAll('.up-lbl')].find(x=>/^Credits/.test(x.textContent));if(lb)lb.firstChild.textContent=k.music?'Credits ':'People '}
   if(!$('muFile').files[0])$('muFileName').innerHTML=muPick(c);
   set('.up-rights span',e=>e.textContent='I own this '+k.r+', or I have the owner’s permission to share it. Uploading someone else’s work can get it removed.');
-  if(!$('muSave').disabled)$('muSave').textContent=muBtn();
+  if(!$('muSave').disabled)$('muSave').textContent=muBtn(c);
   /* order like Spotify for Artists: what it is, the audio, the cover, then the details */
   const sg=$('muSeg'),body=F.querySelector('.up-body');if(sg&&body&&!sg.dataset.top){const lb=sg.previousElementSibling;sg.dataset.top='1';body.prepend(sg);if(lb&&lb.classList.contains('up-lbl'))body.prepend(lb);
     const fl=F.querySelector('.up-file'),fa=fl&&fl.previousElementSibling,mx=$('muMx'),lk=F.querySelector('.up-link');
