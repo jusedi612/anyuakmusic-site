@@ -3957,7 +3957,10 @@ function streamsOf(k){let t=0;(musicRaw||[]).forEach(m=>{if(akey(rawArtist(m))==
 function artOwner(k){const r=artReg&&artReg[k];if(r&&r.by)return r.by;const m=(musicRaw||[]).find(x=>akey(rawArtist(x))===k&&x.by);return m?m.by:''}
 function roleOf(id){if(!id)return '';if(id===me)return myRole();return (profs&&profs[id]&&profs[id].role)||''}
 const VERIFY_FOL=5000;
-function isVerified(n){const k=akey(n),r=k&&artReg&&artReg[k];if(!r||!r.by)return false;if(roleOf(r.by)==='listener')return false;return !!r.verified||streamsOf(k)>=VERIFY_AT||followersOf(r.name||n)>=VERIFY_FOL}
+/* verified by the Anyuak Music team: the founding artists already on the app, and the official Anyuak Music page.
+   Everyone else is verified by reaching the plays or followers mark, or by the team. */
+var AM_VERIFIED=new Set(['apraize','ogb','youngmagic','mali','johnorea','tshow','koafooley','anyuakmusic']);
+function isVerified(n){const k=akey(n);if(k&&AM_VERIFIED.has(k))return true;try{if(k&&AM_TEAM.some(u=>akey(nm(u))===k))return true}catch(e){}const r=k&&artReg&&artReg[k];if(!r||!r.by)return false;if(roleOf(r.by)==='listener')return false;return !!r.verified||streamsOf(k)>=VERIFY_AT||followersOf(r.name||n)>=VERIFY_FOL}
 function monthlyListeners(k){const ids=new Set((musicRaw||[]).filter(m=>akey(rawArtist(m))===k).map(m=>m.id)),since=Date.now()-28*864e5,u=new Set();(playsRaw||[]).forEach(p=>{if(ids.has(p.song)&&(p.at||0)>=since&&p.by)u.add(p.by)});return u.size}
 var playsRaw=[],verifs=[];
 function vbadge(n){return isVerified(n)?VSVG:''}
