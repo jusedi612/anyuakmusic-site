@@ -435,7 +435,11 @@
       else if (a === 'emailGo') emailGo();
       else if (a === 'reset') {
         var em = $('#amEm').value.trim(); if (!em) { note('Type your email first, then tap Forgot?'); return; }
-        auth.sendPasswordResetEmail(em).then(function () { note('Check your email for a link to reset your password.', true); }, function (e) { note(niceErr(e)); });
+        // the link brings people back to the app; if that address is refused, send the plain link
+        var sent = function () { note('If this email has a password account, a reset link is on its way. Check Spam too. Signed up with Google, Apple or your phone? Use that option instead, those accounts have no password.', true); };
+        auth.sendPasswordResetEmail(em, { url: 'https://anyuakmusic.com/?signin=1' }).then(sent, function (e) {
+          if (/continue-uri|unauthorized-domain|invalid-continue/.test(String(e && e.code))) return auth.sendPasswordResetEmail(em).then(sent, function (e2) { note(niceErr(e2)); });
+          note(niceErr(e)); });
       }
       else if (a === 'phoneGo') phoneGo();
       else if (a === 'codeGo') codeGo();
