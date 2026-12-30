@@ -548,3 +548,22 @@ html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
 
 /* ===== verified badge: the logo's wave ring as a seal, a vinyl groove inside, a clean check ===== */
 .vb .vb-s{fill:#1d8cf8}.vb .vb-r{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.6}.vb .vb-c{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}html.noir .vb .vb-s{fill:#3d9bff}
+/* ===== followers and following: tappable counts, a list sheet, and the private-account card ===== */
+html body .counts .cnt{all:unset;display:grid;justify-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px;padding:4px 10px}
+html body .counts .cnt:active{background:rgba(0,0,0,.05)}html.noir body .counts .cnt:active{background:rgba(255,255,255,.07)}
+#amPpl{position:fixed;inset:0;z-index:99980;display:flex;align-items:flex-end;justify-content:center}#amPpl[hidden]{display:none}
+#amPpl .as-card{width:100%;max-width:520px}
+#amPpl .ppl-list{max-height:min(62vh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0}
+#amPpl .ppl-it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:9px 16px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+#amPpl .ppl-it:active{background:rgba(0,0,0,.05)}
+#amPpl .ppl-it .av,#amPpl .ppl-a{width:44px!important;height:44px!important;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-weight:600;font-size:17px;flex:none}
+#amPpl .ppl-a{background:#ececec;color:#3b3b3b}#amPpl .ppl-it .av img{width:100%;height:100%;object-fit:cover}
+#amPpl .ppl-n{font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#amPpl .ppl-k{font-size:13px;color:#8a8a8a}
+#amPpl .ppl-empty{padding:28px 16px;text-align:center;color:#8a8a8a;font-size:14.5px}
+html.noir #amPpl .as-h,html.noir #amPpl .as-list{background:rgba(28,26,24,.96)!important;color:#f1eee9}html.noir #amPpl .ppl-a{background:#2b2824;color:#f1eee9}
+html body .am-lock{display:grid;justify-items:center;text-align:center;gap:6px;margin:22px auto 8px;max-width:360px;padding:22px 20px;border-radius:18px;background:rgba(0,0,0,.035)}
+html.noir body .am-lock{background:rgba(255,255,255,.05)}
+html body .am-lock-i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;opacity:.85}
+html body .am-lock-i svg{width:20px;height:20px}
+html body .am-lock b{font-size:16.5px;font-weight:650}html body .am-lock span:last-child{font-size:14px;color:#8a8a8a;line-height:1.45}
