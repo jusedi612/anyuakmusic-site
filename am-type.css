@@ -691,3 +691,6 @@ html body .msg-note{text-align:center;font-size:12.5px!important;color:#9a9a9a!i
   html body .studio1 p,html body .studio1 small,html body .studio1 span{font-size:13px!important;line-height:1.4!important}
   html body .studio1 button{height:40px!important;min-height:0!important;font-size:14.5px!important}
 }
+/* verified badge next to names everywhere: lists, messages, comments, the chat header */
+html body .nm .vb,html body .who b .vb,html body #dmWho .vb,html body .ppl-n .vb{width:15px!important;height:15px!important;margin-inline-start:4px!important;vertical-align:-2px!important;flex:none}
+html body .nm{display:inline-flex;align-items:center}
