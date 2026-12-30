@@ -3,6 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="am-build" content="1798597382">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
 <meta charset="utf-8">
@@ -3282,6 +3283,13 @@ function amAdsRefresh(){try{const w=$('amAdWrap');if(w){Object.keys(amAdNodes).f
   audio.addEventListener('play',st);audio.addEventListener('pause',st);document.addEventListener('click',()=>setTimeout(st,60),true);setInterval(st,2000)}
 /* ===== the Anyuak Music iPhone app (App Store): native share sheet, status bar that follows the theme, no web ad network ===== */
 var AM_NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+/* stay current: when the app comes back to the screen (and every 5 minutes), check for a newer version of the site and
+   load it, so phones never sit on a saved copy. It never reloads while music is playing or while an upload form is open. */
+(function(){const cur=()=>{const m=document.querySelector('meta[name=am-build]');return m?m.content:''};let busy=false,last=0;
+  async function check(){if(busy||!cur()||Date.now()-last<60000)return;busy=true;last=Date.now();try{const r=await fetch('/?v='+Date.now(),{cache:'no-store',credentials:'same-origin'});const t=await r.text();const m=t.match(/name="am-build" content="(\d+)"/);
+    if(m&&m[1]!==cur()){const a=document.querySelector('audio');const playing=a&&!a.paused;const form=document.querySelector('#muForm.open');if(!playing&&!form){location.reload();return}window.__amUpdate=1}}catch(e){}busy=false}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000);setTimeout(check,8000);
+  document.addEventListener('pause',()=>{if(window.__amUpdate)check()},true)})();
 var AM_APP=AM_NATIVE||/AnyuakMusicApp/.test(navigator.userAgent);if(AM_APP)document.documentElement.classList.add('am-app');
 if(AM_NATIVE){document.documentElement.classList.add('am-native');
   const P=Capacitor.Plugins||{};
