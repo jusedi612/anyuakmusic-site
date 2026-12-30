@@ -15,9 +15,6 @@
   firebase.initializeApp(CONFIG);
   var auth = firebase.auth();
   var fdb = firebase.firestore();
-  // speed: keep a copy of songs, artists and profiles on the device, so the app opens with music on screen at once
-  // (even offline) and updates quietly when the network answers
-  try { fdb.enablePersistence({ synchronizeTabs: true }).catch(function () {}); } catch (e) {}
   try { fdb.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
   var store = firebase.storage();
 
