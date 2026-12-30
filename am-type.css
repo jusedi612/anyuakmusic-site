@@ -538,3 +538,10 @@ html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
   html body #muForm #muSeg.seg.kind>button{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-height:132px!important}
   html body #muForm #muSeg.seg.kind>button .kt{margin-top:auto!important;display:block}
 }
+/* ===== room at the bottom of each page on a phone: just enough to clear the tab bar, plus the mini player when it's showing ===== */
+@media (max-width:1023px){
+  html body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  html body:has(#player.on){padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  html body section[data-view].on{padding-bottom:8px!important}
+  html body:has(.am-gp2) section[data-view].on{padding-bottom:0!important}
+}
