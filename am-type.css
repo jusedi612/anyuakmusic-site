@@ -549,7 +549,7 @@ html body .am-flash{animation:amFlash 2.4s ease;border-radius:12px}
 /* ===== verified badge: the logo's wave ring as a seal, a vinyl groove inside, a clean check ===== */
 .vb .vb-s{fill:#1d8cf8}.vb .vb-r{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.6}.vb .vb-c{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}html.noir .vb .vb-s{fill:#3d9bff}
 /* ===== followers and following: tappable counts, a list sheet, and the private-account card ===== */
-html body .counts .cnt{all:unset;display:grid;justify-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px;padding:4px 10px}
+html body .counts .cnt{all:unset;display:grid;justify-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px;padding:4px 2px;min-width:58px}
 html body .counts .cnt:active{background:rgba(0,0,0,.05)}html.noir body .counts .cnt:active{background:rgba(255,255,255,.07)}
 #amPpl{position:fixed;inset:0;z-index:99980;display:flex;align-items:flex-end;justify-content:center}#amPpl[hidden]{display:none}
 #amPpl .as-card{width:100%;max-width:520px}
@@ -620,3 +620,4 @@ html body .phead>.pinbox .dot{position:absolute;top:7px;right:7px;width:9px;heig
 html body .phead:not(:has(.pban))>.pinbox{display:none}
 html body .pacts .fbtn.pmsg{background:transparent!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor!important}
 @media (min-width:1024px){html body .phead>.pinbox{top:14px}}
+@media (max-width:1023px){html body .phead:has(.pban) .counts{gap:14px!important}html body .phead .counts .small{white-space:nowrap}}
