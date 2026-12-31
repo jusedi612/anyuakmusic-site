@@ -704,8 +704,8 @@ html body .person.cv.unread .who b{font-weight:800}
 html body .person.cv.unread .who .small{color:#111!important;font-weight:600}
 html.noir body .person.cv.unread .who .small{color:#f1eee9!important}
 html body .cv-r{display:grid;justify-items:end;gap:6px;margin-left:auto;flex:none}
-html body .cv-dot{width:10px;height:10px;border-radius:50%;background:#0a84ff}
-html body .cv-ty{font-style:normal;color:#0a84ff;font-weight:600}
+html body .cv-dot{width:10px;height:10px;border-radius:50%;background:var(--am-acc)}
+html body .cv-ty{font-style:normal;color:var(--am-acc);font-weight:600}
 html body #dmWho{display:grid!important;justify-items:start;line-height:1.2;text-align:left}
 html body #dmWho .dm-act{display:block;font-size:12px;font-weight:500;color:#8a8a8a}
 html body #dmWho .dm-act.on{color:#34c759}
@@ -783,7 +783,7 @@ html body .phead .pban-ed{display:none!important}
 html.noir .act-bell,html.noir .act-bell{color:#f5f3f0}
 
 /* follow / message buttons in lists */
-.fbtn.back{background:#0a84ff!important;border-color:#0a84ff!important;color:#fff!important}
+.fbtn.back{background:var(--am-acc)!important;border-color:var(--am-acc)!important;color:#fff!important}
 .msg-ic{width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;display:grid;place-items:center;padding:0;margin-inline-start:8px;cursor:pointer;flex:none}
 .msg-ic svg{width:19px;height:19px}
 .person .acts{display:flex;align-items:center}
@@ -799,7 +799,7 @@ html.noir .act-bell,html.noir .act-bell{color:#f5f3f0}
 
 /* message requests */
 .dm-rq-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px 2px;border:0;background:none;color:inherit;text-align:start;cursor:pointer}
-.dm-rq-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.12);color:#0a84ff;flex:none}
+.dm-rq-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--am-acc-soft);color:var(--am-acc);flex:none}
 .dm-rq-ic svg{width:23px;height:23px}
 .dm-rq-row .who{flex:1;min-width:0;display:flex;flex-direction:column}
 .dm-rq-ch{width:18px;height:18px;opacity:.45}
@@ -812,7 +812,7 @@ html.noir .act-bell,html.noir .act-bell{color:#f5f3f0}
 .dm-req-b{display:flex;gap:8px}
 .dm-req-b button{flex:1;min-height:42px;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .dm-req-b button[data-dmrq="block"]{color:#ff3b30}
-.dm-req-b .ok{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.dm-req-b .ok{background:var(--am-acc);border-color:var(--am-acc);color:#fff}
 .dm-req:not([hidden])~.send{display:none}
 .msg-empty.sm{padding:10px 0 0}
 
@@ -821,7 +821,7 @@ html.noir .act-bell,html.noir .act-bell{color:#f5f3f0}
 .ac-list{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .ac-h{font-weight:700;font-size:15px;margin:14px 0 6px}
 .ac-row{display:flex;align-items:center;gap:12px;padding:10px 2px;width:100%;border:0;background:none;color:inherit;text-align:start;font:inherit;border-radius:12px}
-.ac-row.new{background:rgba(10,132,255,.06)}
+.ac-row.new{background:transparent}
 .ac-av{border:0;background:none;padding:0;flex:none;cursor:pointer}
 .ac-av .av,.ac-row>span .av{width:46px!important;height:46px!important}
 .ac-tx{flex:1;min-width:0;font-size:14.5px;line-height:1.4}
@@ -830,7 +830,7 @@ html.noir .act-bell,html.noir .act-bell{color:#f5f3f0}
 .ac-b{display:flex;gap:6px;flex:none}
 .ac-b .fbtn{min-height:34px;padding:0 14px;font-size:14px}
 .ac-ok,.ac-no{min-height:34px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:0}
-.ac-ok{background:#0a84ff;color:#fff}
+.ac-ok{background:var(--am-acc);color:#fff}
 .ac-no{background:rgba(0,0,0,.07);color:inherit}
 .ac-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:40px 20px;opacity:.8}
 .ac-empty svg{width:46px;height:46px;opacity:.5}
@@ -901,7 +901,7 @@ html body #dmMsgs .b.img-only{background:transparent!important;padding:0!importa
 #dmForm .dm-pic svg{width:22px;height:22px}
 #dmForm .dm-box{flex:1;display:flex;align-items:center;min-width:0;border-radius:22px;background:#fff;border:1px solid rgba(0,0,0,.1);padding:3px 4px 3px 14px}
 html body #dmForm #dmIn{flex:1;min-width:0;border:0!important;background:transparent!important;outline:0;font-size:16px;min-height:36px;padding:0!important;box-shadow:none!important;margin:0}
-#dmForm .dm-go{width:34px;height:34px;min-height:34px!important;border-radius:50%!important;border:0;padding:0!important;display:grid;place-items:center;background:#0a84ff!important;color:#fff!important;flex:none;transition:transform .15s,opacity .15s}
+#dmForm .dm-go{width:34px;height:34px;min-height:34px!important;border-radius:50%!important;border:0;padding:0!important;display:grid;place-items:center;background:var(--am-acc)!important;color:#fff!important;flex:none;transition:transform .15s,opacity .15s}
 #dmForm .dm-go svg{width:18px;height:18px}
 #dmForm:has(#dmIn:placeholder-shown) .dm-go{opacity:0;transform:scale(.6);pointer-events:none;width:0;margin-left:-4px}
 #dmView .dm-req{background:var(--bg,#f7f7f7);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -943,15 +943,15 @@ html.noir #dmForm .dm-pic,html.noir #dmMsgs .dm-hello-b{background:rgba(255,255,
 @keyframes recB{50%{opacity:.25}}
 .dm-rec .rec-t{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;min-width:40px}
 .dm-rec .rec-w{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:2px;height:30px;overflow:hidden}
-.dm-rec .rec-w i{width:3px;border-radius:2px;background:#0a84ff;flex:none}
-.dm-rec .rec-go{width:40px;height:40px;border-radius:50%;border:0;background:#0a84ff;color:#fff;display:grid;place-items:center;padding:0;flex:none}
+.dm-rec .rec-w i{width:3px;border-radius:2px;background:var(--am-acc);flex:none}
+.dm-rec .rec-go{width:40px;height:40px;border-radius:50%;border:0;background:var(--am-acc);color:#fff;display:grid;place-items:center;padding:0;flex:none}
 .dm-rec .rec-go svg{width:19px;height:19px}
 /* video bubble */
 #dmMsgs .dm-vid{border-radius:17px;overflow:hidden;background:#000;line-height:0}
 #dmMsgs .dm-vid video{display:block;width:min(64vw,280px);max-height:400px;background:#000}
 /* upload progress */
 #dmMsgs .dm-prog{display:block;height:3px;margin:6px 8px 4px;border-radius:2px;background:rgba(127,127,127,.25);overflow:hidden}
-#dmMsgs .dm-prog i{display:block;height:100%;width:0;background:#0a84ff;transition:width .2s}
+#dmMsgs .dm-prog i{display:block;height:100%;width:0;background:var(--am-acc);transition:width .2s}
 /* audio bubble */
 html body #dmMsgs .b.has-aud{padding:8px 12px 8px 8px!important}
 #dmMsgs .dm-aud{--p:0;display:flex;align-items:center;gap:10px;min-width:200px}
@@ -1000,7 +1000,7 @@ html body #dmMsgs .b.has-song{padding:6px!important}
 #dmSongs .ds-list{padding:0 12px calc(14px + env(safe-area-inset-bottom))}
 .ds-row{display:flex;align-items:center;gap:12px;width:100%;padding:8px 4px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .ds-row .ds-c .cover{width:48px!important;height:48px!important;border-radius:8px!important;overflow:hidden;display:block}
-.ds-row .ds-s{flex:none;min-height:32px;padding:0 14px;border-radius:16px;background:#0a84ff;color:#fff;font-weight:600;font-size:13.5px;display:grid;place-items:center}
+.ds-row .ds-s{flex:none;min-height:32px;padding:0 14px;border-radius:16px;background:var(--am-acc);color:#fff;font-weight:600;font-size:13.5px;display:grid;place-items:center}
 html.noir #dmMsgs .dm-song .ds-p{background:#111;color:#f5f3f0}
 html.noir #dmMsgs .dm-row.them .dm-song .ds-p{background:#f5f3f0;color:#111}
 html.noir #dmSongs .ds-q{background:rgba(255,255,255,.1)}
@@ -1026,7 +1026,7 @@ html.noir body .phead .pban.soft{background:#1c1a18}
 html body #prof .pacts,html body .phead .pacts{display:flex!important;align-items:center;gap:8px!important;margin-left:0!important;width:100%}
 html body .pacts .fbtn.pfollow,html body .pacts .fbtn.pmsg{flex:1 1 0;min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0 14px!important;border-radius:12px!important;font-size:14.5px!important;font-weight:600!important;letter-spacing:-.005em!important;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}
 html body .pacts .fbtn.pfollow:not(.back):not(.on):not(.req){background:#111!important;border-color:#111!important;color:#fff!important}
-html body .pacts .fbtn.pfollow.back{background:#0a84ff!important;border:0!important;color:#fff!important}
+html body .pacts .fbtn.pfollow.back{background:var(--am-acc)!important;border:0!important;color:#fff!important}
 html body .pacts .fbtn.pmsg{background:rgba(0,0,0,.06)!important;border:0!important;box-shadow:none!important;color:#111!important}
 html body .pacts .pshare{width:40px!important;height:40px!important;flex:none;border:0!important;border-radius:12px!important;background:rgba(0,0,0,.06)!important;color:#111!important}
 html body .pacts .pshare svg{width:19px!important;height:19px!important}
@@ -1052,11 +1052,11 @@ html body #prof .pm-bar .pm-h,html body #mySettings .pm-bar .pm-h{text-align:lef
 /* follow buttons everywhere: one size, one shape, clear states */
 html body .fbtn:not(.pfollow){min-width:108px!important;height:34px!important;min-height:34px!important;padding:0 16px!important;border-radius:10px!important;border:0!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;letter-spacing:-.005em!important;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;background:#111!important;color:#fff!important;transition:transform .12s ease,background .15s ease}
 html body .fbtn:not(.pfollow).on{background:rgba(0,0,0,.065)!important;color:#111!important}
-html body .fbtn:not(.pfollow).back{background:#0a84ff!important;color:#fff!important}
+html body .fbtn:not(.pfollow).back{background:var(--am-acc)!important;color:#fff!important}
 html body .fbtn:not(.pfollow):active{transform:scale(.96)}
 html.noir body .fbtn:not(.pfollow){background:#f2eee8!important;color:#111!important}
 html.noir body .fbtn:not(.pfollow).on{background:rgba(255,255,255,.1)!important;color:#f2eee8!important}
-html.noir body .fbtn:not(.pfollow).back{background:#0a84ff!important;color:#fff!important}
+html.noir body .fbtn:not(.pfollow).back{background:var(--am-acc)!important;color:var(--am-acc-fg)!important}
 html body .msg-ic{width:34px!important;height:34px!important;border-radius:10px!important;background:rgba(0,0,0,.065)!important}
 html body .msg-ic svg{width:17px!important;height:17px!important}
 html.noir body .msg-ic{background:rgba(255,255,255,.1)!important}
@@ -1117,3 +1117,41 @@ html body .phead .pban::after{background:linear-gradient(180deg,rgba(0,0,0,.30) 
 @media (min-width:1024px){html body .phead:has(.pban) .avwrap{margin-left:0!important;margin-right:28px!important}}
 html.noir body .pt-c .likedcov{background:linear-gradient(150deg,#3a3734 0%,#1f1d1b 60%,#121110 100%)!important}
 html.noir body .pt-c .likedcov .ic{fill:#f2eee8!important;stroke:#f2eee8!important}
+/* ===== Notifications: its own full screen ===== */
+.am-actp{position:fixed;inset:0;z-index:80;background:var(--bg,#f7f7f7);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.am-actp.on{transform:none}
+.am-actp[hidden]{display:none}
+body.in-act #nav,body.in-act #player{visibility:hidden}
+.acp-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px;flex:none;border-bottom:1px solid rgba(0,0,0,.06)}
+.acp-top b{text-align:center;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.acp-back{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;border-radius:50%;cursor:pointer;padding:0}
+.acp-back svg{width:24px;height:24px}
+.acp-back:active{background:rgba(0,0,0,.06)}
+.acp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px calc(24px + env(safe-area-inset-bottom))}
+.acp-body .ac-list{padding:0!important;max-width:640px;margin:0 auto}
+.am-actp .ac-h{font-size:15px!important;font-weight:700!important;letter-spacing:-.005em!important;text-transform:none!important;color:inherit!important;margin:20px 4px 8px!important;opacity:1}
+.am-actp .ac-grp{background:#fff;border-radius:16px;padding:4px 0;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.am-actp .ac-row{padding:10px 14px!important;min-height:66px;border-radius:0!important;position:relative}
+.am-actp .ac-row+.ac-row::before{content:"";position:absolute;top:0;left:72px;right:14px;height:1px;background:rgba(0,0,0,.06)}
+.am-actp .ac-row.new{background:transparent}
+.am-actp .ac-row.new .ac-tx b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--am-acc);margin:0 0 2px 6px;vertical-align:middle}
+.am-actp .ac-tx{font-size:15px!important;line-height:1.38!important}
+.am-actp .ac-q{display:block;color:#7a7a7f;opacity:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am-actp .ac-t{color:#9a9aa0;opacity:1;font-size:13.5px}
+.am-actp .ac-b .fbtn{min-width:104px!important}
+.am-actp .ac-empty{padding:90px 24px}
+.am-actp .ac-empty b{font-size:17px}
+html.noir .am-actp{background:#0b0a09}
+html.noir .acp-top{border-bottom-color:rgba(255,255,255,.07)}
+html.noir .am-actp .ac-grp{background:#171615;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+html.noir .am-actp .ac-row+.ac-row::before{background:rgba(255,255,255,.07)}
+html.noir .am-actp .ac-q{color:#9a948c}
+html.noir .acp-back:active{background:rgba(255,255,255,.08)}
+@media (min-width:1024px){.am-actp{left:auto;width:min(520px,100%);box-shadow:-20px 0 60px rgba(0,0,0,.12)}}
+
+/* Anyuak Music's own accent: ink on light, warm ivory on dark — no borrowed social-app blue */
+:root{--am-acc:#1c1c1e;--am-acc-fg:#fff;--am-acc-soft:rgba(28,28,30,.08)}
+html.noir{--am-acc:#f2eee8;--am-acc-fg:#121110;--am-acc-soft:rgba(242,238,232,.1)}
+html body .fbtn.back,html body .pacts .fbtn.pfollow.back,html body .fbtn:not(.pfollow).back,html body .ac-ok,html body .dm-req-b .ok,html body .ds-row .ds-s,html body .dm-rec .rec-go,html body #dmForm .dm-go{background:var(--am-acc)!important;border-color:var(--am-acc)!important;color:var(--am-acc-fg)!important}
+html body .vp-bar i{background:var(--am-acc)!important}
+.am-actp .ac-row.new .ac-tx b::after{display:none!important}
