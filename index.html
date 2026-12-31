@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798748478">
+<meta name="am-build" content="1798750097">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=dacfcf84">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=f59d48d6">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -472,7 +472,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
   </section>
 
   <section data-view="listen">
-    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
+    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
     <div class="utabs" id="lsSeg" hidden><button type="button" data-c="radio" aria-pressed="true">Radio</button><button type="button" data-c="lib" aria-pressed="false">Library</button></div>
     <div id="lsRadio" hidden>
       <div id="stView" hidden>
@@ -2655,7 +2655,7 @@ const AM_T0=Date.now();let amNotM=0,amNotF=0;
 function folsOfMe(){if(!me)return[];const n=nm(me),seen=new Map();follows.forEach(f=>{if(f.by&&f.by!==me&&!blocked.has(f.by)&&sameArt(f,n)){const c=seen.get(f.by);if(!c||(f.at||0)>(c.at||0))seen.set(f.by,f)}});return [...seen.values()]}
 function actItems(){if(!me)return[];const priv=!!(profs[me]&&profs[me].priv),it=[];
   folsOfMe().forEach(f=>{const w=f.by;if(priv&&!folOk(me,w)&&!iFollowP(w)){if(!folNo(me,w))it.push({k:'fr',who:w,at:f.at||0})}else it.push({k:'f',who:w,at:f.at||0})});
-  convos().forEach(([o,d])=>{if(d.by===o)it.push({k:isReq(o)?'mr':'m',who:o,at:d.at,text:d.text,img:d.img,vid:d.vid,aud:d.aud,voice:d.voice,unread:unreadWith(o)})});
+  convos().forEach(([o,d])=>{if(d.by===o)it.push({k:isReq(o)?'mr':'m',who:o,at:d.at,text:d.text,img:d.img,vid:d.vid,aud:d.aud,voice:d.voice,song:d.song,unread:unreadWith(o)})});
   return it.filter(x=>profs[x.who]||x.k!=='f').sort((a,b)=>b.at-a.at).slice(0,80)}
 const actSeen=()=>+(lsGet('am-act-seen')||0);
 function actDot(){try{const b=$('actBtn');if(!b)return;b.hidden=!me;const n=actItems().filter(x=>x.at>actSeen()).length;const d=$('actDot');if(d)d.hidden=!n}catch(e){}}
@@ -2666,7 +2666,7 @@ function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const
   const row=x=>{const n=`<b>${esc(nm(x.who))}</b>${pbadge(x.who)}`,nw=x.at>seen?' new':'';
     if(x.k==='fr')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} requested to follow you. ${when(x.at)}</div><div class="ac-b"><button class="ac-ok" data-actok="${esc(x.who)}">Confirm</button><button class="ac-no" data-actno="${esc(x.who)}">Delete</button></div></div>`;
     if(x.k==='f')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} started following you. ${when(x.at)}</div><div class="ac-b">${folBtn(x.who)}</div></div>`;
-    return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}: <span class="ac-q">${esc(String(x.text||dmLbl(x)).slice(0,80))}</span> ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
+    return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}${(x.text||dmLbl(x))?': <span class="ac-q">'+esc(String(x.text||dmLbl(x)).slice(0,80))+'</span>':'.'} ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
   el.querySelector('.ac-list').innerHTML=(req.length?`<div class="ac-h">Follow requests</div>`+req.map(row).join(''):'')+(rest.length?`<div class="ac-h">${req.length?'Activity':'Recent'}</div>`+rest.map(row).join(''):'')
     ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><b>Activity on your account</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
 function actOpen(){if(!need())return;let el=$('amAct');if(!el){el=document.createElement('div');el.id='amAct';el.className='acts1 am-ppl am-act';el.innerHTML=`<button class="as-bg" data-actx="1" aria-label="Close"></button><div class="as-card" role="dialog" aria-label="Activity"><div class="as-h"><b>Activity</b></div><div class="as-list ac-list"></div></div>`;document.body.appendChild(el)}
@@ -3767,12 +3767,15 @@ $('muForm').onsubmit=async e=>{e.preventDefault();if($('muSave').disabled)return
   if(f&&upBadType(f)){$('muNote').textContent=UPBAD;return}
   if(!$('muRights').checked){$('muNote').textContent=f&&upIsVid(f)?'Confirm you own this video or have permission to share it.':'Confirm you own this song or have permission to share it.';$('muRights').focus();return}
   if(f){const qc=await amQual(f,muCat);if(qc.block){$('muNote').textContent=qc.block;return}const sig=f.name+'|'+f.size+'|'+(muArtBlob?muArtBlob.size:0);
+    if(!upIsVid(f)&&await amMasterOK())qc.warn=qc.warn.filter(w=>/cover/i.test(w));
     if(qc.warn.length&&$('muForm').dataset.qok!==sig){$('muForm').dataset.qok=sig;$('muNote').textContent=qc.warn.join(' ')+' Tap Upload again to post it anyway.';return}}
   let asset='',dur=0;if(f){if(!assets){$('muNote').textContent='Uploading isn’t available for your access — paste a link instead.';return}
     $('muSave').disabled=true;dur=await fileDur(f);$('muNote').textContent='Uploading '+(f.size/1048576).toFixed(1)+' MB…';$('muSave').textContent='Uploading…';
     upFmt='';try{let up=f,opt;const kind=await sniffAudio(f),isVidF=upIsVid(f)&&kind==='mp4';const isMp3=kind?kind==='mp3':(/\.mp3$/i.test(f.name)||/audio\/(mpeg|mp3)/.test(f.type)),isM4a=!isVidF&&(kind==='mp4'||kind==='aac'||(!kind&&(/\.(m4a|aac|mp4a)$/i.test(f.name)||/audio\/(mp4|x-m4a|aac)/.test(f.type))));
       if(kind==='mp4'&&!/\.(mp4|m4a|m4v|mov)$/i.test(f.name)){up=new File([f],f.name.replace(/\.[a-z0-9]+$/i,'')+'.m4a',{type:'audio/mp4'})}
-      if(isMp3){$('muNote').textContent='Preparing your MP3…';const r=mp3ToMp4(await f.arrayBuffer());if(dur>10&&Math.abs(r.duration-dur)>Math.max(3,dur*.04)){up=f}else{upFmt='mp3mp4';up=new File([r.bytes],f.name.replace(/\.mp3$/i,'')+'.mp4',{type:'video/mp4'});if(!dur)dur=Math.round(r.duration)}$('muNote').textContent='Uploading '+(up.size/1048576).toFixed(1)+' MB…'}
+      const mst=isVidF?null:await amMasterSafe(f,muMx,t=>{$('muNote').textContent=t;$('muSave').textContent='Mastering…'});
+      if(mst){up=mst.file;opt={type:'video/mp4'};muMx=mst.mx;if(!dur)dur=Math.round(mst.dur)}
+      else if(isMp3){$('muNote').textContent='Preparing your MP3…';const r=mp3ToMp4(await f.arrayBuffer());if(dur>10&&Math.abs(r.duration-dur)>Math.max(3,dur*.04)){up=f}else{upFmt='mp3mp4';up=new File([r.bytes],f.name.replace(/\.mp3$/i,'')+'.mp4',{type:'video/mp4'});if(!dur)dur=Math.round(r.duration)}$('muNote').textContent='Uploading '+(up.size/1048576).toFixed(1)+' MB…'}
       else if(isM4a){opt={type:'video/mp4'}}
       const upSz=(up.size/1048576).toFixed(1);opt={...(opt||{}),onProgress:p=>{const q=Math.round(p*100);$('muNote').textContent='Uploading '+upSz+' MB · '+q+'% · keep this screen open';$('muSave').textContent=q<100?'Uploading '+q+'%':'Finishing…'}};
       try{asset=(await assets.upload(up,opt)).id}catch(e1){if(/signed_out|unauthorized|quota|canceled/.test(String(e1&&(e1.code||e1.message))))throw e1;$('muNote').textContent='Connection hiccup — trying again…';await new Promise(r=>setTimeout(r,1500));asset=(await assets.upload(up,opt)).id}
@@ -4019,8 +4022,8 @@ $('seSave').onclick=async()=>{const s=music.find(m=>m.id===seId);if(!s)return cl
   const b=$('seSave');b.disabled=true;const {id,...r}=s;let fileUpd={};
   if(seNewFile){const f=seNewFile;if(upTooBig(f)){$('seNote').textContent=UPBIG;b.disabled=false;return}if(!assets){$('seNote').textContent='Uploading isn’t available for your access.';b.disabled=false;return}
     try{let up=f,opt,dur=await fileDur(f);const isMp3=/\.mp3$/i.test(f.name)||/audio\/(mpeg|mp3)/.test(f.type),isM4a=/\.(m4a|aac)$/i.test(f.name)||/audio\/(mp4|x-m4a|aac)/.test(f.type);
-      let fmt='';if(isMp3){fmt='mp3mp4';$('seNote').textContent='Preparing your MP3…';const cv=mp3ToMp4(await f.arrayBuffer());up=new File([cv.bytes],'song.mp4',{type:'video/mp4'});if(!dur)dur=Math.round(cv.duration)}else if(isM4a)opt={type:'video/mp4'};
-      $('seNote').textContent='Uploading '+(up.size/1048576).toFixed(1)+' MB…';const a=(await assets.upload(up,opt)).id;let mxr=null;try{$('seNote').textContent='Studio check…';mxr=await mxAnalyze(f)}catch(e){}fileUpd={asset:a,dur:dur||s.dur||0,fmt,...(mxr?{mx:mxr}:{})}}
+      let fmt='',mst=await amMasterSafe(f,null,t=>{$('seNote').textContent=t});if(mst){up=mst.file;opt={type:'video/mp4'};if(!dur)dur=Math.round(mst.dur)}else if(isMp3){fmt='mp3mp4';$('seNote').textContent='Preparing your MP3…';const cv=mp3ToMp4(await f.arrayBuffer());up=new File([cv.bytes],'song.mp4',{type:'video/mp4'});if(!dur)dur=Math.round(cv.duration)}else if(isM4a)opt={type:'video/mp4'};
+      $('seNote').textContent='Uploading '+(up.size/1048576).toFixed(1)+' MB…';const a=(await assets.upload(up,opt)).id;let mxr=mst?mst.mx:null;if(!mxr)try{$('seNote').textContent='Checking sound…';mxr=await mxAnalyze(f)}catch(e){}fileUpd={asset:a,dur:dur||s.dur||0,fmt,...(mxr?{mx:mxr}:{})}}
     catch(e){const c=e&&e.code;$('seNote').textContent=e&&e.message==='not_mp3'?'That MP3 couldn’t be read.':c==='unsupported_type'?(e.message||'This file type can’t be stored.'):'The new file didn’t upload. Try again.';b.disabled=false;return}}
   const upd={...r,title:t,artist:$('seArtist').value.trim(),feat:$('seFeat').value.trim(),prod:$('seProd').value.trim(),eng:$('seEng').value.trim(),genre:$('seGenre').value.trim(),explicit:$('seExp').checked,lyrics:$('seLyr').value.trim(),cat:seCat,edited:Date.now(),...fileUpd,releaseAt:relLater('#songEd')||0};
   try{$('seNote').textContent='Saving…';await db.doc('music/'+id).set(upd);Object.assign(s,upd);if(cur&&cur.id===id){const wasPlaying=!audio.paused;Object.assign(cur,upd);if(fileUpd.asset){delete UNW[id];delete unwTried[id];if(wasPlaying)playLib()}syncNP();try{msUpdate()}catch(e){}}closeSongEd();msg(fileUpd.asset?'New file is live':'Song updated')}catch(e){$('seNote').textContent='Could not save. Check your connection and try again.'}b.disabled=false};
@@ -4053,18 +4056,69 @@ async function mxAnalyze(file){if(matchMedia('(pointer:coarse)').matches){const 
   return {v:1,lufs:Math.round(lufs*10)/10,peak:Math.round(20*Math.log10(peak+1e-9)*10)/10,clip:Math.min(9999,clip),
     bass:adj(d(bass),-7.5,3),mud:adj(d(mud),-12,2.5),pres:adj(d(pres),-15,3),air:adj(d(air),-24,3),
     lead:Math.round(a/SR*100)/100,tail:Math.round((n-1-z)/SR*100)/100,width:chs>1?Math.round(Math.sqrt(sd/(ss+1e-12))*100)/100:0,len:Math.round(n/SR)}}
-function mxCardHTML(r){const gain=Math.max(-12,Math.min(9,MX_TARGET-r.lufs)),row=(k,v,note)=>`<div class="mx-r"><span>${k}</span><b>${v}</b>${note?`<em>${note}</em>`:''}</div>`,eq=v=>(v>0?'+':'')+v.toFixed(1)+' dB';
-  const tone=[['Bass',r.bass],['Warmth',r.mud],['Presence',r.pres],['Air',r.air]].filter(x=>Math.abs(x[1])>=.4).map(x=>x[0]+' '+eq(x[1])).join(' · ')||'Already balanced';
-  return `<div class="mx-h"><span class="mx-dot"></span><b>Studio check</b><span class="mx-ok">Ready</span></div>`+
-    row('Loudness',r.lufs.toFixed(1)+' LUFS',`Leveled to ${MX_TARGET} LUFS (${gain>0?'+':''}${gain.toFixed(1)} dB)`)+
-    row('Peak',r.peak.toFixed(1)+' dB',r.clip>50?'Clipping found — softened by the limiter':'Clean')+
-    row('Tone',tone,'Gentle EQ to match finished masters')+
-    ((r.lead>.35||r.tail>1.2)?row('Silence',(r.lead>.35?r.lead.toFixed(1)+' s start':'')+(r.lead>.35&&r.tail>1.2?' · ':'')+(r.tail>1.2?r.tail.toFixed(1)+' s end':''),'Skipped during playback'):'')+
-    (r.width?row('Stereo',r.width<.08?'Narrow':r.width>.7?'Very wide':'Healthy',''):'')+
-    `<p class="mx-f">Your original file is kept. These settings play automatically when Sound enhancement is on.</p>`}
-function mxRun(f,boxId,done){const box=$(boxId);box.hidden=false;box.innerHTML='<div class="mx-h"><span class="mx-dot run"></span><b>Studio check</b><span class="mx-ok">Analyzing…</span></div><div class="mx-bar"><i></i></div>';
+/* ===== AUTO MASTERING at upload (like DistroKid / streaming processing) =====
+   Every audio upload is cleaned and finished on the phone before it is stored, so it sounds right everywhere,
+   including the iPhone app where live processing isn't allowed:
+   rumble cut, tone balanced toward a finished master, gentle glue compression on very dynamic mixes,
+   leveled to -14 LUFS (the Spotify / Apple Music reference), true-peak safe at -1 dBTP, 44.1 kHz stereo AAC 256 kbps. */
+let amMastOk=null;
+async function amMasterOK(){if(amMastOk!=null)return amMastOk;try{if(!window.AudioEncoder||!window.AudioData||!(window.OfflineAudioContext||window.webkitOfflineAudioContext))return amMastOk=false;const r=await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:256000});return amMastOk=!!(r&&r.supported)}catch(e){return amMastOk=false}}
+function amLufs2(L,R,SR){const c1=bqC('shelf',1500,SR,.707,4),c2=bqC('hp',38,SR,.5),kL=bqRun(bqRun(L,c1),c2),kR=R===L?kL:bqRun(bqRun(R,c1),c2);
+  const blk=Math.round(.4*SR),hop=Math.round(.1*SR),bl=[];for(let i=0;i+blk<=kL.length;i+=hop){let s=0;for(let j=i;j<i+blk;j+=2)s+=kL[j]*kL[j]+kR[j]*kR[j];bl.push(s/(blk/2))}
+  const lu=e=>-0.691+10*Math.log10(e+1e-12);let g=bl.filter(e=>lu(e)>-70);if(!g.length)return -70;const m1=g.reduce((a,b)=>a+b,0)/g.length;g=g.filter(e=>lu(e)>lu(m1)-10);return g.length?lu(g.reduce((a,b)=>a+b,0)/g.length):-70}
+function aacToMp4(chunks,asc,sr,ch,bitrate){const be32=v=>[v>>>24&255,v>>>16&255,v>>>8&255,v&255],be16=v=>[v>>8&255,v&255],str=s=>[...s].map(c=>c.charCodeAt(0));
+  const box=(t,...parts)=>{const body=[].concat(...parts);return [...be32(8+body.length),...str(t),...body]},full=(t,v,f,...parts)=>box(t,[v,f>>16&255,f>>8&255,f&255],...parts);
+  const n=chunks.length,durS=n*1024,ms=Math.round(durS*1000/sr),tot=chunks.reduce((a,c)=>a+c.length,0);
+  const mat=[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,0,0,0];
+  const mvhd=full('mvhd',0,0,be32(0),be32(0),be32(1000),be32(ms),be32(0x00010000),be16(0x0100),new Array(10).fill(0),mat,new Array(24).fill(0),be32(2));
+  const tkhd=full('tkhd',0,3,be32(0),be32(0),be32(1),be32(0),be32(ms),new Array(8).fill(0),be16(0),be16(0),be16(0x0100),be16(0),mat,be32(0),be32(0));
+  const mdhd=full('mdhd',0,0,be32(0),be32(0),be32(sr),be32(durS),be16(0x55c4),be16(0)),hdlr=full('hdlr',0,0,be32(0),str('soun'),new Array(12).fill(0),str('SoundHandler'),[0]);
+  const desc=(tag,body)=>[tag,0x80,0x80,0x80,body.length,...body];let mx=0;chunks.forEach(c=>{if(c.length>mx)mx=c.length});
+  const dcd=desc(4,[0x40,0x15,0,0x18,0,...be32(Math.max(bitrate,Math.round(mx*8*sr/1024))),...be32(bitrate),...desc(5,[...asc])]);
+  const esds=full('esds',0,0,desc(3,[0,1,0,...dcd,...desc(6,[2])]));
+  const mp4a=box('mp4a',new Array(6).fill(0),be16(1),new Array(8).fill(0),be16(ch),be16(16),be16(0),be16(0),be32(sr*65536>>>0),esds);
+  const szs=[];chunks.forEach(c=>szs.push(...be32(c.length)));
+  const build=off=>{const stbl=box('stbl',full('stsd',0,0,be32(1),mp4a),full('stts',0,0,be32(1),be32(n),be32(1024)),full('stsc',0,0,be32(1),be32(1),be32(n),be32(1)),full('stsz',0,0,be32(0),be32(n),szs),full('stco',0,0,be32(1),be32(off)));
+    const minf=box('minf',full('smhd',0,0,be16(0),be16(0)),box('dinf',full('dref',0,0,be32(1),full('url ',0,1))),stbl);return box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)))};
+  const ftyp=box('ftyp',str('M4A '),be32(512),str('isomiso2mp41M4A '));let moov=build(0);const off=ftyp.length+moov.length+8;moov=build(off);
+  const out=new Uint8Array(off+tot);out.set(ftyp,0);out.set(moov,ftyp.length);out.set(be32(8+tot),ftyp.length+moov.length);out.set(str('mdat'),ftyp.length+moov.length+4);
+  let q=off;for(const c of chunks){out.set(c,q);q+=c.length}return out}
+async function amMaster(file,mx,onP){if(!(await amMasterOK()))return null;const P=x=>{try{onP&&onP(x)}catch(e){}};
+  if(!mx||!isFinite(mx.lufs))mx=await mxAnalyze(file);if(!mx||!isFinite(mx.lufs)||mx.lufs<-50)return null;P(.1);
+  const SR=44100,C=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const src0=await new Promise((res,rej)=>{file.arrayBuffer().then(ab=>{const oc=new C(2,1,SR);const p=oc.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)},rej)});
+  const n=src0.length;if(!n||n>SR*(matchMedia('(pointer:coarse)').matches?600:1200))return null;P(.25);
+  // 1) clean + balance + glue, rendered by the browser's own audio engine
+  const oc=new C(2,n,SR),sn=oc.createBufferSource();sn.buffer=src0;
+  const bq=(type,f,q,g)=>{const b=oc.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;if(g!=null)b.gain.value=g;return b},eq=v=>Math.abs(v||0)<.4?0:(v||0)*.8;
+  const chain=[bq('highpass',24,.7),bq('lowshelf',110,0,eq(mx.bass)),bq('peaking',320,1,eq(mx.mud)),bq('peaking',3200,.9,eq(mx.pres)),bq('highshelf',10000,0,eq(mx.air))];
+  const crest=(mx.peak||0)-mx.lufs;if(crest>17){const c=oc.createDynamicsCompressor();c.threshold.value=Math.max(-40,mx.lufs+5);c.knee.value=8;c.ratio.value=1.8;c.attack.value=.025;c.release.value=.3;chain.push(c)}
+  let node=sn;for(const c of chain){node.connect(c);node=c}node.connect(oc.destination);sn.start();
+  const out=await oc.startRendering();P(.5);const L=out.getChannelData(0),R=out.getChannelData(1);
+  // 2) level to -14 LUFS, never pushing the limiter more than a few dB
+  let pk=0;for(let i=0;i<n;i++){const a=Math.abs(L[i]),b=Math.abs(R[i]);if(a>pk)pk=a;if(b>pk)pk=b}const pkdb=20*Math.log10(pk+1e-9);
+  const lu0=amLufs2(L,R,SR),ceil=-1.2,maxGR=5;let gain=Math.max(-14,Math.min(20,-14-lu0));if(pkdb+gain>ceil+maxGR)gain=ceil+maxGR-pkdb;
+  // 3) look-ahead peak limiter with smooth release, then a hard safety ceiling
+  const G=Math.pow(10,gain/20),C0=Math.pow(10,ceil/20),w=Math.round(.0015*SR),rel=1-Math.exp(-1/(.08*SR)),att=1-Math.exp(-4/w);
+  const t=new Float32Array(n);for(let i=0;i<n;i++){const a=Math.max(Math.abs(L[i]),Math.abs(R[i]))*G;t[i]=a>C0?C0/a:1}
+  const dq=new Int32Array(n);let h=0,e=0,g=1;const push=k=>{while(e>h&&t[dq[e-1]]>=t[k])e--;dq[e++]=k};for(let k=0;k<Math.min(w,n);k++)push(k);
+  for(let i=0;i<n;i++){if(i+w<n)push(i+w);while(dq[h]<i)h++;const m=t[dq[h]];g=m<g?g+(m-g)*att:g+(m-g)*rel;
+    const k=G*g;let a=L[i]*k,b=R[i]*k;if(a>C0)a=C0;else if(a<-C0)a=-C0;if(b>C0)b=C0;else if(b<-C0)b=-C0;L[i]=a;R[i]=b}
+  P(.7);const lu1=amLufs2(L,R,SR);if(window.__amDbg)window.__amDbg={L,R,SR,lu0,lu1,gain};
+  // 4) encode AAC 256 kbps and wrap as .m4a
+  const chunks=[];let asc=null,err=null;const enc=new AudioEncoder({output:(c,md)=>{if(md&&md.decoderConfig&&md.decoderConfig.description&&!asc)asc=new Uint8Array(md.decoderConfig.description);const b=new Uint8Array(c.byteLength);c.copyTo(b);chunks.push(b)},error:x=>{err=x}});
+  enc.configure({codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:2,bitrate:256000});
+  const F=4096;for(let i=0;i<n;i+=F){const m=Math.min(F,n-i),d=new Float32Array(m*2);d.set(L.subarray(i,i+m),0);d.set(R.subarray(i,i+m),m);
+    enc.encode(new AudioData({format:'f32-planar',sampleRate:SR,numberOfFrames:m,numberOfChannels:2,timestamp:Math.round(i*1e6/SR),data:d}));
+    if(enc.encodeQueueSize>40)await new Promise(r=>setTimeout(r,0));if(err)throw err;if((i/F)%60===0)P(.7+.28*i/n)}
+  await enc.flush();try{enc.close()}catch(x){}if(err||!asc||!chunks.length)return null;
+  const bytes=aacToMp4(chunks,asc,SR,2,256000),name=(file.name||'song').replace(/\.[a-z0-9]+$/i,'')+'.m4a';P(1);
+  return {file:new File([bytes],name,{type:'audio/mp4'}),dur:n/SR,mx:{...mx,v:2,mastered:1,lufs:Math.round(lu1*10)/10,peak:ceil,clip:0,bass:0,mud:0,pres:0,air:0,src:{lufs:mx.lufs,peak:mx.peak},gain:Math.round(gain*10)/10}}}
+async function amMasterSafe(f,mx,note){try{if(!f||upIsVid(f))return null;return await amMaster(f,mx,p=>{if(note)note('Mastering your sound · '+Math.round(p*100)+'%')})}catch(e){return null}}
+function mxCardHTML(r){return `<div class="mx-h"><span class="mx-dot"></span><b>Auto mastering</b><span class="mx-ok">On</span></div><p class="mx-f">When you upload, your sound is cleaned, balanced and leveled to streaming standard automatically.</p>`}
+function mxRun(f,boxId,done){const box=$(boxId);box.hidden=false;box.innerHTML='<div class="mx-h"><span class="mx-dot run"></span><b>Auto mastering</b><span class="mx-ok">Listening…</span></div><div class="mx-bar"><i></i></div>';
   const token=Math.random();box.dataset.t=token;
-  mxAnalyze(f).then(r=>{if(box.dataset.t!=String(token))return;box.innerHTML=mxCardHTML(r);done(r)}).catch(()=>{if(box.dataset.t!=String(token))return;box.innerHTML='<div class="mx-h"><span class="mx-dot off"></span><b>Studio check</b><span class="mx-ok">Skipped</span></div><p class="mx-f">This file couldn’t be measured on this device. It will still be leveled live while it plays.</p>';done(null)})}
+  mxAnalyze(f).then(r=>{if(box.dataset.t!=String(token))return;box.innerHTML=mxCardHTML(r);done(r)}).catch(()=>{if(box.dataset.t!=String(token))return;box.innerHTML='<div class="mx-h"><span class="mx-dot off"></span><b>Auto mastering</b><span class="mx-ok">On</span></div><p class="mx-f">Your sound will be leveled automatically.</p>';done(null)})}
 /* ===== plays: count a play after 30 seconds (once per listener per day) ===== */
 var plCount={},plDone='';
 function fmtPlays(n){const s=n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,'')+'K':String(n);return s+' play'+(n===1?'':'s')}
@@ -4144,8 +4198,9 @@ $('alSave').onclick=async()=>{const t=$('alTitle').value.trim(),note=$('alNote')
       const f=x.file,tag='Track '+(i+1)+' of '+alTr.length;note.textContent=tag+' · preparing…';
       let up=f,opt,fmt='',dur=0;try{dur=await fileDur(f)}catch(e){}
       const isMp3=/\.mp3$/i.test(f.name)||/audio\/(mpeg|mp3)/.test(f.type),isM4a=/\.(m4a|aac)$/i.test(f.name)||/audio\/(mp4|x-m4a|aac)/.test(f.type);
-      if(isMp3){const cv=mp3ToMp4(await f.arrayBuffer());up=new File([cv.bytes],'track.mp4',{type:'video/mp4'});fmt='mp3mp4';if(!dur)dur=Math.round(cv.duration)}else if(isM4a)opt={type:'video/mp4'};
-      let mx=null;note.textContent=tag+' · studio check…';try{mx=await mxAnalyze(f)}catch(e){}
+      const mst=await amMasterSafe(f,null,t=>{note.textContent=tag+' · '+t.toLowerCase()});let mx=mst?mst.mx:null;
+      if(mst){up=mst.file;opt={type:'video/mp4'};if(!dur)dur=Math.round(mst.dur)}else if(isMp3){const cv=mp3ToMp4(await f.arrayBuffer());up=new File([cv.bytes],'track.mp4',{type:'video/mp4'});fmt='mp3mp4';if(!dur)dur=Math.round(cv.duration)}else if(isM4a)opt={type:'video/mp4'};
+      if(!mx){note.textContent=tag+' · checking sound…';try{mx=await mxAnalyze(f)}catch(e){}}
       note.textContent=tag+' · uploading '+(up.size/1048576).toFixed(1)+' MB…';const asset=(await assets.upload(up,opt)).id;
       let art='';if(x.cov){note.textContent=tag+' · uploading cover…';try{art=(await assets.upload(new File([x.cov],'cover.jpg',{type:'image/jpeg'}))).id}catch(e){}}
       if(!art)art=cov;
@@ -4833,6 +4888,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=dacfcf84">
+<link rel="stylesheet" href="/am-type.css?v=f59d48d6">
 </body>
 </html>
