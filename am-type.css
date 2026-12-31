@@ -1109,3 +1109,11 @@ html body .ptile .pt-c{border-radius:12px!important;overflow:hidden}
 html body .act-bell svg{width:24px!important;height:24px!important}
 html body .ptile .pt-c{position:relative}
 html body .pt-c .likedcov{position:absolute!important;inset:0;display:grid!important;place-items:center!important;align-content:center!important}
+/* profile header: photo on the right, counts on the left, banner melts into the page */
+html body .phead:has(.pban) .avwrap{grid-column:2!important;justify-self:end!important;margin-right:2px}
+html body .phead:has(.pban) .counts{grid-column:1!important;justify-self:start!important;justify-content:flex-start!important}
+html body .phead .pban{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%)}
+html body .phead .pban::after{background:linear-gradient(180deg,rgba(0,0,0,.30) 0,rgba(0,0,0,0) 34%)!important}
+@media (min-width:1024px){html body .phead:has(.pban) .avwrap{margin-left:0!important;margin-right:28px!important}}
+html.noir body .pt-c .likedcov{background:linear-gradient(150deg,#3a3734 0%,#1f1d1b 60%,#121110 100%)!important}
+html.noir body .pt-c .likedcov .ic{fill:#f2eee8!important;stroke:#f2eee8!important}
