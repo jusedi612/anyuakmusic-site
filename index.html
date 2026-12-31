@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798735323">
+<meta name="am-build" content="1798748328">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=4fd895e4"><link rel="preload" as="style" href="/am-type.css?v=dacfcf84">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=dacfcf84">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -116,8 +116,8 @@ html.noir body.isloading #npPlay::after{border-top-color:#f1eee9;border-right-co
 </head>
 <body>
 <noscript><h1>Anyuak Music · free Anyuak (Anywaa) music streaming</h1><p>Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy and podcasts from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.</p><p>Anyuak Music (anyuakmusic.com) is a free music streaming website made for Anyuak (Anywaa) people in Gambella, Ethiopia, and across the diaspora. Listen to trending Anyuak songs, gospel and worship, comedy and podcasts, follow Anyuak artists and make playlists. Artists can upload singles and albums for free.</p><p><a href="/about.html">About Anyuak Music</a> · <a href="/about.html#faq">Questions</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></noscript>
-<div id="amSplash" aria-hidden="true"><div class="sp-in"><img src="/icon.svg" alt="" width="92" height="92"><b>Anyuak Music</b></div></div>
-<style>#amSplash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;transition:opacity .38s ease,visibility .38s;pointer-events:none}#amSplash .sp-in{display:flex;flex-direction:column;align-items:center;gap:18px;transform:translateY(-4vh);animation:amSpIn .5s cubic-bezier(.2,.8,.2,1) both}#amSplash img{width:92px;height:92px;border-radius:50%;display:block}#amSplash b{font:600 30px/1 Jost,Inter,system-ui,sans-serif;letter-spacing:-.015em;color:#111}#amSplash.off{opacity:0;visibility:hidden}#amSplash.off .sp-in{transform:translateY(-4vh) scale(.985);transition:transform .38s ease}html.noir #amSplash{background:#0b0a09}html.noir #amSplash b{color:#f2eee8}html.noir #amSplash img{box-shadow:0 0 0 1px rgba(255,255,255,.14)}@keyframes amSpIn{from{opacity:0;transform:translateY(-4vh) scale(.96)}to{opacity:1;transform:translateY(-4vh)}}</style>
+<div id="amSplash" aria-hidden="true"><div class="sp-in"><img class="sp-l" src="/splash.png" alt="Anyuak Music" width="300" height="170"><img class="sp-d" src="/splash-dark.png" alt="" width="300" height="170"></div></div>
+<style>#amSplash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;transition:opacity .38s ease,visibility .38s;pointer-events:none}#amSplash .sp-in{display:block}#amSplash img{width:300px;height:170px;display:block}#amSplash .sp-d{display:none}html.noir #amSplash .sp-l{display:none}html.noir #amSplash .sp-d{display:block}#amSplash.off{opacity:0;visibility:hidden}html.noir #amSplash{background:#0b0a09}</style>
 <script>(function(){var el=document.getElementById('amSplash'),t0=Date.now(),done=false;var skip=false;try{skip=!!sessionStorage.getItem('am-splashed')||!!sessionStorage.getItem('am-tr');sessionStorage.setItem('am-splashed','1')}catch(e){}try{var th=localStorage.getItem('am-theme');if(th==='noir'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('noir')}catch(e){}
 if(skip){el.remove();window.amSplashOff=function(){};return}
 window.amSplashOff=function(){if(done)return;done=true;setTimeout(function(){el.classList.add('off');setTimeout(function(){try{el.remove()}catch(e){}},450)},Math.max(0,1100-(Date.now()-t0)))};setTimeout(window.amSplashOff,3800)})();</script>
@@ -4832,7 +4832,7 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
-<link rel="stylesheet" href="/am-noir.css?v=4fd895e4">
+<link rel="stylesheet" href="/am-noir.css?v=d04322e2">
 <link rel="stylesheet" href="/am-type.css?v=dacfcf84">
 </body>
 </html>

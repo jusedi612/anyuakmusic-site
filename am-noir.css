@@ -23,7 +23,6 @@ html.noir .vol-seg{background:#24221e!important}
 html.noir .vol-seg button{color:#c3b5a2!important}
 html.noir .vol-seg button[aria-pressed=true]{background:#181614!important;color:#e6e0d7!important;box-shadow:0 1px 3px rgba(0,0,0,0.192)!important}
 html.noir #amSplash{background:#181614!important}
-html.noir #amSplash b{color:#e6e0d7!important}
 html.noir .badge{color:#11100e!important}
 html.noir .msg{box-shadow:0 8px 24px rgba(0,0,0,0.64)!important}
 html.noir .seg button[aria-pressed=true]{box-shadow:0 1px 2px rgba(0,0,0,0.32)!important}
