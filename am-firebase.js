@@ -187,18 +187,34 @@
   var firstUser = new Promise(function (res) {
     var off = auth.onAuthStateChanged(function (u) { off(); res(u); });
   });
+  /* ---------- remembered accounts on this device, like Instagram and Spotify ---------- */
+  var ACK = 'am-accts';
+  function accts() { try { var a = JSON.parse(localStorage.getItem(ACK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function acctsSave(a) { try { localStorage.setItem(ACK, JSON.stringify(a.slice(0, 5))); } catch (e) {} }
+  function rememberUser(u, extra) {
+    if (!u) return; var pd = (u.providerData || [])[0] || {}, pid = pd.providerId || (u.phoneNumber ? 'phone' : 'password');
+    var method = ({ 'google.com': 'google', 'apple.com': 'apple', 'facebook.com': 'facebook', 'phone': 'phone', 'password': 'email' })[pid] || 'email';
+    var all = accts(), old = all.filter(function (x) { return x.uid === u.uid; })[0] || {};
+    var rest = all.filter(function (x) { return x.uid !== u.uid; });
+    var ent = { uid: u.uid, method: method, email: u.email || pd.email || old.email || '', phone: u.phoneNumber || old.phone || '', name: old.name || u.displayName || '', photo: old.photo || '', at: Date.now() };
+    if (extra) { if (extra.name) ent.name = extra.name; if (extra.photo !== undefined) ent.photo = extra.photo; }
+    rest.unshift(ent); acctsSave(rest);
+  }
+  function forget(uid) { acctsSave(accts().filter(function (x) { return x.uid !== uid; })); }
   var ready = firstUser.then(function (u) {
     me = u ? u.uid : null;
+    try { if (u) rememberUser(u); } catch (e) {}
     try { if (me) localStorage.setItem('am-in', '1'); else localStorage.removeItem('am-in'); } catch (e) {}
     if (!me) document.documentElement.classList.remove('am-authwait');
     auth.onAuthStateChanged(function (x) {
       var nx = x ? x.uid : null; if (nx === me) return;
+      try { if (x) rememberUser(x); } catch (e) {}
       try { if (nx) localStorage.setItem('am-in', '1'); else localStorage.removeItem('am-in'); } catch (e) {}
       cover(nx ? 'in' : 'out');
       try { close(); } catch (e) {}
       setTimeout(function () {
         // Logging out lands on Home; signing in stays on the page the person was on.
-        if (!nx) try { history.replaceState(null, '', location.pathname + '#listen'); } catch (e) {}
+        if (!nx) { try { history.replaceState(null, '', location.pathname + '#listen'); } catch (e) {} try { if (accts().length) sessionStorage.setItem('am-reopen', '1'); } catch (e) {} }
         location.reload();
       }, 240);
     });
@@ -372,9 +388,19 @@
     '#amS .sw{margin:14px 0 0;text-align:center;font-size:14px;color:#6b6b6b}#amS .sw .lnk{font-size:14px;padding:0 0 0 4px}' +
     '#amS .fine{font-size:11.5px;color:#9a9a9a;margin:14px 0 0;line-height:1.45;text-align:center}#amS .fine a{color:#6b6b6b}' +
     '#amS .x{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;border:0;background:#f1f1f1;color:#555;font-size:18px;line-height:32px;cursor:pointer}' +
-    '#amS .sh{position:relative}\n#amS .sh{overflow:hidden;--shbg:#fff}\n#amS .am-art{display:block!important;float:none!important;flex:none!important;width:auto!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;margin:-14px -22px 18px;height:150px;background:url(/img/vinyl-banner.jpg?v=2) 42% 22%/cover no-repeat #1a1816;position:relative}\n#amS .am-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,0) 40%,var(--shbg) 100%)}\n#amS .am-art+.gr{position:absolute;top:8px;left:50%;margin-left:-19px;background:rgba(255,255,255,.7);z-index:2}\n#amS .x{z-index:3;background:rgba(20,18,16,.55)!important;color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}\n@media (min-width:600px){#amS .am-art{height:180px}#amS .am-art+.gr{display:none}}@media (max-height:640px){#amS .am-art{height:96px}}#amS [data-p]{display:none}#amS[data-step="home"] [data-p="home"],#amS[data-step="email"] [data-p="email"],#amS[data-step="phone"] [data-p="phone"],#amS[data-step="code"] [data-p="code"]{display:block}' +
+    '#amS .sh{position:relative}\n#amS .sh{overflow:hidden;--shbg:#fff}\n#amS .am-art{display:block!important;float:none!important;flex:none!important;width:auto!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;margin:-14px -22px 18px;height:150px;background:url(/img/vinyl-banner.jpg?v=2) 42% 22%/cover no-repeat #1a1816;position:relative}\n#amS .am-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,0) 40%,var(--shbg) 100%)}\n#amS .am-art+.gr{position:absolute;top:8px;left:50%;margin-left:-19px;background:rgba(255,255,255,.7);z-index:2}\n#amS .x{z-index:3;background:rgba(20,18,16,.55)!important;color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}\n@media (min-width:600px){#amS .am-art{height:180px}#amS .am-art+.gr{display:none}}@media (max-height:640px){#amS .am-art{height:96px}}#amS [data-p]{display:none}#amS[data-step="saved"] [data-p="saved"],#amS[data-step="home"] [data-p="home"],#amS[data-step="email"] [data-p="email"],#amS[data-step="phone"] [data-p="phone"],#amS[data-step="code"] [data-p="code"]{display:block}' +
     'button.am-sign.am-sign2{background:transparent!important;color:#111!important;box-shadow:inset 0 0 0 1.5px #111!important;margin-left:10px!important}html.noir button.am-sign.am-sign2{color:#f1eee9!important;box-shadow:inset 0 0 0 1.5px #f1eee9!important}' +
     'button.am-sign{display:inline-flex!important;align-items:center;justify-content:center;margin-top:16px!important;height:44px!important;min-height:0!important;padding:0 26px!important;border-radius:22px!important;border:0!important;background:#111!important;color:#fff!important;font:600 15px Inter,sans-serif!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important}';
+  css += '#amS .acc-list{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}' +
+    '#amS .acc{display:flex;align-items:center;gap:6px;border:1px solid #e6e6e6;border-radius:16px;padding:4px 4px 4px 0;background:#fff}' +
+    '#amS .acc-go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:10px 6px 10px 12px;text-align:left;cursor:pointer;color:#111;font:inherit;-webkit-tap-highlight-color:transparent}' +
+    '#amS .acc-go:active{opacity:.7}' +
+    '#amS .acc-av{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:#111;color:#fff;font:700 19px Inter,sans-serif}' +
+    '#amS .acc-av img{width:100%;height:100%;object-fit:cover}' +
+    '#amS .acc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#amS .acc-t b{font:700 16px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#amS .acc-t span{font-size:13px;color:#7a7a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#amS .acc-c{flex:none;height:36px;padding:0 16px;border-radius:18px;background:#111;color:#fff;font:600 14px Inter,sans-serif;display:grid;place-items:center}' +
+    '#amS .acc-x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#9a9a9a;font-size:20px;cursor:pointer}' +
+    'html.noir #amS .acc{background:#1b1a18;border-color:#2c2a27}html.noir #amS .acc-go{color:#f1eee9}html.noir #amS .acc-c{background:#f1eee9;color:#111}';
   var G = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   var F = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
   var P = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
@@ -408,12 +434,14 @@
     if (/popup-blocked|operation-not-supported|web-storage/.test(c)) return 'redirect';
     return 'Something went wrong (' + (c.replace('auth/', '') || 'unknown') + '). Try again or use another way to sign in.';
   }
+  var hintEmail = '';
   function provider(p) {
     if (NATIVE && FA && (p === 'google' || p === 'apple')) return nativeSignIn(p);
     note('');
     var pr = p === 'google' ? new firebase.auth.GoogleAuthProvider() : new firebase.auth.FacebookAuthProvider();
     if (p === 'facebook') pr.addScope('email');
-    if (p === 'google') pr.setCustomParameters({ prompt: 'select_account' });
+    if (p === 'google') pr.setCustomParameters(hintEmail ? { prompt: 'select_account', login_hint: hintEmail } : { prompt: 'select_account' });
+    hintEmail = '';
     if (inApp) return auth.signInWithRedirect(pr).catch(function (e) { note(niceErr(e)); });
     auth.signInWithPopup(pr).catch(function (e) {
       var m = niceErr(e);
@@ -428,6 +456,7 @@
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Sign in');
     el.innerHTML = '<div class="sh"><div class="am-art" aria-hidden="true"></div><div class="gr"></div><button class="x" aria-label="Close" data-a="close">×</button>' +
       '<h2 id="amTtl">Log in to Anyuak Music</h2><p class="why" id="amWhy">Save songs, follow artists, make playlists and upload your music.</p>' +
+      '<div data-p="saved"><div class="acc-list" id="amAcc"></div><div class="note"></div><button class="pv" data-a="other">Use another account</button><p class="sw">Don\u2019t have an account? <button class="lnk" data-a="toSignup">Sign up free</button></p></div>' +
       '<div data-p="home">' +
         (NATIVE ? '<button class="pv ap" data-a="apple">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>' + 'Continue with Apple</button>' : '') +
         (WRAP ? '' : '<button class="pv" data-a="google">' + G + 'Continue with Google</button>') +
@@ -436,6 +465,7 @@
         '<button class="pv dk" data-a="email">' + E + 'Continue with email</button>' +
         '<div class="note"></div>' +
         '<p class="sw" id="amSw"></p>' +
+        '<div class="row" id="amBackSaved" hidden><button class="lnk" data-a="saved">Back to saved accounts</button></div>' +
       '</div>' +
       '<div data-p="email">' +
         '<input id="amEm" type="email" autocomplete="email" inputmode="email" placeholder="Email">' +
@@ -470,8 +500,12 @@
       else if (a === 'email') step('email');
       else if (a === 'phone') step('phone');
       else if (a === 'back') step('home');
+      else if (a === 'other') { step('home'); setMode('login'); var bs = $('#amBackSaved'); if (bs) bs.hidden = !accts().length; }
+      else if (a === 'saved') { showSaved(); }
+      else if (a === 'forget') { forget(b.dataset.u); if (accts().length) renderSaved(); else { step('home'); setMode('login'); } }
+      else if (a === 'acct') continueAs(b.dataset.u);
       else if (a === 'emailMode') { setMode(emailNew ? 'login' : 'signup'); note(''); }
-      else if (a === 'toSignup') setMode('signup');
+      else if (a === 'toSignup') { if (el.dataset.step === 'saved') step('home'); setMode('signup'); }
       else if (a === 'toLogin') setMode('login');
       else if (a === 'emailGo') emailGo();
       else if (a === 'reset') {
@@ -535,6 +569,32 @@
     busy('#amCdGo', true, 'Verifying…');
     conf.confirm(c).catch(function (e) { busy('#amCdGo', false, 'Verify'); note(niceErr(e)); });
   }
+  function maskE(e) { var m = String(e || '').split('@'); if (m.length < 2) return e || ''; return m[0].slice(0, 2) + '\u2022\u2022\u2022@' + m[1]; }
+  function maskP(p) { p = String(p || ''); return p ? '\u2022\u2022\u2022 ' + p.slice(-4) : ''; }
+  var VIA = { google: 'Google', apple: 'Apple', facebook: 'Facebook', phone: 'phone', email: 'email' };
+  function escH(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function renderSaved() {
+    var list = accts();
+    $('#amAcc').innerHTML = list.map(function (a) {
+      var nm = a.name || (a.method === 'phone' ? maskP(a.phone) : a.email) || 'Your account';
+      var hint = a.method === 'phone' ? maskP(a.phone) : maskE(a.email);
+      var avi = a.photo ? '<img src="' + escH(a.photo) + '" alt="">' : escH((nm.trim()[0] || '?').toUpperCase());
+      return '<div class="acc"><button type="button" class="acc-go" data-a="acct" data-u="' + escH(a.uid) + '"><span class="acc-av">' + avi + '</span><span class="acc-t"><b>' + escH(nm) + '</b><span>' + escH((hint ? hint + ' \u00b7 ' : '') + 'with ' + (VIA[a.method] || 'email')) + '</span></span><span class="acc-c">Continue</span></button><button type="button" class="acc-x" data-a="forget" data-u="' + escH(a.uid) + '" aria-label="Remove ' + escH(nm) + ' from this device">\u00d7</button></div>';
+    }).join('');
+  }
+  function showSaved() { renderSaved(); step('saved'); $('#amTtl').textContent = 'Welcome back'; $('#amWhy').textContent = whyTxt || 'Tap your account to log back in.'; }
+  function continueAs(uid) {
+    var a = accts().filter(function (x) { return x.uid === uid; })[0]; if (!a) return;
+    note('');
+    if (a.method === 'google') { hintEmail = a.email || ''; return provider('google'); }
+    if (a.method === 'apple' || a.method === 'facebook') return provider(a.method);
+    if (a.method === 'phone' && a.phone) {
+      step('phone'); var cc = '', num = a.phone;
+      CC.forEach(function (c, i) { if (!cc && a.phone.indexOf('+' + c[1]) === 0) { cc = c[1]; try { $('#amCc').selectedIndex = i; } catch (e) {} num = a.phone.slice(c[1].length + 1); } });
+      $('#amPh').value = cc ? num : a.phone; return phoneGo();
+    }
+    setMode('login'); step('email'); $('#amEm').value = a.email || ''; setTimeout(function () { try { $('#amPw').focus(); } catch (e) {} }, 80);
+  }
   var whyTxt = '';
   // Two clear doors, like the big apps: "Sign up free" for new people, "Log in" for people who already have an account.
   // Google, Facebook and phone work for both: a new person simply gets a new account.
@@ -555,12 +615,14 @@
     try { $('#amCc').selectedIndex = guessCc(); } catch (e) {}
     whyTxt = why ? why.replace(/\.$/, '') + '.' : '';
     setMode(mode === 'signup' ? 'signup' : 'login');
-    el.hidden = false; step('home');
+    el.hidden = false; step('home'); try { var bs = $('#amBackSaved'); if (bs) bs.hidden = !accts().length; } catch (e) {}
+    if (mode !== 'signup' && accts().length) showSaved();
     var on = function () { el.classList.add('on'); };
     requestAnimationFrame(on); setTimeout(on, 60);
   }
   function close() { if (!el) return; el.classList.remove('on'); setTimeout(function () { el.hidden = true; }, 220); }
   window.AMSignIn = open; window.AMSignUp = function (why) { open(why, 'signup'); };
+  try { if (sessionStorage.getItem('am-reopen')) { sessionStorage.removeItem('am-reopen'); ready.then(function () { if (!me) setTimeout(function () { open(); }, 650); }); } } catch (e) {}
   window.AMAuth = {
     signOut: function () { return auth.signOut(); },
     deleteUser: function () {
@@ -580,6 +642,8 @@
           .catch(function () { return auth.signOut().then(function () { return false; }); });
       });
     },
+    remember: function (info) { try { rememberUser(auth.currentUser, info); } catch (e) {} },
+    accounts: accts,
     native: NATIVE,
     current: function () { return auth.currentUser; }
   };
