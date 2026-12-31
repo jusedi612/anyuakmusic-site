@@ -1049,3 +1049,21 @@ html body .phead .pacts{grid-column:1/-1!important;justify-self:stretch!importan
 /* section headings on profiles sit on the left, full width */
 html body #prof .pm-bar,html body #mySettings .pm-bar,html body #meView .pm-bar{align-self:stretch!important;width:100%!important;text-align:left!important;justify-content:space-between!important;box-sizing:border-box}
 html body #prof .pm-bar .pm-h,html body #mySettings .pm-bar .pm-h{text-align:left!important}
+/* follow buttons everywhere: one size, one shape, clear states */
+html body .fbtn:not(.pfollow){min-width:108px!important;height:34px!important;min-height:34px!important;padding:0 16px!important;border-radius:10px!important;border:0!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;letter-spacing:-.005em!important;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;background:#111!important;color:#fff!important;transition:transform .12s ease,background .15s ease}
+html body .fbtn:not(.pfollow).on{background:rgba(0,0,0,.065)!important;color:#111!important}
+html body .fbtn:not(.pfollow).back{background:#0a84ff!important;color:#fff!important}
+html body .fbtn:not(.pfollow):active{transform:scale(.96)}
+html.noir body .fbtn:not(.pfollow){background:#f2eee8!important;color:#111!important}
+html.noir body .fbtn:not(.pfollow).on{background:rgba(255,255,255,.1)!important;color:#f2eee8!important}
+html.noir body .fbtn:not(.pfollow).back{background:#0a84ff!important;color:#fff!important}
+html body .msg-ic{width:34px!important;height:34px!important;border-radius:10px!important;background:rgba(0,0,0,.065)!important}
+html body .msg-ic svg{width:17px!important;height:17px!important}
+html.noir body .msg-ic{background:rgba(255,255,255,.1)!important}
+/* profile header: lighter frosted menu button */
+html body .phead:has(.pban)>.menuic,html body .phead:has(.pban)>.pback{width:36px!important;height:36px!important;background:rgba(0,0,0,.32)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+html body .phead:has(.pban)>.menuic svg{width:19px!important;height:19px!important}
+html body .phead:has(.pban)>.menuic svg path{stroke-width:1.8!important}
+/* activity heart */
+html body .act-bell svg{width:23px!important;height:23px!important}
+html body .act-bell{min-height:0!important;height:38px!important}

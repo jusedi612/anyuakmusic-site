@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798732163">
+<meta name="am-build" content="1798733577">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=f697bdd3"><link rel="preload" as="style" href="/am-type.css?v=5a7621c6">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=f697bdd3"><link rel="preload" as="style" href="/am-type.css?v=6c4adfdc">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -467,7 +467,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
   </section>
 
   <section data-view="listen">
-    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
+    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
     <div class="utabs" id="lsSeg" hidden><button type="button" data-c="radio" aria-pressed="true">Radio</button><button type="button" data-c="lib" aria-pressed="false">Library</button></div>
     <div id="lsRadio" hidden>
       <div id="stView" hidden>
@@ -2663,7 +2663,7 @@ function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const
     if(x.k==='f')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} started following you. ${when(x.at)}</div><div class="ac-b">${folBtn(x.who)}</div></div>`;
     return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}: <span class="ac-q">${esc(String(x.text||dmLbl(x)).slice(0,80))}</span> ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
   el.querySelector('.ac-list').innerHTML=(req.length?`<div class="ac-h">Follow requests</div>`+req.map(row).join(''):'')+(rest.length?`<div class="ac-h">${req.length?'Activity':'Recent'}</div>`+rest.map(row).join(''):'')
-    ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b>Activity on your account</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
+    ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><b>Activity on your account</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
 function actOpen(){if(!need())return;let el=$('amAct');if(!el){el=document.createElement('div');el.id='amAct';el.className='acts1 am-ppl am-act';el.innerHTML=`<button class="as-bg" data-actx="1" aria-label="Close"></button><div class="as-card" role="dialog" aria-label="Activity"><div class="as-h"><b>Activity</b></div><div class="as-list ac-list"></div></div>`;document.body.appendChild(el)}
   el.dataset.seen=String(actSeen());el.hidden=false;actRender();requestAnimationFrame(()=>el.classList.add('on'));lsSet('am-act-seen',String(Date.now()));setTimeout(actDot,50)}
 function actClose(){const el=$('amAct');if(!el||el.hidden)return;el.classList.remove('on');setTimeout(()=>{el.hidden=true},240)}
@@ -4780,6 +4780,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=5a7621c6">
+<link rel="stylesheet" href="/am-type.css?v=6c4adfdc">
 </body>
 </html>
