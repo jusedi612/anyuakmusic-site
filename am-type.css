@@ -1022,3 +1022,30 @@ html.noir #dmAtt label:active,html.noir #dmAtt .dm-att-b:active{background:rgba(
 html body .phead .pban.soft{background:#d9d5cf;overflow:hidden}
 html body .phead .pban.soft::before{inset:-80px!important;filter:blur(64px) saturate(1.5) brightness(1.04)!important;transform:scale(1.8)!important;opacity:.9}
 html.noir body .phead .pban.soft{background:#1c1a18}
+/* profile actions: one calm row, equal heights, no heavy outlines */
+html body #prof .pacts,html body .phead .pacts{display:flex!important;align-items:center;gap:8px!important;margin-left:0!important;width:100%}
+html body .pacts .fbtn.pfollow,html body .pacts .fbtn.pmsg{flex:1 1 0;min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0 14px!important;border-radius:12px!important;font-size:14.5px!important;font-weight:600!important;letter-spacing:-.005em!important;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}
+html body .pacts .fbtn.pfollow:not(.back):not(.on):not(.req){background:#111!important;border-color:#111!important;color:#fff!important}
+html body .pacts .fbtn.pfollow.back{background:#0a84ff!important;border:0!important;color:#fff!important}
+html body .pacts .fbtn.pmsg{background:rgba(0,0,0,.06)!important;border:0!important;box-shadow:none!important;color:#111!important}
+html body .pacts .pshare{width:40px!important;height:40px!important;flex:none;border:0!important;border-radius:12px!important;background:rgba(0,0,0,.06)!important;color:#111!important}
+html body .pacts .pshare svg{width:19px!important;height:19px!important}
+html body .pacts button:active{transform:scale(.97)}
+html body .pacts .fbtn:focus,html body .pacts .fbtn:focus-visible,html body .pacts .pshare:focus{outline:none}
+html.noir body .pacts .fbtn.pmsg,html.noir body .pacts .pshare{background:rgba(255,255,255,.09)!important;color:#f2eee8!important;border:0!important}
+html.noir body .pacts .fbtn.pfollow:not(.back):not(.on):not(.req){background:#f2eee8!important;border-color:#f2eee8!important;color:#111!important}
+/* find people: soft round message button */
+.msg-ic{width:38px!important;height:38px!important;border-radius:50%!important;border:0!important;background:rgba(0,0,0,.055)!important;margin-inline-start:8px}
+.msg-ic svg{width:18px!important;height:18px!important;margin:1px 1px 0 0}
+.msg-ic:active{transform:scale(.92)}
+html.noir .msg-ic{background:rgba(255,255,255,.08)!important}
+/* activity heart: lighter, aligned with the avatar */
+.bar-r{gap:6px}
+.act-bell{width:38px!important;height:38px!important}
+.act-bell svg{width:24px!important;height:24px!important}
+html body .pacts .fbtn.pfollow.on{background:rgba(0,0,0,.06)!important;border:0!important;color:#111!important}
+html.noir body .pacts .fbtn.pfollow.on{background:rgba(255,255,255,.09)!important;color:#f2eee8!important}
+html body .phead .pacts{grid-column:1/-1!important;justify-self:stretch!important;width:100%!important;max-width:460px}
+/* section headings on profiles sit on the left, full width */
+html body #prof .pm-bar,html body #mySettings .pm-bar,html body #meView .pm-bar{align-self:stretch!important;width:100%!important;text-align:left!important;justify-content:space-between!important;box-sizing:border-box}
+html body #prof .pm-bar .pm-h,html body #mySettings .pm-bar .pm-h{text-align:left!important}

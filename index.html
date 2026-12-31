@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798682982">
+<meta name="am-build" content="1798732163">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=f697bdd3"><link rel="preload" as="style" href="/am-type.css?v=f170e8c9">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=f697bdd3"><link rel="preload" as="style" href="/am-type.css?v=5a7621c6">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -467,7 +467,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
   </section>
 
   <section data-view="listen">
-    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
+    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
     <div class="utabs" id="lsSeg" hidden><button type="button" data-c="radio" aria-pressed="true">Radio</button><button type="button" data-c="lib" aria-pressed="false">Library</button></div>
     <div id="lsRadio" hidden>
       <div id="stView" hidden>
@@ -2638,7 +2638,7 @@ function renderChat(){const inc=incoming();$('reqN').innerHTML=inc.length?`<span
   renderFind();badge()}
 function renderFind(){const q=$('findIn').value.trim().toLowerCase();
   const list=Object.entries(profs).filter(([id,p])=>id!==me&&p&&p.name&&(!q||(p.name+' '+(p.town||'')).toLowerCase().includes(q))).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-  $('findList').innerHTML=list.length?list.slice(0,100).map(([id,p])=>personRow(id,p.town||'',folBtn(id)+(canDM(id)?`<button class="msg-ic" data-dmto="${esc(id)}" aria-label="Message ${esc(nm(id))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L4 20z"/></svg></button>`:''))).join(''):`<div class="empty">${q?'No members match.':'No other members have made a profile yet.'}</div>`}
+  $('findList').innerHTML=list.length?list.slice(0,100).map(([id,p])=>personRow(id,p.town||'',folBtn(id)+(canDM(id)?`<button class="msg-ic" data-dmto="${esc(id)}" aria-label="Message ${esc(nm(id))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.6 17-3.9-6.5-6.5-3.9z"/></svg></button>`:''))).join(''):`<div class="empty">${q?'No members match.':'No other members have made a profile yet.'}</div>`}
 $('findIn').oninput=renderFind;
 function badge(){setTimeout(navDot,0);const seen=+(lsGet('aciel-seen')||0),fr=new Set(myFriends());
   const n=incoming().length+(dms.some(m=>m.to===me&&m.at>seen&&!blocked.has(m.by))?1:0);
@@ -4780,6 +4780,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=f170e8c9">
+<link rel="stylesheet" href="/am-type.css?v=5a7621c6">
 </body>
 </html>
