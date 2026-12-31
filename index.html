@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798681242">
+<meta name="am-build" content="1798681848">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=f697bdd3"><link rel="preload" as="style" href="/am-type.css?v=cb8a1042">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=f697bdd3"><link rel="preload" as="style" href="/am-type.css?v=64faeca8">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -319,7 +319,9 @@ p.body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
       <div class="dmhead"><button class="ghost" id="dmBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="dmAv"></div><button class="nm" id="dmWho"></button></div>
       <div class="msgs" id="dmMsgs"></div>
       <div class="dm-req" id="dmReq" hidden></div>
-      <form class="send dm-send" id="dmForm"><label class="dm-pic" for="dmFile" aria-label="Send a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-4.5-7.5 8"/></svg></label><input type="file" id="dmFile" accept="image/*" hidden><div class="dm-box"><input id="dmIn" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="dm-go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></form>
+      <div class="dm-rec" id="dmRec" hidden><button type="button" class="rec-x" data-rec="cancel" aria-label="Delete recording"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l1 12h9l1-12M9.5 7V4.5h5V7"/></svg></button><i class="rec-dot"></i><span class="rec-t" id="dmRecT">0:00</span><span class="rec-w" id="dmRecW"></span><button type="button" class="rec-go" data-rec="send" aria-label="Send voice message"><svg viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="dm-att" id="dmAtt" hidden><label for="dmFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-4.5-7.5 8"/></svg>Photo or video</label><label for="dmAudF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Audio file</label><button type="button" class="dm-att-b" data-dmsongs="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/></svg>Song from Anyuak Music</button></div>
+      <form class="send dm-send" id="dmForm"><button type="button" class="dm-pic" id="dmPlus" aria-label="Send a photo, video or audio"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input type="file" id="dmFile" accept="image/*,video/*" multiple hidden><input type="file" id="dmAudF" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden><div class="dm-box"><input id="dmIn" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="dm-go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button type="button" class="dm-mic" id="dmMic" aria-label="Record a voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></button></form>
     </div>
   </section>
 
@@ -2509,25 +2511,104 @@ function isTyping(o){const st=dmst[o];return !!(st&&st.typing&&Date.now()-st.typ
 let amBeatT=0;function amBeat(){if(!db||!me||document.hidden)return;if(actOff(me)){if(!amBeat.off){amBeat.off=1;db.doc('seen/'+me).set({by:me,at:0}).catch(()=>{})}return}amBeat.off=0;db.doc('seen/'+me).set({by:me,at:Date.now()}).catch(()=>{})}
 setInterval(amBeat,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)amBeat()});
 setInterval(()=>{try{if(view()==='chat'&&openDm){const ty=$('dmTyping');if(ty)ty.hidden=!isTyping(openDm)}}catch(e){}},2500);
+function dmIntro(o){const p=profs[o]||{},n=nm(o),fol=followersOf(n),songs=music.filter(m=>m.by===o&&m.asset).length;
+  const rel=iFollowP(o)&&followsMeP(o)?'You follow each other':followsMeP(o)?'Follows you':iFollowP(o)?'You follow '+esc(n.split(' ')[0]):'You don’t follow each other';
+  const meta=[p.un?'@'+esc(p.un):'',p.role==='artist'||songs?'Artist':'',p.town?esc(p.town):''].filter(Boolean).join(' · ');
+  const stats=[fol+' follower'+(fol===1?'':'s'),songs?songs+' song'+(songs===1?'':'s'):''].filter(Boolean).join(' · ');
+  return `<div class="dm-hello">${av(o).replace('<button','<span').replace('</button>','</span>')}<b>${esc(n)}${pbadge(o)}</b>${meta?`<span>${meta}</span>`:''}<span>${stats}</span><span class="dm-rel">${rel}</span>${p.bio?`<p class="dm-bio">${esc(String(p.bio).slice(0,140))}</p>`:''}<button type="button" class="dm-hello-b" data-person="${esc(o)}">View profile</button></div>`}
 function dmDay(t){const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);const same=(a,b)=>a.toDateString()===b.toDateString();
   const day=same(d,n)?'Today':same(d,y)?'Yesterday':(Date.now()-t<6*864e5?d.toLocaleDateString([],{weekday:'long'}):d.toLocaleDateString([],{month:'short',day:'numeric',...(d.getFullYear()!==n.getFullYear()?{year:'numeric'}:{})}));return day+' '+hm(t)}
 const dmImg=m=>m.localImg||(m.img?BLOB(m.img):'');
 function dmBubbles(list){let h='';list.forEach((m,i)=>{const p=list[i-1],n=list[i+1],mine=m.by===me;
   if(!p||m.at-p.at>15*60000)h+=`<div class="dm-day">${esc(dmDay(m.at))}</div>`;
   const gp=p&&p.by===m.by&&m.at-p.at<5*60000&&!(m.at-p.at>15*60000),gn=n&&n.by===m.by&&n.at-m.at<5*60000;
-  const pos=gp&&gn?'mid':gp?'last':gn?'first':'solo',img=dmImg(m);
-  const body=(img?`<button type="button" class="dm-img" data-dmimg="${esc(img)}"><img src="${esc(img)}" alt="Photo" loading="lazy" decoding="async"></button>`:'')+(m.text?`<span class="tx">${esc(m.text)}</span>`:'');
-  h+=`<div class="dm-row ${mine?'me':'them'} ${pos}${m.pending?' pend':''}">${mine?'':`<span class="dm-ava">${pos==='last'||pos==='solo'?av(m.by,'s').replace('<button','<span').replace('</button>','</span>'):''}</span>`}<div class="b${img?' has-img':''}${img&&!m.text?' img-only':''}" title="${esc(hm(m.at))}">${body}</div></div>`});return h}
+  const pos=gp&&gn?'mid':gp?'last':gn?'first':'solo',img=dmImg(m),vid=m.local_vid||(m.vid?BLOB(m.vid):''),aud=m.local_aud||(m.aud?BLOB(m.aud):'');
+  const prog=m.pending?`<span class="dm-prog"><i style="width:${Math.round((m.prog||0)*100)}%"></i></span>`:'';
+  const wf=String(m.wf||dmWave(m.aud||m.fname||m.id,32)).split('').map(c=>`<i style="height:${4+(+c)*2.4}px"></i>`).join('');
+  const body=(img?`<button type="button" class="dm-img" data-dmimg="${esc(img)}"><img src="${esc(img)}" alt="Photo" loading="lazy" decoding="async"></button>`:'')
+    +(vid?`<div class="dm-vid"><video src="${esc(vid)}#t=0.1" preload="metadata" playsinline controls></video></div>`:'')
+    +(aud?`<div class="dm-aud${m.voice?' da-voice':''}" data-src="${esc(aud)}" data-dur="${esc(m.dur||'')}"><button type="button" class="da-pp" aria-label="Play"><svg class="da-ip" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="da-iz" viewBox="0 0 24 24"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg></button><span class="da-w">${wf}</span><span class="da-t">${m.dur?dmFmt(m.dur):''}</span></div>${!m.voice&&m.fname?`<span class="da-f">${esc(m.fname)}</span>`:''}`:'')
+    +(m.song?dmSongCard(m.song):'')+prog+(m.text?`<span class="tx">${esc(m.text)}</span>`:'');
+  h+=`<div class="dm-row ${mine?'me':'them'} ${pos}${m.pending?' pend':''}"${m.pending?` data-tmp="${esc(m.id)}"`:''}>${mine?'':`<span class="dm-ava">${pos==='last'||pos==='solo'?av(m.by,'s').replace('<button','<span').replace('</button>','</span>'):''}</span>`}<div class="b${img||vid?' has-img':''}${(img||vid)&&!m.text?' img-only':''}${aud?' has-aud':''}${m.song?' has-song':''}" title="${esc(hm(m.at))}">${body}</div></div>`});return h}
 async function dmShrink(f){try{const b=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(b.width,b.height)),W=Math.round(b.width*k),H=Math.round(b.height*k);const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(b,0,0,W,H);try{b.close()}catch(e){}return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.84))}catch(e){return f}}
-async function dmSendPhoto(f){if(!need()||!openDm||!f)return;if(!/^image\//.test(f.type||'')){msg('Choose a photo.');return}if(f.size>25e6){msg('That photo is too large.');return}
+const dmLbl=d=>d.img?'Sent a photo':d.vid?'Sent a video':d.aud?(d.voice?'Voice message':'Sent an audio'):d.song?'Shared a song':'';
+function dmSongCard(id){const m=music.find(x=>x.id===id);if(!m)return `<div class="dm-song gone"><span class="ds-t"><b>Song unavailable</b><span>It may have been removed.</span></span></div>`;
+  return `<div class="dm-song"><span class="ds-c">${cover(m)}</span><span class="ds-t"><b>${esc(m.title||'Untitled')}</b><span>${esc(m.artist||'')}</span></span><button type="button" class="ds-p" data-dmsong="${esc(id)}" aria-label="Play ${esc(m.title||'')}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>`}
+function dmSongPick(){let el=$('dmSongs');if(!el){el=document.createElement('div');el.id='dmSongs';el.className='acts1 am-ppl am-act';el.innerHTML=`<button class="as-bg" data-dsx="1" aria-label="Close"></button><div class="as-card" role="dialog" aria-label="Send a song"><div class="as-h"><b>Send a song</b></div><input class="ds-q" id="dmSongQ" placeholder="Search songs or artists" autocomplete="off"><div class="as-list ds-list"></div></div>`;document.body.appendChild(el);
+    el.querySelector('#dmSongQ').oninput=()=>dmSongList();el.addEventListener('click',e=>{const x=e.target.closest('[data-dsx],[data-dssend]');if(!x)return;if(x.dataset.dssend){dmSendSong(x.dataset.dssend)}el.classList.remove('on');setTimeout(()=>{el.hidden=true},240)})}
+  el.querySelector('#dmSongQ').value='';dmSongList();el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'))}
+function dmSongList(){const el=$('dmSongs');if(!el)return;const q=el.querySelector('#dmSongQ').value.trim().toLowerCase();
+  const L=music.filter(m=>m.asset&&(!q||((m.title||'')+' '+(m.artist||'')).toLowerCase().includes(q))).sort((a,b)=>(b.plays||0)-(a.plays||0)||b.at-a.at).slice(0,60);
+  el.querySelector('.ds-list').innerHTML=L.length?L.map(m=>`<button type="button" class="ds-row" data-dssend="${esc(m.id)}"><span class="ds-c">${cover(m)}</span><span class="ds-t"><b>${esc(m.title||'Untitled')}</b><span>${esc(m.artist||'')}</span></span><span class="ds-s">Send</span></button>`).join(''):'<div class="ac-empty"><span>No songs match.</span></div>'}
+async function dmSendSong(id){if(!need()||!openDm)return;const to=openDm;const tmp={id:'tmp'+Date.now(),by:me,to,pair:pairKey(me,to),text:'',song:id,at:Date.now(),pending:1};dms=[...dms,tmp];$('dmMsgs').dataset.init='';renderChat();
+  try{await put('msgs/'+newId(),{text:'',song:id,to,pair:pairKey(me,to)});dms=dms.filter(x=>x!==tmp);renderChat()}catch(e){dms=dms.filter(x=>x!==tmp);renderChat();msg('Not sent. Try again.')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dmsongs],[data-dmsong]');if(!b)return;e.preventDefault();const at=$('dmAtt');if(at)at.hidden=true;
+  if(b.dataset.dmsongs)return dmSongPick();const m=music.find(x=>x.id===b.dataset.dmsong);if(!m)return;try{dmPlayer.pause()}catch(x){}queue=music.filter(x=>x.asset&&catOf(x)===catOf(m)).sort((a,c)=>c.at-a.at);qi=queue.findIndex(x=>x.id===m.id);if(qi<0){queue=[m];qi=0}playLib()});
+const dmFmt=t=>{t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function dmWave(seed,n){let h=0;String(seed||'x').split('').forEach(c=>{h=(h*31+c.charCodeAt(0))|0});const o=[];for(let i=0;i<n;i++){h=(h*1103515245+12345)|0;o.push(2+Math.abs(h>>16)%8)}return o.join('')}
+function dmKind(f){const t=f.type||'',n=(f.name||'').toLowerCase();if(/^image\//.test(t))return 'img';if(/^video\//.test(t)||/\.(mov|mp4|m4v|webm)$/.test(n))return 'vid';if(/^audio\//.test(t)||/\.(mp3|m4a|aac|wav|ogg|opus|flac)$/.test(n))return 'aud';return ''}
+async function dmSendFile(f,kind,extra){if(!need()||!openDm||!f)return;kind=kind||dmKind(f);if(!kind){msg('You can send photos, videos and audio.');return}
+  const lim={img:25e6,vid:150*1048576,aud:60*1048576}[kind==='voice'?'aud':kind];if(f.size>lim){msg(kind==='vid'?'Videos can be up to 150 MB.':kind==='img'?'That photo is too large.':'Audio files can be up to 60 MB.');return}
   if(!canDM(openDm)&&!dms.some(d=>d.pair===pairKey(me,openDm))){msg(nm(openDm)+' isn’t taking messages.');return}
-  if(!assets){msg('Still connecting. Try again in a moment.');return}const to=openDm,sm=await dmShrink(f),local=URL.createObjectURL(sm);
-  const tmp={id:'tmp'+Date.now(),by:me,to,pair:pairKey(me,to),text:'',localImg:local,at:Date.now(),pending:1};dms=[...dms,tmp];$('dmMsgs').dataset.init='';renderChat();
-  try{const up=await assets.upload(new File([sm],'photo.jpg',{type:'image/jpeg'}));await put('msgs/'+newId(),{text:'',img:up.id,to,pair:pairKey(me,to)});dms=dms.filter(x=>x!==tmp);renderChat()}
-  catch(err){dms=dms.filter(x=>x!==tmp);renderChat();msg('Photo not sent. Check your connection and try again.')}}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='dmFile'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f)dmSendPhoto(f)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dmimg]');if(!b)return;e.preventDefault();let lb=$('dmLight');if(!lb){lb=document.createElement('div');lb.id='dmLight';lb.innerHTML='<button type="button" class="dl-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><img alt="Photo">';document.body.appendChild(lb);lb.onclick=()=>{lb.classList.remove('on');setTimeout(()=>{lb.hidden=true},220)}}
-  lb.querySelector('img').src=b.dataset.dmimg;lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'))});
+  if(!assets){msg('Still connecting. Try again in a moment.');return}
+  const to=openDm,body=kind==='img'?await dmShrink(f):f,local=URL.createObjectURL(body),k=kind==='voice'?'aud':kind;
+  const tmp={id:'tmp'+Date.now(),by:me,to,pair:pairKey(me,to),text:'',at:Date.now(),pending:1,prog:0,...(extra||{})};tmp['local_'+k]=local;if(kind==='aud')tmp.fname=f.name||'Audio';
+  dms=[...dms,tmp];$('dmMsgs').dataset.init='';renderChat();
+  try{const name=kind==='img'?'photo.jpg':(f.name||'file');const up=await assets.upload(kind==='img'?new File([body],name,{type:'image/jpeg'}):body,{onProgress:pr=>{tmp.prog=pr;const e=document.querySelector('[data-tmp="'+tmp.id+'"] .dm-prog i');if(e)e.style.width=Math.round(pr*100)+'%'}});
+    const doc={text:'',to,pair:pairKey(me,to),...(extra||{})};doc[k]=up.id;if(kind==='aud')doc.fname=String(f.name||'Audio').slice(0,80);
+    await put('msgs/'+newId(),doc);dms=dms.filter(x=>x!==tmp);renderChat()}
+  catch(err){dms=dms.filter(x=>x!==tmp);renderChat();msg((kind==='vid'?'Video':kind==='img'?'Photo':'Audio')+' not sent. Check your connection and try again.')}}
+async function dmSendPhoto(f){return dmSendFile(f)}
+document.addEventListener('change',e=>{const t=e.target;if(!t||(t.id!=='dmFile'&&t.id!=='dmAudF'))return;const fs=[...(t.files||[])].slice(0,10);t.value='';const at=$('dmAtt');if(at)at.hidden=true;fs.forEach(f=>dmSendFile(f,t.id==='dmAudF'?'aud':''))});
+document.addEventListener('click',e=>{const p=e.target.closest('#dmPlus');const at=$('dmAtt');if(p){e.preventDefault();if(at)at.hidden=!at.hidden;return}if(at&&!at.hidden&&!e.target.closest('#dmAtt'))at.hidden=true});
+/* voice messages: tap the mic, talk, tap send */
+let dmRec=null,dmRecCh=[],dmRecT0=0,dmRecTm=0,dmRecSt=null,dmRecAn=null,dmRecPk=[];
+async function recStart(){if(!need()||!openDm)return;if(dmRec)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){msg('Voice messages aren’t supported on this device yet.');return}
+  try{dmRecSt=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){msg('Allow the microphone to record a voice message.');return}
+  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  try{dmRec=new MediaRecorder(dmRecSt,mt?{mimeType:mt}:undefined)}catch(e){dmRecSt.getTracks().forEach(t=>t.stop());msg('Could not start recording.');return}
+  dmRecCh=[];dmRecPk=[];dmRec.ondataavailable=ev=>{if(ev.data&&ev.data.size)dmRecCh.push(ev.data)};dmRec.start(250);dmRecT0=Date.now();
+  try{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC(),src=ac.createMediaStreamSource(dmRecSt),an=ac.createAnalyser();an.fftSize=512;src.connect(an);dmRecAn={ac,an,buf:new Uint8Array(an.fftSize)}}catch(e){dmRecAn=null}
+  $('dmRec').hidden=false;$('dmForm').classList.add('rec-on');$('dmRecW').innerHTML='';
+  dmRecTm=setInterval(()=>{const s=(Date.now()-dmRecT0)/1000;$('dmRecT').textContent=dmFmt(s);let lv=.15;if(dmRecAn){dmRecAn.an.getByteTimeDomainData(dmRecAn.buf);let m=0;for(const v of dmRecAn.buf)m=Math.max(m,Math.abs(v-128));lv=Math.min(1,m/64)}
+    dmRecPk.push(lv);const w=$('dmRecW');const b=document.createElement('i');b.style.height=Math.round(4+lv*22)+'px';w.appendChild(b);while(w.children.length>48)w.firstChild.remove();if(s>=300)recStop(true)},120)}
+function recStop(send){if(!dmRec)return;const r=dmRec,dur=(Date.now()-dmRecT0)/1000,pk=dmRecPk.slice();dmRec=null;clearInterval(dmRecTm);
+  r.onstop=()=>{try{dmRecSt.getTracks().forEach(t=>t.stop())}catch(e){}try{dmRecAn&&dmRecAn.ac.close()}catch(e){}dmRecAn=null;$('dmRec').hidden=true;$('dmForm').classList.remove('rec-on');
+    if(!send)return;if(dur<0.8){msg('Hold on a little longer to record.');return}
+    const type=(r.mimeType||'audio/mp4').split(';')[0],blob=new Blob(dmRecCh,{type});
+    const N=32,wf=[];for(let i=0;i<N;i++){const a=pk.slice(Math.floor(i*pk.length/N),Math.floor((i+1)*pk.length/N)||undefined);const m=a.length?Math.max(...a):.1;wf.push(Math.max(1,Math.min(9,Math.round(1+m*8))))}
+    dmSendFile(new File([blob],'voice.'+(/webm/.test(type)?'webm':'m4a'),{type}),'voice',{dur:Math.round(dur*10)/10,wf:wf.join(''),voice:1})};
+  try{r.stop()}catch(e){r.onstop()}}
+document.addEventListener('click',e=>{const b=e.target.closest('#dmMic,[data-rec]');if(!b)return;e.preventDefault();if(b.id==='dmMic')return recStart();recStop(b.dataset.rec==='send')});
+/* playing voice and audio messages */
+const dmPlayer=new Audio();dmPlayer.preload='none';let dmPlaying=null;
+function dmAudUI(){document.querySelectorAll('.dm-aud').forEach(el=>{const on=dmPlaying&&el.dataset.src===dmPlaying;el.classList.toggle('on',!!on&&!dmPlayer.paused);
+  const d=+el.dataset.dur||dmPlayer.duration||0;if(on){const p=d?dmPlayer.currentTime/d:0;el.style.setProperty('--p',Math.min(1,p));const t=el.querySelector('.da-t');if(t)t.textContent=dmFmt(dmPlayer.paused&&!dmPlayer.currentTime?d:dmPlayer.currentTime)}})}
+dmPlayer.addEventListener('timeupdate',dmAudUI);dmPlayer.addEventListener('pause',dmAudUI);dmPlayer.addEventListener('play',dmAudUI);dmPlayer.addEventListener('loadedmetadata',dmAudUI);
+dmPlayer.addEventListener('ended',()=>{const el=document.querySelector('.dm-aud[data-src="'+CSS.escape(dmPlaying||'')+'"]');if(el)el.style.setProperty('--p',0);dmPlaying=null;dmAudUI()});
+document.addEventListener('click',e=>{const pp=e.target.closest('.dm-aud .da-pp');if(!pp)return;e.preventDefault();const el=pp.closest('.dm-aud'),src=el.dataset.src;
+  document.querySelectorAll('audio,video').forEach(m=>{if(m!==dmPlayer&&!m.paused)try{m.pause()}catch(x){}});
+  if(dmPlaying===src&&!dmPlayer.paused){dmPlayer.pause();return}if(dmPlaying!==src){dmPlayer.src=src;dmPlaying=src}dmPlayer.play().catch(()=>msg('Could not play this audio.'))});
+/* full-screen photo viewer: pinch or double-tap to zoom, drag to look around, swipe down to close */
+function dmLightOpen(src){let lb=$('dmLight');if(!lb){lb=document.createElement('div');lb.id='dmLight';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Photo');
+    lb.innerHTML='<div class="dl-top"><button type="button" class="dl-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="dl-stage"><img alt="Photo" draggable="false"></div>';document.body.appendChild(lb);
+    const img=lb.querySelector('img'),stage=lb.querySelector('.dl-stage');let sc=1,tx=0,ty=0,pts=new Map(),start=null,lastTap=0,dragY=0;
+    const apply=(anim)=>{img.style.transition=anim?'transform .25s cubic-bezier(.2,.8,.2,1)':'none';img.style.transform=`translate(${tx}px,${ty+dragY}px) scale(${sc})`;{const a=sc>1?1:Math.max(.25,1-Math.abs(dragY)/400);lb.style.setProperty('--bgA',a);lb.style.background='rgba(0,0,0,'+a.toFixed(3)+')'}};
+    const clamp=()=>{const r=img.getBoundingClientRect(),W=innerWidth,H=innerHeight;const w=r.width,h=r.height;const mx=Math.max(0,(w-W)/2),my=Math.max(0,(h-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
+    lb.dmReset=()=>{sc=1;tx=0;ty=0;dragY=0;apply(false)};
+    const close=()=>{lb.classList.remove('on');setTimeout(()=>{lb.hidden=true;lb.dmReset()},220)};lb.querySelector('.dl-x').onclick=close;
+    stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===2){const [a,b]=[...pts.values()];start={d:Math.hypot(a.x-b.x,a.y-b.y),sc,tx,ty,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2}}else start={x:e.clientX,y:e.clientY,tx,ty,one:1}});
+    stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size>=2&&start.d){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);sc=Math.max(1,Math.min(5,start.sc*d/start.d));const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;tx=start.tx+(cx-start.cx);ty=start.ty+(cy-start.cy);apply(false)}
+      else if(start.one){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(sc>1){tx=start.tx+dx;ty=start.ty+dy;apply(false)}else{dragY=dy;apply(false)}}});
+    const up=e=>{pts.delete(e.pointerId);if(pts.size)return;if(sc<=1.02){sc=1;tx=0;ty=0;if(Math.abs(dragY)>110){close();return}dragY=0;apply(true)}else{clamp();apply(true)}
+      if(start&&start.one&&Math.abs(e.clientX-start.x)<8&&Math.abs(e.clientY-start.y)<8){const now=Date.now();if(now-lastTap<300){if(sc>1){sc=1;tx=0;ty=0}else{sc=2.5;const r=stage.getBoundingClientRect();tx=(r.width/2-e.clientX)*1.5;ty=(r.height/2-e.clientY)*1.5}clamp();apply(true);lastTap=0}else lastTap=now}start=null};
+    stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+    stage.addEventListener('wheel',e=>{e.preventDefault();sc=Math.max(1,Math.min(5,sc*(e.deltaY<0?1.15:1/1.15)));if(sc===1){tx=0;ty=0}clamp();apply(false)},{passive:false});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()})}
+  lb.dmReset&&lb.dmReset();lb.style.background='#000';lb.querySelector('img').src=src;lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dmimg]');if(!b)return;e.preventDefault();dmLightOpen(b.dataset.dmimg)});
 function convos(){const m=new Map();dms.forEach(d=>{const o=d.by===me?d.to:d.by;if(!o||blocked.has(o))return;const c=m.get(o);if(!c||d.at>c.at)m.set(o,d)});return [...m.entries()].filter(([o,d])=>!(amDmDel[o]&&d.at<=amDmDel[o])).sort((a,b)=>b[1].at-a[1].at)}
 function renderChat(){const inc=incoming();$('reqN').innerHTML=inc.length?`<span class="n">${inc.length}</span>`:'';
   $('chatMain').hidden=!!openDm;$('dmView').hidden=!openDm;if(!openDm)document.body.classList.remove('in-dm');
@@ -2535,12 +2616,12 @@ function renderChat(){const inc=incoming();$('reqN').innerHTML=inc.length?`<span
     const el=$('dmMsgs'),atEnd=el.scrollHeight-el.scrollTop-el.clientHeight<60,list=dms.filter(d=>d.pair===pairKey(me,openDm)).sort((a,b)=>a.at-b.at);
     const lastMine=[...list].reverse().find(m=>m.by===me),lastAll=list[list.length-1],st=dmst[openDm];
     const rcpt=lastMine&&lastAll===lastMine?`<div class="rcpt">${lastMine.pending?'Sending…':st&&st.read>=lastMine.at?'Seen':'Sent'}</div>`:'';
-    el.innerHTML=(list.length?dmBubbles(list.slice(-300))+rcpt:`<div class="dm-hello">${av(openDm).replace('<button','<span').replace('</button>','</span>')}<b>${esc(nm(openDm))}${pbadge(openDm)}</b><span>${esc((profs[openDm]&&profs[openDm].town)||'Anyuak Music')}</span><button type="button" class="dm-hello-b" data-person="${esc(openDm)}">View profile</button></div>`)+`<div class="dm-row them last" id="dmTyping"${isTyping(openDm)?'':' hidden'}><span class="dm-ava">${av(openDm,'s').replace('<button','<span').replace('</button>','</span>')}</span><div class="b typing"><i></i><i></i><i></i></div></div>`;
+    el.innerHTML=dmIntro(openDm)+(list.length?dmBubbles(list.slice(-300))+rcpt:'')+`<div class="dm-row them last" id="dmTyping"${isTyping(openDm)?'':' hidden'}><span class="dm-ava">${av(openDm,'s').replace('<button','<span').replace('</button>','</span>')}</span><div class="b typing"><i></i><i></i><i></i></div></div>`;
     if(atEnd||!el.dataset.init){el.scrollTop=el.scrollHeight;el.dataset.init=1}
     const rqb=$('dmReq');if(rqb){const r=isReq(openDm)&&list.some(m=>m.by===openDm);rqb.hidden=!r;if(r)rqb.innerHTML=`<p><b>${esc(nm(openDm))}</b> wants to send you a message. They won’t know you’ve seen it until you accept or reply.</p><div class="dm-req-b"><button type="button" data-dmrq="block">Block</button><button type="button" data-dmrq="del">Delete</button><button type="button" class="ok" data-dmrq="ok">Accept</button></div>`}}
   const cvAll=convos(),fr=[...new Set([...myFriends(),...Object.keys(profs).filter(k=>k!==me&&mutualP(k))])].filter(k=>!blocked.has(k)),talked=new Set(cvAll.map(c=>c[0]));
   const rq=cvAll.filter(([o])=>isReq(o)),cv=cvAll.filter(([o])=>!isReq(o));if(!rq.length)amReqOpen=false;
-  const cvRow=([o,d])=>`<button class="person cv${unreadWith(o)?' unread':''}" data-dmto="${esc(o)}" style="width:100%;text-align:start;border-radius:0;background:none"><span class="cv-av">${av(o).replace('<button','<span').replace('</button>','</span>')}${liveDot(o)}</span><span class="who"><b>${esc(nm(o))}${pbadge(o)}</b><span class="small">${isTyping(o)?'<em class="cv-ty">typing…</em>':(d.by===me?(dmst[o]&&dmst[o].read>=d.at?'Seen · ':'You: '):'')+esc(isTyping(o)?'':(d.text||(d.img?'Sent a photo':'')))}</span></span><span class="cv-r"><span class="small">${esc(ago(d.at))}</span>${unreadWith(o)?'<i class="cv-dot"></i>':''}</span></button>`;
+  const cvRow=([o,d])=>`<button class="person cv${unreadWith(o)?' unread':''}" data-dmto="${esc(o)}" style="width:100%;text-align:start;border-radius:0;background:none"><span class="cv-av">${av(o).replace('<button','<span').replace('</button>','</span>')}${liveDot(o)}</span><span class="who"><b>${esc(nm(o))}${pbadge(o)}</b><span class="small">${isTyping(o)?'<em class="cv-ty">typing…</em>':(d.by===me?(dmst[o]&&dmst[o].read>=d.at?'Seen · ':'You: '):'')+esc(isTyping(o)?'':(d.text||dmLbl(d)))}</span></span><span class="cv-r"><span class="small">${esc(ago(d.at))}</span>${unreadWith(o)?'<i class="cv-dot"></i>':''}</span></button>`;
   const sugg=[...new Set([...fr,...Object.keys(profs).filter(k=>k!==me&&(iFollowP(k)||followsMeP(k)))])].filter(f=>!talked.has(f)&&!blocked.has(f)&&profs[f]&&profs[f].name).slice(0,12);
   const suggRow=sugg.length?`<div class="msg-lbl">Suggested</div><div class="dm-sugg">${sugg.map(f=>`<button class="dm-s" data-dmto="${esc(f)}"><span class="dm-s-av">${av(f).replace('<button','<span').replace('</button>','</span>')}${liveDot(f)}</span><span class="dm-s-n">${esc(nm(f).split(' ')[0])}</span></button>`).join('')}</div>`:'';
   if(amReqOpen){$('convs').innerHTML=`<button class="dm-rq-back" data-dmreq="0" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Message requests</b></button><p class="dm-rq-note">These are from people you don’t follow. They won’t know you’ve seen their message until you reply or accept.</p>`+rq.map(cvRow).join('')}
@@ -2566,7 +2647,7 @@ const AM_T0=Date.now();let amNotM=0,amNotF=0;
 function folsOfMe(){if(!me)return[];const n=nm(me),seen=new Map();follows.forEach(f=>{if(f.by&&f.by!==me&&!blocked.has(f.by)&&sameArt(f,n)){const c=seen.get(f.by);if(!c||(f.at||0)>(c.at||0))seen.set(f.by,f)}});return [...seen.values()]}
 function actItems(){if(!me)return[];const priv=!!(profs[me]&&profs[me].priv),it=[];
   folsOfMe().forEach(f=>{const w=f.by;if(priv&&!folOk(me,w)&&!iFollowP(w)){if(!folNo(me,w))it.push({k:'fr',who:w,at:f.at||0})}else it.push({k:'f',who:w,at:f.at||0})});
-  convos().forEach(([o,d])=>{if(d.by===o)it.push({k:isReq(o)?'mr':'m',who:o,at:d.at,text:d.text,unread:unreadWith(o)})});
+  convos().forEach(([o,d])=>{if(d.by===o)it.push({k:isReq(o)?'mr':'m',who:o,at:d.at,text:d.text,img:d.img,vid:d.vid,aud:d.aud,voice:d.voice,unread:unreadWith(o)})});
   return it.filter(x=>profs[x.who]||x.k!=='f').sort((a,b)=>b.at-a.at).slice(0,80)}
 const actSeen=()=>+(lsGet('am-act-seen')||0);
 function actDot(){try{const b=$('actBtn');if(!b)return;b.hidden=!me;const n=actItems().filter(x=>x.at>actSeen()).length;const d=$('actDot');if(d)d.hidden=!n}catch(e){}}
@@ -2577,7 +2658,7 @@ function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const
   const row=x=>{const n=`<b>${esc(nm(x.who))}</b>${pbadge(x.who)}`,nw=x.at>seen?' new':'';
     if(x.k==='fr')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} requested to follow you. ${when(x.at)}</div><div class="ac-b"><button class="ac-ok" data-actok="${esc(x.who)}">Confirm</button><button class="ac-no" data-actno="${esc(x.who)}">Delete</button></div></div>`;
     if(x.k==='f')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} started following you. ${when(x.at)}</div><div class="ac-b">${folBtn(x.who)}</div></div>`;
-    return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}: <span class="ac-q">${esc(String(x.text||'Photo').slice(0,80))}</span> ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
+    return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}: <span class="ac-q">${esc(String(x.text||dmLbl(x)).slice(0,80))}</span> ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
   el.querySelector('.ac-list').innerHTML=(req.length?`<div class="ac-h">Follow requests</div>`+req.map(row).join(''):'')+(rest.length?`<div class="ac-h">${req.length?'Activity':'Recent'}</div>`+rest.map(row).join(''):'')
     ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b>Activity on your account</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
 function actOpen(){if(!need())return;let el=$('amAct');if(!el){el=document.createElement('div');el.id='amAct';el.className='acts1 am-ppl am-act';el.innerHTML=`<button class="as-bg" data-actx="1" aria-label="Close"></button><div class="as-card" role="dialog" aria-label="Activity"><div class="as-h"><b>Activity</b></div><div class="as-list ac-list"></div></div>`;document.body.appendChild(el)}
@@ -2590,7 +2671,7 @@ function amBanner(w,title,text,go){let b=$('amBan');if(!b){b=document.createElem
   try{if(document.hidden&&window.Notification&&Notification.permission==='granted')new Notification(title,{body:text,icon:'/icon-192.png',tag:'am-'+w})}catch(e){}}
 function amWatch(){if(!me)return;try{if(profs[me]&&window.AMAuth&&AMAuth.remember){const p=profs[me],k=(p.name||'')+'|'+(p.photo||'');if(amWatch.rk!==k){amWatch.rk=k;AMAuth.remember({name:p.name||nm(me),photo:p.photo?BLOB(p.photo):''})}}}catch(e){}try{
   const inc=dms.filter(d=>d.to===me&&d.by&&!blocked.has(d.by)&&!d.pending);let top=null;inc.forEach(d=>{if(!top||d.at>top.at)top=d});
-  const base=Math.max(AM_T0,amNotM);if(top&&top.at>base){amNotM=top.at;const o=top.by;if(!(view()==='chat'&&openDm===o&&!document.hidden))amBanner(o,nm(o),(isReq(o)?'Message request · ':'')+(top.text||(top.img?'Sent you a photo':'')),()=>openConv(o))}
+  const base=Math.max(AM_T0,amNotM);if(top&&top.at>base){amNotM=top.at;const o=top.by;if(!(view()==='chat'&&openDm===o&&!document.hidden))amBanner(o,nm(o),(isReq(o)?'Message request · ':'')+(top.text||dmLbl(top)),()=>openConv(o))}
   let tf=null;folsOfMe().forEach(f=>{if(!tf||(f.at||0)>(tf.at||0))tf=f});const fb=Math.max(AM_T0,amNotF);
   if(tf&&(tf.at||0)>fb){amNotF=tf.at;const w=tf.by,priv=!!(profs[me]&&profs[me].priv)&&!folOk(me,w)&&!iFollowP(w);amBanner(w,nm(w),priv?'requested to follow you':'started following you',()=>actOpen())}
   actDot();actRender()}catch(e){}}
@@ -2607,7 +2688,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-actopen],[
     if(d.dmrq==='block'){actSheet('Block '+nm(o)+'?','They won’t be able to message you or find your profile.',[{label:'Block',fn:()=>{amDmDel[o]=Date.now();amDmSave();openDm='';blockUser(o)}},{label:'Cancel',fn:()=>{}}]);return}}},true);
 function openConv(id){const had=dms.some(d=>d.pair===pairKey(me,id));if(!canDM(id)&&!had){msg(dmMode(id)==='off'?nm(id)+' isn’t taking messages.':nm(id)+' only takes messages from people they follow.');showPerson(id);return}
   openDm=id;$('dmMsgs').dataset.init='';if(location.hash!=='#chat')location.hash='chat';else renderChat();markSeen()}
-$('dmBack').onclick=()=>{openDm='';document.body.classList.remove('in-dm');renderChat()};
+$('dmBack').onclick=()=>{try{recStop(false)}catch(e){}try{dmPlayer.pause()}catch(e){}openDm='';document.body.classList.remove('in-dm');renderChat()};
 
 /* ===== PROFILE ===== */
 function showPerson(id){if(id===me){location.hash='me';return}personId=id;if(location.hash==='#person')route();else location.hash='person'}
@@ -3408,7 +3489,7 @@ try{amNative('amTheme',localStorage.getItem('am-theme')||'light')}catch(e){}
 let amReadySent=false;function amReadyNow(){if(amReadySent)return;amReadySent=true;requestAnimationFrame(()=>requestAnimationFrame(()=>amNative('amReady',1)))}
 setTimeout(amReadyNow,2500);
 var AM_ANDROID=(function(){try{if(/[?&]app=android\b/.test(location.search)||/^android-app:\/\/com\.anyuakmusic\.app/.test(document.referrer)){sessionStorage.setItem('am-android','1');return true}return sessionStorage.getItem('am-android')==='1'}catch(e){return false}})();if(AM_ANDROID)document.documentElement.classList.add('am-android');
-var AM_APP=AM_NATIVE||AM_ANDROID||/AnyuakMusicApp/.test(navigator.userAgent);if(AM_APP)document.documentElement.classList.add('am-app');
+var AM_APP=AM_NATIVE||AM_ANDROID||/AnyuakMusicApp/.test(navigator.userAgent);if(/AnyuakMusicApp/.test(navigator.userAgent)&&!/AnyuakMic/.test(navigator.userAgent))document.documentElement.classList.add('am-nomic');if(AM_APP)document.documentElement.classList.add('am-app');
 if(AM_NATIVE){document.documentElement.classList.add('am-native');
   const P=Capacitor.Plugins||{};
   if(P.Share){const sh=d=>P.Share.share({title:d&&d.title||'Anyuak Music',text:d&&d.text||'',url:d&&d.url||undefined,dialogTitle:'Share'}).catch(e=>{if(!/cancel/i.test(String(e&&e.message)))throw e;const er=new Error('AbortError');er.name='AbortError';throw er});
@@ -4696,6 +4777,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=f697bdd3">
-<link rel="stylesheet" href="/am-type.css?v=cb8a1042">
+<link rel="stylesheet" href="/am-type.css?v=64faeca8">
 </body>
 </html>
