@@ -1094,3 +1094,18 @@ html body .s1-btn{height:48px!important;border-radius:14px!important}
 #amAct .ac-row{min-height:64px;gap:12px!important}
 #amAct .ac-tx{font-size:15px!important;line-height:1.35!important}
 #amAct .ac-q{color:#6b6b70}
+/* profile tiles: Liked Songs and Your uploads */
+html body .pt-c .likedcov{background:linear-gradient(150deg,#3a3a3c 0%,#1c1c1e 60%,#0e0e0f 100%)!important}
+html body .pt-c .likedcov .ic{width:38%!important;height:38%!important;fill:#fff!important;stroke:#fff!important;stroke-width:0!important}
+html body .pt-col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:100%;height:100%;background:#e9e9ea}
+html body .pt-col.one{display:block}
+html body .pt-col .cover{width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important;display:block}
+html body .pt-col .cover img{width:100%;height:100%;object-fit:cover;display:block}
+html body .pt-up{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(150deg,#f2f2f3,#e3e3e5);color:#1c1c1e}
+html body .pt-up svg{width:34%;height:34%}
+html.noir body .pt-up{background:linear-gradient(150deg,#232120,#171615);color:#f2eee8}
+html body .ptile .pt-c{border-radius:12px!important;overflow:hidden}
+/* notifications bell */
+html body .act-bell svg{width:24px!important;height:24px!important}
+html body .ptile .pt-c{position:relative}
+html body .pt-c .likedcov{position:absolute!important;inset:0;display:grid!important;place-items:center!important;align-content:center!important}

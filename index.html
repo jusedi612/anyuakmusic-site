@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798750097">
+<meta name="am-build" content="1798753956">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=f59d48d6">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=09a884a8">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -472,7 +472,7 @@ a.listen{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;b
   </section>
 
   <section data-view="listen">
-    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Activity" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
+    <div class="bar"><div><span class="small" id="lsKicker" style="font-weight:700;letter-spacing:.06em"></span><h2 id="lsTitle">Anyuak Music</h2></div><span class="bar-r"><button type="button" id="actBtn" class="act-bell" data-actopen="1" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><i class="act-dot" id="actDot" hidden></i></button><a href="#me" id="lsAv" aria-label="Your profile"></a></span></div>
     <div class="utabs" id="lsSeg" hidden><button type="button" data-c="radio" aria-pressed="true">Radio</button><button type="button" data-c="lib" aria-pressed="false">Library</button></div>
     <div id="lsRadio" hidden>
       <div id="stView" hidden>
@@ -2668,8 +2668,8 @@ function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const
     if(x.k==='f')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} started following you. ${when(x.at)}</div><div class="ac-b">${folBtn(x.who)}</div></div>`;
     return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}${(x.text||dmLbl(x))?': <span class="ac-q">'+esc(String(x.text||dmLbl(x)).slice(0,80))+'</span>':'.'} ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
   el.querySelector('.ac-list').innerHTML=(req.length?`<div class="ac-h">Follow requests</div>`+req.map(row).join(''):'')+(rest.length?`<div class="ac-h">${req.length?'Activity':'Recent'}</div>`+rest.map(row).join(''):'')
-    ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.6 16.9 3.8 13.6 3.8 9.4 3.8 6.6 5.9 4.6 8.4 4.6c1.5 0 2.8.7 3.6 1.9.8-1.2 2.1-1.9 3.6-1.9 2.5 0 4.6 2 4.6 4.8 0 4.2-3.8 7.5-7.4 10.5-.2.2-.5.3-.8.3z"/></svg><b>Activity on your account</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
-function actOpen(){if(!need())return;let el=$('amAct');if(!el){el=document.createElement('div');el.id='amAct';el.className='acts1 am-ppl am-act';el.innerHTML=`<button class="as-bg" data-actx="1" aria-label="Close"></button><div class="as-card" role="dialog" aria-label="Activity"><div class="as-h"><b>Activity</b></div><div class="as-list ac-list"></div></div>`;document.body.appendChild(el)}
+    ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><b>No notifications yet</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
+function actOpen(){if(!need())return;let el=$('amAct');if(!el){el=document.createElement('div');el.id='amAct';el.className='acts1 am-ppl am-act';el.innerHTML=`<button class="as-bg" data-actx="1" aria-label="Close"></button><div class="as-card" role="dialog" aria-label="Notifications"><div class="as-h"><b>Notifications</b></div><div class="as-list ac-list"></div></div>`;document.body.appendChild(el)}
   el.dataset.seen=String(actSeen());el.hidden=false;actRender();requestAnimationFrame(()=>el.classList.add('on'));lsSet('am-act-seen',String(Date.now()));setTimeout(actDot,50)}
 function actClose(){const el=$('amAct');if(!el||el.hidden)return;el.classList.remove('on');setTimeout(()=>{el.hidden=true},240)}
 function amBanner(w,title,text,go){let b=$('amBan');if(!b){b=document.createElement('button');b.id='amBan';b.type='button';document.body.appendChild(b)}
@@ -2776,7 +2776,7 @@ function profMusicHTML(){const nL=music.filter(m=>isLiked(m.id)).length,nM=music
     <div class="pgrid">`
     +tile('liked','<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>','Liked Songs',sn(nL))
     +[...myPls].sort((a,b)=>b.at-a.at).map(p=>tile('pl:'+p.id,plCover(p),esc(p.name),sn((p.songs||[]).length))).join('')
-    +tile('mine',tCov('mine'),'Your uploads',nM?sn(nM):'Share your first song')
+    +tile('mine',(()=>{const mine=music.filter(m=>me&&m.by===me&&(m.art||m.artUrl)).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,4);return mine.length>=4?`<span class="pt-col">${mine.map(m=>cover(m)).join('')}</span>`:mine.length?`<span class="pt-col one">${cover(mine[0])}</span>`:`<span class="pt-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14"/></svg></span>`})(),'Your uploads',nM?sn(nM):'Share your first song')
     +`</div>`+studioHTML()}
 $('quickPhoto').onchange=async()=>{const f0=$('quickPhoto').files[0];$('quickPhoto').value='';if(!f0||!need())return;sheetOpen=false;renderProfile();const cb=await openCropper(f0,{shape:'circle',title:'Profile photo',size:800});if(!cb)return;const f=new File([cb],'profile.jpg',{type:'image/jpeg'});
   if(!assets){msg('Photo uploads aren’t available for your access.');return}
@@ -4888,6 +4888,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=f59d48d6">
+<link rel="stylesheet" href="/am-type.css?v=09a884a8">
 </body>
 </html>
