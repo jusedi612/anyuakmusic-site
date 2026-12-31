@@ -1005,3 +1005,20 @@ html.noir #dmMsgs .dm-song .ds-p{background:#111;color:#f5f3f0}
 html.noir #dmMsgs .dm-row.them .dm-song .ds-p{background:#f5f3f0;color:#111}
 html.noir #dmSongs .ds-q{background:rgba(255,255,255,.1)}
 html body #dmMsgs .dm-song .ds-t b,html body #dmMsgs .dm-song .ds-t span{color:inherit!important}
+/* song card: perfect circle play button, live state */
+#dmMsgs .dm-song .ds-p{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-height:40px!important;aspect-ratio:1/1;border-radius:50%!important;line-height:0;-webkit-appearance:none;appearance:none;transition:transform .15s ease}
+#dmMsgs .dm-song .ds-p:active{transform:scale(.92)}
+#dmMsgs .dm-song .ds-p svg{width:17px!important;height:17px!important;display:block}
+#dmMsgs .dm-song .ds-p:not(.on) svg{margin-left:2px}
+#dmMsgs .dm-song.playing .ds-t span{opacity:.8}
+#dmMsgs .dm-song.playing .ds-t b{color:inherit}
+/* attachment menu: tighter, calmer */
+#dmAtt{border-radius:18px!important;padding:6px!important;min-width:236px;box-shadow:0 10px 34px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08)!important}
+#dmAtt label,#dmAtt .dm-att-b{display:flex!important;align-items:center;gap:13px;min-height:46px;padding:0 14px!important;border-radius:12px;font-size:15.5px!important;font-weight:550!important;letter-spacing:-.01em;width:100%}
+#dmAtt label:active,#dmAtt .dm-att-b:active{background:rgba(0,0,0,.06)}
+#dmAtt svg{width:21px!important;height:21px!important;flex:none;opacity:.85}
+html.noir #dmAtt label:active,html.noir #dmAtt .dm-att-b:active{background:rgba(255,255,255,.08)}
+/* banner from the profile photo: a smooth wash of its colours, not a blurry copy */
+html body .phead .pban.soft{background:#d9d5cf;overflow:hidden}
+html body .phead .pban.soft::before{inset:-80px!important;filter:blur(64px) saturate(1.5) brightness(1.04)!important;transform:scale(1.8)!important;opacity:.9}
+html.noir body .phead .pban.soft{background:#1c1a18}

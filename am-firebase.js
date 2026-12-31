@@ -25,8 +25,7 @@
   (function () {
     var bg = covDark() ? '#0b0a09' : '#f7f7f7';
     var st = document.createElement('style'); st.id = 'amCovCss';
-    st.textContent = 'html.am-cov::after{content:"";position:fixed;inset:0;z-index:2147483646;background:' + bg + ' url(/icon.svg) center/76px no-repeat;opacity:1;transition:opacity .32s ease;pointer-events:none}' +
-      'html.am-cov.am-cov-in::after{animation:amCovIn .22s ease both}@keyframes amCovIn{from{opacity:0}to{opacity:1}}' +
+    st.textContent = 'html.am-cov::after{content:"";position:fixed;inset:0;z-index:2147483646;background:' + bg + ';opacity:1;transition:opacity .2s ease;pointer-events:none}' +
       'html.am-cov.am-cov-off::after{opacity:0}html.am-authwait .am-gp2{visibility:hidden}';
     (document.head || document.documentElement).appendChild(st);
     var tr = ''; try { tr = sessionStorage.getItem('am-tr') || ''; sessionStorage.removeItem('am-tr'); } catch (e) {}
@@ -42,7 +41,7 @@
     if (!h.classList.contains('am-cov')) return;
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       h.classList.remove('am-cov-in'); h.classList.add('am-cov-off');
-      setTimeout(function () { h.classList.remove('am-cov', 'am-cov-off'); }, 360);
+      setTimeout(function () { h.classList.remove('am-cov', 'am-cov-off'); }, 230);
     }); });
   };
   setTimeout(function () { try { window.amUncover(); } catch (e) {} }, 4000);
@@ -211,19 +210,20 @@
       try { if (x) rememberUser(x); } catch (e) {}
       try { if (nx) localStorage.setItem('am-in', '1'); else localStorage.removeItem('am-in'); } catch (e) {}
       cover(nx ? 'in' : 'out');
-      try { close(); } catch (e) {}
       setTimeout(function () {
         // Logging out lands on Home; signing in stays on the page the person was on.
         if (!nx) { try { history.replaceState(null, '', location.pathname + '#listen'); } catch (e) {} try { if (accts().length) sessionStorage.setItem('am-reopen', '1'); } catch (e) {} }
         location.reload();
-      }, 240);
+      }, 30);
     });
-    if (!u) return;
-    return fdb.doc('admins/' + u.uid).get().then(function (d) { isAdmin = d.exists; }).catch(function () {});
+  });
+  var adminReady = ready.then(function () {
+    if (!me) return;
+    return fdb.doc('admins/' + me).get().then(function (d) { isAdmin = d.exists; }).catch(function () {});
   });
   var user = {
     id: function () { return ready.then(function () { return me; }); },
-    canEdit: function () { return ready.then(function () { return isAdmin; }); },
+    canEdit: function () { return adminReady.then(function () { return isAdmin; }); },
     profiles: function (ids) {
       return Promise.all((ids || []).map(function (i) {
         return fdb.doc('profiles/' + i).get().then(function (d) { return [i, d.exists ? d.data() : null]; }).catch(function () { return [i, null]; });
@@ -312,7 +312,7 @@
   var made = {};
   window.claude = {
     use: function (name) {
-      return ready.then(function () {
+      return (name === 'db' ? adminReady : ready).then(function () {
         if (name in made) return made[name];
         var v = null;
         if (name === 'db') v = db;
