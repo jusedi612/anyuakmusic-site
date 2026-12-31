@@ -773,3 +773,83 @@ html body .photoPick .pp-cam svg{width:16px;height:16px}
 html body .photoPick .pp-hint{font-size:13px;color:#8a8a8a}
 /* profile stays clean: banner and photo are changed from Settings, or by tapping the photo */
 html body .phead .pban-ed{display:none!important}
+
+/* ===== Messages & Activity, Instagram-style ===== */
+.bar-r{display:flex;align-items:center;gap:10px}
+.act-bell{position:relative;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink,#111);display:grid;place-items:center;padding:0;cursor:pointer}
+.act-bell svg{width:25px;height:25px}
+.act-bell:active{transform:scale(.92)}
+.act-dot{position:absolute;top:7px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff3040;box-shadow:0 0 0 2px var(--bg,#f7f7f7)}
+html.noir .act-bell,html.noir .act-bell{color:#f5f3f0}
+
+/* follow / message buttons in lists */
+.fbtn.back{background:#0a84ff!important;border-color:#0a84ff!important;color:#fff!important}
+.msg-ic{width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;display:grid;place-items:center;padding:0;margin-inline-start:8px;cursor:pointer;flex:none}
+.msg-ic svg{width:19px;height:19px}
+.person .acts{display:flex;align-items:center}
+
+/* suggested people strip */
+.dm-sugg{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dm-sugg::-webkit-scrollbar{display:none}
+.dm-s{flex:none;width:68px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;cursor:pointer}
+.dm-s-av{position:relative;display:block}
+.dm-s-av .av{width:62px!important;height:62px!important;font-size:22px}
+.dm-s-n{font-size:12.5px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
+.dm-s .live-dot{right:2px;bottom:2px}
+
+/* message requests */
+.dm-rq-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px 2px;border:0;background:none;color:inherit;text-align:start;cursor:pointer}
+.dm-rq-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.12);color:#0a84ff;flex:none}
+.dm-rq-ic svg{width:23px;height:23px}
+.dm-rq-row .who{flex:1;min-width:0;display:flex;flex-direction:column}
+.dm-rq-ch{width:18px;height:18px;opacity:.45}
+.dm-rq-row .cv-r{display:flex;align-items:center;gap:8px}
+.dm-rq-back{display:flex;align-items:center;gap:8px;border:0;background:none;color:inherit;padding:4px 0 8px;font-size:18px;cursor:pointer}
+.dm-rq-back svg{width:22px;height:22px}
+.dm-rq-note{font-size:13.5px;opacity:.62;line-height:1.45;margin:0 0 10px}
+.dm-req{padding:14px 16px 12px;border-top:1px solid rgba(0,0,0,.07);text-align:center}
+.dm-req p{margin:0 0 12px;font-size:14px;line-height:1.45;opacity:.85}
+.dm-req-b{display:flex;gap:8px}
+.dm-req-b button{flex:1;min-height:42px;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.dm-req-b button[data-dmrq="block"]{color:#ff3b30}
+.dm-req-b .ok{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.dm-req:not([hidden])~.send{display:none}
+.msg-empty.sm{padding:10px 0 0}
+
+/* activity sheet */
+.am-act .as-card{max-height:min(86vh,760px)}
+.ac-list{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.ac-h{font-weight:700;font-size:15px;margin:14px 0 6px}
+.ac-row{display:flex;align-items:center;gap:12px;padding:10px 2px;width:100%;border:0;background:none;color:inherit;text-align:start;font:inherit;border-radius:12px}
+.ac-row.new{background:rgba(10,132,255,.06)}
+.ac-av{border:0;background:none;padding:0;flex:none;cursor:pointer}
+.ac-av .av,.ac-row>span .av{width:46px!important;height:46px!important}
+.ac-tx{flex:1;min-width:0;font-size:14.5px;line-height:1.4}
+.ac-q{opacity:.75}
+.ac-t{opacity:.5;font-size:13px;white-space:nowrap}
+.ac-b{display:flex;gap:6px;flex:none}
+.ac-b .fbtn{min-height:34px;padding:0 14px;font-size:14px}
+.ac-ok,.ac-no{min-height:34px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:0}
+.ac-ok{background:#0a84ff;color:#fff}
+.ac-no{background:rgba(0,0,0,.07);color:inherit}
+.ac-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:40px 20px;opacity:.8}
+.ac-empty svg{width:46px;height:46px;opacity:.5}
+.ac-empty span{font-size:14px;opacity:.75;max-width:260px}
+
+/* live banner at the top, like an iPhone notification */
+#amBan{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:12px;padding:11px 14px;border:0;border-radius:20px;text-align:start;color:#111;background:rgba(250,250,250,.86);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 40px rgba(0,0,0,.18);transform:translateY(calc(-120% - env(safe-area-inset-top)));transition:transform .42s cubic-bezier(.2,.9,.2,1);cursor:pointer;max-width:560px;margin:0 auto;font:inherit}
+#amBan.on{transform:none}
+#amBan .bn-av .av{width:38px!important;height:38px!important}
+#amBan .bn-tx{display:flex;flex-direction:column;min-width:0}
+#amBan .bn-tx b{font-size:14.5px}
+#amBan .bn-tx span{font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.noir #amBan,html.noir #amBan{background:rgba(38,36,34,.88);color:#f5f3f0}
+html.noir .msg-ic,html.noir .dm-req-b button,html.noir .ac-no,html.noir .msg-ic,html.noir .dm-req-b button{border-color:rgba(255,255,255,.16)}
+html.noir .ac-no,html.noir .ac-no{background:rgba(255,255,255,.1)}
+html.noir .dm-req,html.noir .dm-req{border-top-color:rgba(255,255,255,.08)}
+.bar:has(> .bar-r){flex-wrap:nowrap;align-items:flex-start}
+.bar:has(> .bar-r) > div:first-child{min-width:0;flex:1}
+.bar-r{flex:none;margin-top:6px}
+.am-act .ac-list{padding-left:16px;padding-right:16px}
+.am-act .as-h b{font-size:17px}
+.ac-row{padding:10px 8px}
