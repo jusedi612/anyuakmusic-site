@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["MM6GF5ZUCV.com.anyuakmusic.app"],
+        "components": [
+          { "/": "/", "?": { "al": "?*" }, "comment": "albums and EPs" },
+          { "/": "/", "?": { "s": "?*" }, "comment": "songs" },
+          { "/": "/", "?": { "a": "?*" }, "comment": "artists" },
+          { "/": "/@*", "comment": "profiles" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": { "apps": ["MM6GF5ZUCV.com.anyuakmusic.app"] }
+}
