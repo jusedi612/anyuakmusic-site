@@ -1254,3 +1254,29 @@ html.noir body .s1-btn.pri{background:#f2eee8!important;color:#121110!important}
   .am-actp{box-shadow:0 0 0 100vmax rgba(0,0,0,.28),-20px 0 60px rgba(0,0,0,.18)!important;border-radius:18px 0 0 18px}
   .am-actp .acp-top{border-radius:18px 0 0 0}
 }
+/* ===== Polish pass, Jan 2027 ===== */
+html body #libHero:empty{display:none!important}
+@media (max-width:760px){
+ html body .hchips{margin-left:-16px!important;margin-right:-16px!important;padding:0 16px!important;scroll-padding-inline:16px}
+ html body .hchips::after{content:"";flex:0 0 4px}
+}
+html body .hchips{margin-top:14px!important;margin-bottom:20px!important;gap:8px!important}
+html body .hchips button{min-height:36px!important;padding:0 17px!important;transition:background .18s ease,color .18s ease,transform .12s ease}
+html body .hchips button:active{transform:scale(.96)}
+/* Recently played: chart tile as a cover mosaic */
+html body .pt-col.fmos{position:relative;overflow:hidden}
+html body .pt-col.fmos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%);pointer-events:none}
+html body .fmos-t{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+/* Upload: second button stays on one line */
+html body .al-addb{white-space:nowrap!important;padding:0 14px!important}
+/* Profile banner: keep the phone's clock readable over dark photos */
+html:not(.noir) body .phead .pban::after{background:linear-gradient(180deg,rgba(247,247,247,.62) 0,rgba(247,247,247,.28) 9%,rgba(247,247,247,0) 20%)!important}
+html.noir body .phead .pban::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%)!important}
+/* Cards: calmer captions, crisper art */
+html body .hcard b{letter-spacing:-.01em!important}
+html body .hcard .small{margin-top:2px!important}
+html body .hcard .pc{box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px -10px rgba(0,0,0,.28)!important}
+html body .hcard:active .pc{transform:scale(.97);transition:transform .12s ease}
+html body .sec-h h3{letter-spacing:-.025em!important}
+html body .sec-h>button{font-weight:500!important;color:#6b6b6b!important}
+html.noir body .sec-h>button{color:#a5a5a5!important}

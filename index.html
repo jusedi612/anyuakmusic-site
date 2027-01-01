@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798798513">
+<meta name="am-build" content="1798824865">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=32020708">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=59b8bc67">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2314,7 +2314,7 @@ button.flag.heat,button.flag.glory,.flagrow button.flag{background:#fff!importan
     <div class="up-group se-cat" id="alCatG"><button type="button" data-alcat="music">Trending Songs</button><button type="button" data-alcat="gospel">Gospel</button><button type="button" data-alcat="comedy">Comedy</button></div>
     <div class="up-lbl">Tracklist <span class="up-opt" id="alCount"></span></div>
     <div class="al-list2" id="alList"></div>
-    <div class="al-add"><label class="al-addb" for="alFiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add songs</label><button type="button" class="al-addb ghost" data-alpick="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/></svg>From your uploads</button></div>
+    <div class="al-add"><label class="al-addb" for="alFiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add songs</label><button type="button" class="al-addb ghost" data-alpick="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/></svg>From uploads</button></div>
     <input type="file" id="alFiles" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.mp4,.m4v,.mov" multiple hidden>
     <input type="file" id="alTrCov" accept="image/*" hidden>
     <div class="up-group al-pick" id="alPick" hidden></div>
@@ -2658,7 +2658,7 @@ function renderChat(){const inc=incoming();$('reqN').innerHTML=inc.length?`<span
   const out=outgoing();$('reqOut').innerHTML=out.length?`<div class="lbl" style="margin-top:16px">SENT REQUESTS</div>`+out.map(f=>personRow(f.to,'Waiting for reply',friendBtns(f.to))).join(''):'';
   renderFind();badge()}
 function renderFind(){const q=$('findIn').value.trim().toLowerCase();
-  const list=Object.entries(profs).filter(([id,p])=>id!==me&&p&&p.name&&(!q||(p.name+' '+(p.town||'')).toLowerCase().includes(q))).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  const list=Object.entries(profs).filter(([id,p])=>id!==me&&p&&p.name&&(q||p.name!=='App Review')&&(!q||(p.name+' '+(p.town||'')).toLowerCase().includes(q))).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   $('findList').innerHTML=list.length?list.slice(0,100).map(([id,p])=>personRow(id,p.town||'',folBtn(id)+(canDM(id)?`<button class="msg-ic" data-dmto="${esc(id)}" aria-label="Message ${esc(nm(id))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.6 17-3.9-6.5-6.5-3.9z"/></svg></button>`:''))).join(''):`<div class="empty">${q?'No members match.':'No other members have made a profile yet.'}</div>`}
 $('findIn').oninput=renderFind;
 function badge(){setTimeout(navDot,0);const seen=+(lsGet('aciel-seen')||0),fr=new Set(myFriends());
@@ -3144,7 +3144,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
     html+=rmix.length?`<div class="sec-h"><h3>Recently played</h3></div><div class="hscroll">`+rmix.slice(0,12).map(x=>x.song?card(x.song):x.html).join('')+`</div>`:shelf('Recently played',recent.slice(0,10));
     html+=shelf('New releases',newest.slice(0,12),`<button data-add="${f==='all'?'music':f}">+ Upload music</button>`);
     if(f==='all'){const by=k=>newest.filter(m=>catOf(m)===k),kinds=['music','gospel','comedy','podcast'].filter(k=>by(k).length);
-      if(kinds.length>1)kinds.forEach(k=>{html+=shelf(k==='gospel'?'Gospel':CATN[k],by(k).slice(0,10),`<button data-pl="${k}">Show all</button>`)})}
+      const nr=new Set(newest.slice(0,6).map(m=>m.id));if(kinds.length>1)kinds.forEach(k=>{let L=by(k);if(k==='music'){L=[...L].sort((a,b)=>trendOf(b)-trendOf(a)||(b.at-a.at));const rest=L.filter(m=>!nr.has(m.id));if(rest.length>=4)L=rest}html+=shelf(k==='gospel'?'Gospel':CATN[k],L.slice(0,10),`<button data-pl="${k}">Show all</button>`)})}
     if(artists.length)html+=`<div class="sec-h"><h3>Artists</h3></div><div class="hscroll">`+artists.map(m=>`<button class="hcard round" data-artist="${esc(artistOf(m))}"><span class="pc">${cover({...m,title:artistOf(m),art:m.art})}</span><b>${esc(artistOf(m))}${vbadge(artistOf(m))}</b><span class="small">${isFollowing(artistOf(m))?'Following':'Artist'}</span></button>`).join('')+`</div>`;
     $('muList').innerHTML=html;return}
   const likedSet=new Set(sLikes.filter(l=>l.by===me).map(l=>l.song)),list=libCat.startsWith('al:')?((alAny()||{}).songs||[]).map(i=>(music.find(m=>m.id===i)||(alMine(alAny())&&musicRaw.find(m=>m.id===i)))).filter(Boolean):FLAG[libCat]?flagList(libCat).filter(m=>match(m)):libCat.startsWith('pl:')?((plAny()||{}).songs||[]).map(i=>music.find(m=>m.id===i)).filter(Boolean):(libCat==='mine'?musicRaw.filter(m=>me&&m.by===me&&match(m)):music.filter(m=>(libCat==='liked'?likedSet.has(m.id):catOf(m)===libCat)&&match(m))).sort((a,b)=>a.at-b.at),tot=list.reduce((a,m)=>a+(m.dur||0),0);
@@ -3277,6 +3277,7 @@ function flagList(k){const f=FLAG[k];if(!f)return[];const fresh=diversify(music.
 const TCOV={heat:['Top','Trending'],podcast:['Anyuak','Podcast'],gospel:['Anyuak','Gospel'],music:['Songs right now','Trending'],comedy:['Anyuak','Comedy'],mine:['Your','Uploads']};
 const tCov=k=>{const t=TCOV[k]||['Anyuak',String(k)],w=t[1].toUpperCase();return `<span class="flagcov tc-${k}" style="--fs:${Math.min(25,118/w.length).toFixed(1)}cqw"><span class="fc-k">${t[0].toUpperCase()}</span><b>${w}</b></span>`};
 const flagCov=k=>tCov(k);
+function flagMos(k){const l=flagList(k).filter(m=>m.art||m.artUrl).slice(0,4);if(l.length<4)return tCov(k);return `<span class="pt-col fmos">${l.map(m=>cover(m)).join('')}<span class="fmos-t">${esc(FLAG[k].name)}</span></span>`}
 function flagBanner(k){const l=flagList(k);if(!l.length)return'';const f=FLAG[k];
   return `<button class="flag ${k}" data-pl="${k}"><span class="fl-t"><span class="fl-k">Top chart</span><b>${f.name}</b><span class="fl-s">${f.tag}</span><span class="fl-row"><span class="fl-play" data-flplay="${k}" role="button" tabindex="0" aria-label="Play ${esc(f.name)}"><svg class="i-pl" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pa" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="fl-n">${l.length} song${l.length===1?'':'s'} · Updated daily</span></span></span><span class="fl-st">${l.slice(0,3).map(s=>`<span>${cover(s)}</span>`).join('')}</span></button>`}
 
@@ -4909,7 +4910,7 @@ function rmixItems(inF){let r=[];try{r=JSON.parse(lsGet('aciel-rmix')||'[]')}cat
     const c=k.slice(2);let cov='',t='',sub='';
     if(c.startsWith('pl:')){const p=myPls.find(x=>'pl:'+x.id===c);if(!p)return;const ss=(p.songs||[]).map(i=>music.find(m=>m.id===i)).filter(Boolean);if(ss.length&&!ss.some(inF))return;cov=plCover(p);t=esc(p.name);sub='Playlist'}
     else if(c==='liked'){cov='<span class="likedcov"><svg class="ic"><use href="#i-heart"/></svg></span>';t='Liked Songs';sub='Playlist'}
-    else if(FLAG[c]){if(homeF!=='all'&&!((c==='heat'&&homeF==='music')||(c==='glory'&&homeF==='gospel')))return;cov=flagCov(c);t=esc(FLAG[c].name);sub='Playlist'}else return;
+    else if(FLAG[c]){if(homeF!=='all'&&!((c==='heat'&&homeF==='music')||(c==='glory'&&homeF==='gospel')))return;cov=flagMos(c);t=esc(FLAG[c].name);sub='Playlist'}else return;
     out.push({html:`<button class="hcard hpl" data-pl="${esc(c)}" data-from="all"><span class="pc">${cov}</span><b>${t}</b><span class="small">${sub}</span></button>`})});
   return out}
 /* ===== playlist editor: cover, name, description ===== */
@@ -4963,6 +4964,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=32020708">
+<link rel="stylesheet" href="/am-type.css?v=59b8bc67">
 </body>
 </html>
