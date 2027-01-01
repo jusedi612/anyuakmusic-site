@@ -1203,3 +1203,19 @@ html body .topres .tplay svg{fill:var(--am-acc-fg)!important;width:22px!importan
 html:not(.noir) body .topres{background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.05)!important}
 html.noir body .topres{background:#1b1a18!important}
 html.noir body .topres .small{color:#9a948c!important}
+/* Now Playing waveform: crisp bars, clear played / still-to-play */
+html body .npwave{background:none!important;height:44px!important}
+html body .npwave .wv{gap:3px!important}
+html body .npwave .wv i{border-radius:2px!important;min-height:3px!important}
+html:not(.noir) body .npwave .wv-b i{background:rgba(28,28,30,.15)!important}
+html:not(.noir) body .npwave .wv-on i{background:#1c1c1e!important}
+html.noir body .npwave .wv-b i{background:rgba(242,238,232,.2)!important}
+html.noir body .npwave .wv-on i{background:#f2eee8!important}
+html body .np.hasvid .npwave .wv-b i{background:rgba(255,255,255,.3)!important}
+html body .np.hasvid .npwave .wv-on i{background:#fff!important}
+html body .np-plays{font-size:13px!important;font-weight:500!important;letter-spacing:.01em;color:#8a8a8e!important;opacity:1!important}
+html.noir body .np-plays{color:#9a948c!important}
+/* big play buttons (Top Trending, artist, playlists): one size, one colour */
+html body button.flag span.fl-play{width:52px!important;height:52px!important;background:var(--am-acc)!important;color:var(--am-acc-fg)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)!important}
+html body button.flag span.fl-play svg{fill:var(--am-acc-fg)!important;width:20px!important;height:20px!important}
+html body button.flag:active span.fl-play{transform:scale(.94)}
