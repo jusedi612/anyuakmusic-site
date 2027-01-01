@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798841861">
+<meta name="am-build" content="1798844030">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
 <link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=59b8bc67">
@@ -3095,7 +3095,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
       $('muList').innerHTML=html;return}
     let recent=[];try{recent=JSON.parse(lsGet('aciel-rs')||'[]')}catch(e){}
     const tile=(k,t,col,icon)=>`<button class="btile bt2" data-pl="${k}" data-from="search"><b>${t}</b><span class="bt-ic" aria-hidden="true">${icon}</span></button>`;
-    const artists=[...new Map(music.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].slice(0,12);
+    const artists=[...new Map(music.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].sort((a,b)=>artScore(artistOf(b))-artScore(artistOf(a))).slice(0,12);
     $('muList').innerHTML=(recent.length?`<div class="sec-h"><h3>Recent searches</h3><button data-rsclear="1">Clear</button></div><div class="chips" style="flex-wrap:wrap;margin-bottom:24px">`+recent.map(r=>`<button data-rsq="${esc(r)}">${esc(r)}</button>`).join('')+`</div>`:'')
       +`<div class="sec-h"><h3>Browse all</h3></div><div class="btiles">`
       +tile('heat','Top Trending','',ICON.music)+tile('podcast','Podcasts','',ICON.podcast)
@@ -3125,7 +3125,7 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
     let recent=[];try{recent=JSON.parse(lsGet('aciel-recent')||'[]').map(id=>music.find(m=>m.id===id)).filter(m=>m&&inF(m))}catch(e){}
     const rmix=rmixItems(inF);
     const pool=music.filter(inF),newest=[...pool].sort((a,b)=>b.at-a.at);
-    const artists=[...new Map(pool.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].slice(0,12);
+    const artists=[...new Map(pool.filter(m=>!m.demo&&artistOf(m)&&artistOf(m)!=='Community upload').map(m=>[akey(artistOf(m)),m])).values()].sort((a,b)=>artScore(artistOf(b))-artScore(artistOf(a))).slice(0,12);
     const card=s=>`<button class="hcard" data-psong="${esc(s.id)}"><span class="pc">${cover(s)}<span class="cplay">${PLAYSVG}</span></span><b>${esc(s.title)}</b><span class="small">${esc(artistLine(s))}</span></button>`;
     const shelf=(t,list,more)=>list.length?`<div class="sec-h"><h3>${t}</h3>${more||''}</div><div class="hscroll">`+list.map(card).join('')+`</div>`:'';
     let html=`<div class="hchips">`+[['all','All'],['music','Trending'],['gospel','Gospel'],['comedy','Comedy'],['podcast','Podcast']].map(([k,l])=>`<button data-hf="${k}" aria-pressed="${f===k}">${l}</button>`).join('')+`</div>`;
@@ -4288,7 +4288,7 @@ function openCredits(id){const s=music.find(m=>m.id===id)||(musicRaw||[]).find(m
 document.addEventListener('click',e=>{const b=e.target.closest('[data-credits]');if(!b)return;e.stopPropagation();e.preventDefault();openTrackMenu='';try{renderMusic()}catch(_){}openCredits(b.dataset.credits)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-crgo]');if(!b)return;const n=b.dataset.artist;e.stopPropagation();e.preventDefault();$('np').hidden=true;plFrom='all';artistName=n;libCat='artist';location.hash='listen';setTimeout(()=>{renderMusic();route();scrollTo(0,0)},0)},true);
 /* ===== verification: apply, review, badge ===== */
-function verifyBlock(a,sN,pc){if(isVerified(a.name))return '';if(myRole()!=='listener'||true){return `<div class="vprog"><div class="vp-bar"><i style="width:${pc.toFixed(1)}%"></i></div><span>${sN.toLocaleString()} / 50K streams</span></div><div class="vprog"><div class="vp-bar"><i style="width:${Math.min(100,followersOf(a.name)/VERIFY_FOL*100).toFixed(1)}%"></i></div><span>${followersOf(a.name).toLocaleString()} / 5K followers</span></div><span class="vhint">Reach either one and you’re verified automatically.</span>`}const v=verifs.filter(x=>x.key===a.key&&x.by===me).sort((x,y)=>y.at-x.at)[0];
+function verifyBlock(a,sN,pc){if(isVerified(a.name))return '';if(myRole()!=='listener'||true){const o=artStand(a.key)||{songs:0,albums:0,listeners:new Set(),fol:0},cs=Math.min(o.songs,AV_SONGS),ls=Math.max(o.listeners.size,o.fol);return `<div class="vprog"><div class="vp-bar"><i style="width:${(o.albums&&o.songs>=3?100:cs/AV_SONGS*100).toFixed(1)}%"></i></div><span>${o.songs} / ${AV_SONGS} songs out${o.albums?' · '+o.albums+' release'+(o.albums===1?'':'s'):''}</span></div><div class="vprog"><div class="vp-bar"><i style="width:${Math.min(100,ls/AV_LIST*100).toFixed(1)}%"></i></div><span>${Math.min(ls,AV_LIST)} / ${AV_LIST} listeners</span></div><span class="vhint">Keep releasing and building listeners. Reach both and you’re verified automatically.</span>`}const v=verifs.filter(x=>x.key===a.key&&x.by===me).sort((x,y)=>y.at-x.at)[0];
   if(v&&v.status==='pending')return `<div class="vstate"><span class="clm-pill">In review</span><span>We’re checking your links. This usually takes a few days.</span></div>`;
   const no=v&&v.status==='declined'?`<span class="vdecl">Your last request wasn’t approved${v.note?': '+esc(v.note):''}. You can apply again.</span>`:'';
   if(sN<VERIFY_AT)return `${no}<div class="vprog"><div class="vp-bar"><i style="width:${pc.toFixed(1)}%"></i></div><span>${sN.toLocaleString()} / 50K streams — then you can request verification</span></div>`;
@@ -4365,7 +4365,22 @@ const VERIFY_FOL=5000;
    Everyone else is verified by reaching the plays or followers mark, or by the team. */
 var AM_VERIFIED=new Set(['apraize','ogb','youngmagic','mali','johnorea','tshow','koafooley','anyuakmusic']);
 var AM_OWNER='eLYBe7Sfvyf5b5QCP7XxzeZN9Fk1';
-function isVerified(n){const k=akey(n);if(k&&AM_VERIFIED.has(k))return true;try{if(k&&AM_TEAM.some(u=>akey(nm(u))===k))return true}catch(e){}const r=k&&artReg&&artReg[k];if(!r||!r.by)return false;if(roleOf(r.by)==='listener')return false;return !!r.verified||streamsOf(k)>=VERIFY_AT||followersOf(r.name||n)>=VERIFY_FOL}
+/* ===== ARTIST STANDING: learns which artists are really putting music out and reaching people =====
+   Built from the whole catalog: songs out, albums and EPs, how steadily they release, distinct listeners, likes and followers.
+   An artist who is clearly established gets verified automatically, with no record label or paperwork needed. */
+const AV_SONGS=4,AV_LIST=10;let AST={k:'',m:null};
+function artStats(){const key=(musicRaw||[]).length+'|'+playsRaw.length+'|'+albums.length+'|'+follows.length+'|'+sLikes.length;if(AST.k===key&&AST.m)return AST.m;
+  const M=new Map(),sk=new Map(),g=(k,n)=>{let o=M.get(k);if(!o){o={k,name:n,songs:0,albums:0,months:new Set(),listeners:new Set(),plays:0,likes:0,own:new Map()};M.set(k,o)}return o};
+  (musicRaw||[]).forEach(m=>{if(!m||m.demo||!relLive(m)||!(m.asset||m.link))return;const n=artistOf(m),k=akey(n);if(!k||k==='communityupload')return;const o=g(k,n);o.songs++;try{o.months.add(new Date(m.releaseAt||m.at||0).toISOString().slice(0,7))}catch(e){}if(m.by)o.own.set(m.by,(o.own.get(m.by)||0)+1);sk.set(m.id,k)});
+  albums.forEach(a=>{if(!relLive(a)||(a.songs||[]).length<3)return;const k=akey(canonArt()[akey(a.artist||'')]||a.artist||nm(a.by)||'');const o=M.get(k);if(o)o.albums++});
+  playsRaw.forEach(p=>{const k=sk.get(p.song);if(!k)return;const o=M.get(k);o.plays++;if(p.by)o.listeners.add(p.by)});
+  sLikes.forEach(l=>{const k=sk.get(l.song);if(k){const o=M.get(k);o.likes++;if(l.by)o.listeners.add(l.by)}});
+  M.forEach(o=>{o.fol=followersOf(o.name);o.score=Math.log2(1+o.songs)*2+o.albums*1.5+Math.min(6,o.months.size)*.5+Math.log2(1+o.listeners.size)*2.2+Math.log2(1+o.likes)+Math.log2(1+o.fol)*1.6});
+  AST={k:key,m:M};return M}
+function artStand(k){try{return artStats().get(k)||null}catch(e){return null}}
+function autoVer(k){const o=artStand(k);if(!o)return false;const cat=o.songs>=AV_SONGS||(o.albums>=1&&o.songs>=3),reach=o.listeners.size>=AV_LIST||o.fol>=AV_LIST;return cat&&reach}
+function artScore(n){const o=artStand(akey(n));return o?o.score:0}
+function isVerified(n){const k=akey(n);if(k&&AM_VERIFIED.has(k))return true;{const r0=k&&artReg&&artReg[k];if(r0&&r0.noVerify)return false;if(!(r0&&r0.by&&roleOf(r0.by)==='listener')&&k&&autoVer(k))return true}try{if(k&&AM_TEAM.some(u=>akey(nm(u))===k))return true}catch(e){}const r=k&&artReg&&artReg[k];if(!r||!r.by)return false;if(roleOf(r.by)==='listener')return false;return !!r.verified||streamsOf(k)>=VERIFY_AT||followersOf(r.name||n)>=VERIFY_FOL}
 function monthlyListeners(k){const ids=new Set((musicRaw||[]).filter(m=>akey(rawArtist(m))===k).map(m=>m.id)),since=Date.now()-28*864e5,u=new Set();(playsRaw||[]).forEach(p=>{if(ids.has(p.song)&&(p.at||0)>=since&&p.by)u.add(p.by)});return u.size}
 var playsRaw=[],verifs=[];
 function vbadge(n){return isVerified(n)?VSVG:''}
@@ -4378,7 +4393,7 @@ async function banShrink(f){try{const b=await createImageBitmap(f);const W=Math.
 document.addEventListener('change',async e=>{const t=e.target;if(!t||t.id!=='banIn')return;const f=t.files&&t.files[0];if(!f)return;if(!db||!me||!assets){msg('Sign in to add a banner.');return}
   if(!/^image\//.test(f.type)){msg('Choose a photo for your banner.');return}msg('Uploading banner…');
   try{const bl=await banShrink(f);const up=await assets.upload(new File([bl],'banner.jpg',{type:'image/jpeg'}));await db.doc('profiles/'+me).update({banner:up.id});if(profs[me])profs[me].banner=up.id;renderProfile();msg('Banner updated')}catch(err){msg('Could not upload the banner. Try again.')}});
-function personVerified(uid){try{if(!uid)return false;if(uid===AM_OWNER||AM_TEAM.includes(uid))return true;const n=nm(uid),k=akey(n);if(k==='anyuakmusic'&&AM_TEAM.includes(uid))return true;const r=artReg&&artReg[k];return !!(r&&r.by===uid&&isVerified(n))}catch(e){return false}}
+function personVerified(uid){try{if(!uid)return false;if(uid===AM_OWNER||AM_TEAM.includes(uid))return true;const n=nm(uid),k=akey(n);if(k==='anyuakmusic'&&AM_TEAM.includes(uid))return true;const r=artReg&&artReg[k];if(!(r&&r.by===uid&&isVerified(n)))return false;if(r.verified||AM_VERIFIED.has(k)||streamsOf(k)>=VERIFY_AT||followersOf(r.name||n)>=VERIFY_FOL)return true;const o=artStand(k);return !!(o&&(o.own.get(uid)||0)>=Math.min(3,o.songs))}catch(e){return false}}
 function pbadge(uid){return personVerified(uid)?VSVG:''}
 function myArt(){return Object.values(artReg).find(a=>a.by===me)}
 /* a name claimed by someone else can't be used */
