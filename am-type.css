@@ -1219,3 +1219,8 @@ html.noir body .np-plays{color:#9a948c!important}
 html body button.flag span.fl-play{width:52px!important;height:52px!important;background:var(--am-acc)!important;color:var(--am-acc-fg)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)!important}
 html body button.flag span.fl-play svg{fill:var(--am-acc-fg)!important;width:20px!important;height:20px!important}
 html body button.flag:active span.fl-play{transform:scale(.94)}
+/* Home and Search header: no profile photo (Profile has its own tab); the bell sits on the right edge */
+html body #lsAv{display:none!important}
+html body .bar-r{gap:0!important;margin-right:-6px}
+html body .bar-r .act-bell{width:44px!important;height:44px!important}
+html body .bar-r .act-bell svg{width:25px!important;height:25px!important}
