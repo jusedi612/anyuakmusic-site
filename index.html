@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798798174">
+<meta name="am-build" content="1798798513">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=a993ab04">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=32020708">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2694,9 +2694,10 @@ function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const
     return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}${(x.text||dmLbl(x))?': <span class="ac-q">'+esc(String(x.text||dmLbl(x)).slice(0,80))+'</span>':'.'} ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
   const now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);const grp=[['Today',x=>x.at>=d0.getTime()],['This week',x=>x.at>=now-7*864e5&&x.at<d0.getTime()],['Earlier',x=>x.at<now-7*864e5]];
   el.querySelector('.ac-list').innerHTML=(req.length?`<div class="ac-h">Follow requests</div><div class="ac-grp">`+req.map(row).join('')+'</div>':'')+grp.map(([t,f])=>{const l=rest.filter(f);return l.length?`<div class="ac-h">${t}</div><div class="ac-grp">`+l.map(row).join('')+'</div>':''}).join('')
-    ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><b>No notifications yet</b><span>When someone follows you or sends you a message, you’ll see it here.</span></div>`;actDot()}
+    ||`<div class="ac-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><b>No notifications yet</b><span>When someone follows you, messages you, or an artist you follow drops new music, you’ll see it here.</span></div>`;actDot()}
 function actOpen(){if(!need())return;let el=$('amAct');if(!el){el=document.createElement('div');el.id='amAct';el.className='am-actp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Notifications');el.innerHTML=`<div class="acp-top"><button class="acp-back" data-actx="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>Notifications</b><span></span></div><div class="acp-body"><div class="ac-list"></div></div>`;document.body.appendChild(el)}
   el.dataset.seen=String(actSeen());el.hidden=false;document.body.classList.add('in-act');actRender();requestAnimationFrame(()=>el.classList.add('on'));lsSet('am-act-seen',String(Date.now()));setTimeout(actDot,50)}
+document.addEventListener('pointerdown',e=>{try{const el=$('amAct');if(!el||el.hidden||innerWidth<1024)return;if(!el.contains(e.target))actClose()}catch(x){}},true);
 function actClose(){const el=$('amAct');if(!el||el.hidden)return;el.classList.remove('on');document.body.classList.remove('in-act');setTimeout(()=>{el.hidden=true},260)}
 function amBanner(w,title,text,go){let b=$('amBan');if(!b){b=document.createElement('button');b.id='amBan';b.type='button';document.body.appendChild(b)}
   b.innerHTML=`<span class="bn-av">${av(w,'s').replace('<button','<span').replace('</button>','</span>')}</span><span class="bn-tx"><b>${esc(title)}</b><span>${esc(text)}</span></span>`;
@@ -3030,7 +3031,9 @@ function scoreTextAny(text,terms){let t=0,hit=0;for(const q of terms){if(q.lengt
 function scoreText0(text,terms,raw){const t=raw?text:normC(text);if(!t)return 0;const words=t.split(' '),squash=t.replace(/ /g,'');let sc=0;
   for(const q of terms){if(t===q)sc+=8;else if(t.startsWith(q))sc+=5;else if(words.some(w=>w.startsWith(q)))sc+=3.5;else if(t.includes(q)||squash.includes(q))sc+=1.2;
     else if(q.length>=3&&words.some(w=>{const k=q.length>=6?2:1;return lev(q,w.slice(0,q.length))<=k||lev(q,w.slice(0,q.length+1))<=k||lev(q,w)<=k||swap1(q,w.slice(0,q.length))}))sc+=.9;else return 0}return sc}
-function searchAll(raw){const terms=norm(raw).split(' ').filter(Boolean);if(!terms.length)return{songs:[],artists:[],pls:[],top:null};
+const SAC={q:'',k:'',r:null,t:0};
+function searchAll(q){const k=music.length+'|'+albums.length+'|'+Object.keys(profs).length,now=Date.now();if(SAC.r&&SAC.q===q&&SAC.k===k&&now-SAC.t<1500)return SAC.r;const r=searchAll0(q);SAC.q=q;SAC.k=k;SAC.r=r;SAC.t=now;return r}
+function searchAll0(raw){const terms=norm(raw).split(' ').filter(Boolean);if(!terms.length)return{songs:[],artists:[],pls:[],top:null};
   const alT=id=>{try{const al=(albumsRaw||[]).find(a=>a.id===id);return al?al.title||'':''}catch(e){return ''}};
   const fields=m=>[[m.title,1.2],[(m.title||'')+' '+(m.artist||''),1],[m.artist,.9],[[m.feat,m.prod,m.eng].filter(Boolean).join(' '),.8],[[alT(m.album),m.genre].filter(Boolean).join(' '),.6],[(m.title||'')+' '+(m.artist||'')+' '+(CATN[catOf(m)]||'')+' '+(m.genre||''),.5]];
   const rank=fn=>music.filter(m=>relLive(m)&&!blocked.has(m.by)).map(m=>({m,sc:Math.max(...fields(m).map(([f,w])=>f?fn(f,terms)*w:0))})).filter(x=>x.sc>0).map(x=>({...x,pop:songScore(x.m)+Math.log10(1+(plCount[x.m.id]||0))})).sort((a,b)=>(b.sc+b.pop*.12)-(a.sc+a.pop*.12)).map(x=>x.m);
@@ -3282,7 +3285,7 @@ let taste;try{taste=JSON.parse(lsGet('aciel-taste')||'{}')}catch(e){taste={}}
 taste={a:{},c:{},u:{},s:{},seen:{},...taste};
 const songAk=s=>(s&&s.artist||'').trim().toLowerCase();
 function tSave(){try{lsSet('aciel-taste',JSON.stringify(taste))}catch(e){}}
-function tSong(s,w){if(!s)return;const k=songAk(s);if(k)taste.a[k]=(taste.a[k]||0)+w;const c=catOf(s);taste.c[c]=(taste.c[c]||0)+w;if(s.by)taste.u[s.by]=(taste.u[s.by]||0)+w*.5;taste.s[s.id]=(taste.s[s.id]||0)+w;tSave()}
+function tSong(s,w){if(!s)return;try{SSC.m.clear()}catch(e){}const k=songAk(s);if(k)taste.a[k]=(taste.a[k]||0)+w;const c=catOf(s);taste.c[c]=(taste.c[c]||0)+w;if(s.by)taste.u[s.by]=(taste.u[s.by]||0)+w*.5;taste.s[s.id]=(taste.s[s.id]||0)+w;tSave()}
 function tUser(uid,w){if(!uid)return;taste.u[uid]=(taste.u[uid]||0)+w;tSave()}
 const hasTaste=()=>Object.values(taste.a).some(v=>v>0)||Object.values(taste.u).some(v=>v>0);
 /* ===== RECOMMENDATIONS =====
@@ -3305,7 +3308,10 @@ function recBuild(){const key=(playsRaw||[]).length+'|'+(sLikes||[]).length+'|'+
   const mine=new Map();for(const id in taste.s)if(taste.s[id]>0)mine.set(id,taste.s[id]);(sLikes||[]).forEach(l=>{if(l.by===me)mine.set(l.song,(mine.get(l.song)||0)+3)});myPls.forEach(pl=>(pl.songs||[]).forEach(id=>mine.set(id,(mine.get(id)||0)+1.5)));REC.mine=mine;return REC}
 function trendOf(s){const R=recBuild();return (R.tr.get(s.id)||0)/R.max}
 function cfOf(s){const R=recBuild();if(!R.mine.size)return 0;let t=0;R.mine.forEach((w,i)=>{if(i===s.id)return;const r=R.co.get(i);if(!r)return;const c=r.get(s.id);if(c)t+=Math.min(w,8)*c/Math.sqrt((R.n.get(i)||1)*(R.n.get(s.id)||1))});return t}
-function songScore(s){const ak=songAk(s),aT=taste.a[ak]||0,fol=isFollowing(s.artist||artistOf(s))?1:0,mineS=taste.s[s.id]||0;
+/* scores are reused for a moment: search and Home rank hundreds of songs per keystroke or render */
+const SSC={k:'',t:0,m:new Map()};
+function songScore(s){const now=Date.now(),k=REC.k;if(SSC.k!==k||now-SSC.t>2500){SSC.k=k;SSC.t=now;SSC.m.clear()}const c=SSC.m.get(s.id);if(c!==undefined)return c;const v=songScore0(s);SSC.m.set(s.id,v);return v}
+function songScore0(s){const ak=songAk(s),aT=taste.a[ak]||0,fol=isFollowing(s.artist||artistOf(s))?1:0,mineS=taste.s[s.id]||0;
   return fol*5+Math.tanh(aT/6)*6+Math.tanh((taste.c[catOf(s)]||0)/20)*1.2+(taste.u[s.by]||0)*.6+Math.min(cfOf(s),6)*1.1+trendOf(s)*4
     -(mineS>6?Math.min(3,(mineS-6)*.25):0)-(mineS<0?Math.min(4,-mineS*1.5):0)}
 /* songs like this one: listened to by the same people, same artist circle, then personal fit */
@@ -4957,6 +4963,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=a993ab04">
+<link rel="stylesheet" href="/am-type.css?v=32020708">
 </body>
 </html>

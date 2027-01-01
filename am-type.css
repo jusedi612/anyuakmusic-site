@@ -1242,3 +1242,15 @@ html body #dmForm .dm-pic svg path{stroke-width:1.8}
 html body #dmForm .dm-pic:active{transform:scale(.92)}
 html body #dmForm .dm-box{min-height:40px!important}
 html body #dmMic{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;display:grid;place-items:center}
+/* dark mode: Studio card is a dark card like the rest */
+html.noir body .studio1{background:#1b1a18!important;color:#f2eee8!important;border:1px solid rgba(255,255,255,.05);box-shadow:none!important}
+html.noir body .s1-ic{background:rgba(255,255,255,.08)!important;color:#f2eee8!important}
+html.noir body .s1-t b{color:#f2eee8!important}
+html.noir body .s1-t span{color:#9a948c!important}
+html.noir body .s1-btn{background:rgba(255,255,255,.09)!important;color:#f2eee8!important}
+html.noir body .s1-btn.pri{background:#f2eee8!important;color:#121110!important}
+@media (min-width:1024px){
+  body.in-act #nav,body.in-act #player{visibility:visible!important}
+  .am-actp{box-shadow:0 0 0 100vmax rgba(0,0,0,.28),-20px 0 60px rgba(0,0,0,.18)!important;border-radius:18px 0 0 18px}
+  .am-actp .acp-top{border-radius:18px 0 0 0}
+}
