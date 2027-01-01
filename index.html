@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798797569">
+<meta name="am-build" content="1798797811">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=fc6ed339">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=b7c5cc20">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2671,8 +2671,15 @@ const AM_T0=Date.now();let amNotM=0,amNotF=0;
 function folsOfMe(){if(!me)return[];const n=nm(me),seen=new Map();follows.forEach(f=>{if(f.by&&f.by!==me&&!blocked.has(f.by)&&sameArt(f,n)){const c=seen.get(f.by);if(!c||(f.at||0)>(c.at||0))seen.set(f.by,f)}});return [...seen.values()]}
 function actItems(){if(!me)return[];const priv=!!(profs[me]&&profs[me].priv),it=[];
   folsOfMe().forEach(f=>{const w=f.by;if(priv&&!folOk(me,w)&&!iFollowP(w)){if(!folNo(me,w))it.push({k:'fr',who:w,at:f.at||0})}else it.push({k:'f',who:w,at:f.at||0})});
+  amRelItems().forEach(x=>it.push(x));
   convos().forEach(([o,d])=>{if(d.by===o)it.push({k:isReq(o)?'mr':'m',who:o,at:d.at,text:d.text,img:d.img,vid:d.vid,aud:d.aud,voice:d.voice,song:d.song,unread:unreadWith(o)})});
   return it.filter(x=>profs[x.who]||x.k!=='f').sort((a,b)=>b.at-a.at).slice(0,80)}
+/* new music from artists you follow: singles and releases that came out after you followed them, for 30 days */
+function amRelItems(){if(!me)return[];try{const mine=follows.filter(f=>f.by===me);if(!mine.length)return[];const now=Date.now(),out=[],seen=new Set();
+  const fAt=a=>{const k=akey(a);let t=Infinity;for(const f of mine){const n=String(f.key||'').slice(2);if(akey(amCanonArtist(n))===k||akey(n)===k)t=Math.min(t,f.at||0)}return t};
+  (albums||[]).forEach(al=>{if(!relLive(al)||al.by===me)return;const a=amCanonArtist(al.artist||nm(al.by)||''),t=al.releaseAt&&al.releaseAt<=now?al.releaseAt:(al.at||0),ft=fAt(a);if(ft===Infinity||t<ft||now-t>30*864e5)return;(al.songs||[]).forEach(i=>seen.add(i));out.push({k:'rel',al,artist:a,who:al.by,at:t})});
+  music.forEach(m=>{if(seen.has(m.id)||m.by===me||!relLive(m)||m.demo)return;const a=artistOf(m),t=m.releaseAt&&m.releaseAt<=now?m.releaseAt:(m.at||0),ft=fAt(a);if(ft===Infinity||t<ft||now-t>30*864e5)return;out.push({k:'rel',song:m,artist:a,who:m.by,at:t})});
+  return out}catch(e){return[]}}
 const actSeen=()=>+(lsGet('am-act-seen')||0);
 function actDot(){try{const b=$('actBtn');if(!b)return;b.hidden=!me;const n=actItems().filter(x=>x.at>actSeen()).length;const d=$('actDot');if(d)d.hidden=!n}catch(e){}}
 function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const items=actItems(),seen=+(el.dataset.seen||0);
@@ -2681,6 +2688,8 @@ function actRender(){const el=$('amAct');if(!el||el.hidden)return actDot();const
   const who=w=>`<button class="ac-av" data-person="${esc(w)}" data-actx="1">${av(w,'s').replace('<button','<span').replace('</button>','</span>')}</button>`;
   const row=x=>{const n=`<b>${esc(nm(x.who))}</b>${pbadge(x.who)}`,nw=x.at>seen?' new':'';
     if(x.k==='fr')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} requested to follow you. ${when(x.at)}</div><div class="ac-b"><button class="ac-ok" data-actok="${esc(x.who)}">Confirm</button><button class="ac-no" data-actno="${esc(x.who)}">Delete</button></div></div>`;
+    if(x.k==='rel'){const isA=!!x.al,id=isA?x.al.id:x.song.id,cov=isA?alCover(x.al):cover(x.song),kind=isA?((x.al.type||'Album')==='EP'?'EP':(x.al.type||'Album').toLowerCase()):'single',title=isA?x.al.title:x.song.title,ref=(isA?'al':'s')+':'+id;
+      return `<div class="ac-row ac-rel${nw}"><button class="ac-cov" data-actrel="${esc(ref)}" aria-label="Open ${esc(title)}">${cov}</button><button class="ac-tx ac-reltx" data-actrel="${esc(ref)}"><b>${esc(x.artist)}</b> released ${/^([aeiou]|EP)/i.test(kind)?'an':'a'} ${esc(kind)}: <span class="ac-rt">${esc(title)}</span> ${when(x.at)}</button><div class="ac-b"><button class="ac-play" data-actplay="${esc(ref)}" aria-label="Play ${esc(title)}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div></div>`}
     if(x.k==='f')return `<div class="ac-row${nw}">${who(x.who)}<div class="ac-tx">${n} started following you. ${when(x.at)}</div><div class="ac-b">${folBtn(x.who)}</div></div>`;
     return `<button class="ac-row ac-m${nw}" data-dmto="${esc(x.who)}" data-actx="1">${who(x.who).replace('<button','<span').replace('</button>','</span>')}<span class="ac-tx">${n} ${x.k==='mr'?'sent you a message request':'sent you a message'}${(x.text||dmLbl(x))?': <span class="ac-q">'+esc(String(x.text||dmLbl(x)).slice(0,80))+'</span>':'.'} ${when(x.at)}</span>${x.unread?'<i class="cv-dot"></i>':''}</button>`};
   const now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);const grp=[['Today',x=>x.at>=d0.getTime()],['This week',x=>x.at>=now-7*864e5&&x.at<d0.getTime()],['Earlier',x=>x.at<now-7*864e5]];
@@ -2694,15 +2703,18 @@ function amBanner(w,title,text,go){let b=$('amBan');if(!b){b=document.createElem
   b.onclick=()=>{b.classList.remove('on');try{go()}catch(e){}};b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(amBanner.t);amBanner.t=setTimeout(()=>b.classList.remove('on'),4500);
   try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
   try{if(document.hidden&&window.Notification&&Notification.permission==='granted')new Notification(title,{body:text,icon:'/icon-192.png',tag:'am-'+w})}catch(e){}}
-function amWatch(){if(!me)return;try{if(profs[me]&&window.AMAuth&&AMAuth.remember){const p=profs[me],k=(p.name||'')+'|'+(p.photo||'');if(amWatch.rk!==k){amWatch.rk=k;AMAuth.remember({name:p.name||nm(me),photo:p.photo?BLOB(p.photo):''})}}}catch(e){}try{
+var amNotR=0;function amWatch(){if(!me)return;try{if(profs[me]&&window.AMAuth&&AMAuth.remember){const p=profs[me],k=(p.name||'')+'|'+(p.photo||'');if(amWatch.rk!==k){amWatch.rk=k;AMAuth.remember({name:p.name||nm(me),photo:p.photo?BLOB(p.photo):''})}}}catch(e){}try{
   const inc=dms.filter(d=>d.to===me&&d.by&&!blocked.has(d.by)&&!d.pending);let top=null;inc.forEach(d=>{if(!top||d.at>top.at)top=d});
   const base=Math.max(AM_T0,amNotM);if(top&&top.at>base){amNotM=top.at;const o=top.by;if(!(view()==='chat'&&openDm===o&&!document.hidden))amBanner(o,nm(o),(isReq(o)?'Message request · ':'')+(top.text||dmLbl(top)),()=>openConv(o))}
   let tf=null;folsOfMe().forEach(f=>{if(!tf||(f.at||0)>(tf.at||0))tf=f});const fb=Math.max(AM_T0,amNotF);
   if(tf&&(tf.at||0)>fb){amNotF=tf.at;const w=tf.by,priv=!!(profs[me]&&profs[me].priv)&&!folOk(me,w)&&!iFollowP(w);amBanner(w,nm(w),priv?'requested to follow you':'started following you',()=>actOpen())}
-  actDot();actRender()}catch(e){}}
+  {const rs=amRelItems();let tr=null;rs.forEach(x=>{if(!tr||x.at>tr.at)tr=x});const rb=Math.max(AM_T0,amNotR);if(tr&&tr.at>rb){amNotR=tr.at;const isA=!!tr.al,id=isA?tr.al.id:tr.song.id;amBanner(tr.who,tr.artist,'New '+(isA?((tr.al.type||'album')==='EP'?'EP':(tr.al.type||'album').toLowerCase()):'single')+': '+(isA?tr.al.title:tr.song.title),()=>{location.hash='#'+(isA?'al':'s')+'/'+encodeURIComponent(id)})}}
+   actDot();actRender()}catch(e){}}
 setInterval(amWatch,4000);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-actopen],[data-actx],[data-actok],[data-actno],[data-dmreq],[data-dmrq]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-actplay],[data-actrel],[data-actopen],[data-actx],[data-actok],[data-actno],[data-dmreq],[data-dmrq]');if(!b)return;const d=b.dataset;
   if(d.actopen){e.preventDefault();actOpen();return}
+  if(d.actrel){e.preventDefault();const v=d.actrel,i=v.indexOf(':');actClose();location.hash='#'+v.slice(0,i)+'/'+encodeURIComponent(v.slice(i+1));return}
+  if(d.actplay){e.preventDefault();e.stopPropagation();const v=d.actplay,i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);try{if(k==='s'){const m=music.find(x=>x.id===id);if(m)startList([m,...music.filter(x=>x.id!==m.id&&artistOf(x)===artistOf(m)).slice(0,20)],m)}else{const al=albums.find(a=>a.id===id);const l=al?(al.songs||[]).map(j=>music.find(m=>m.id===j)).filter(Boolean):[];if(l.length)startList(l,l[0])}}catch(x){}return}
   if(d.actok){e.preventDefault();e.stopPropagation();folDecide(d.actok,true);return}
   if(d.actno){e.preventDefault();e.stopPropagation();folDecide(d.actno,false);return}
   if(d.actx){actClose();return}
@@ -4942,6 +4954,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=fc6ed339">
+<link rel="stylesheet" href="/am-type.css?v=b7c5cc20">
 </body>
 </html>
