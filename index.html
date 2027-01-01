@@ -3,17 +3,16 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798788974">
+<meta name="am-build" content="1798790619">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=bd98996b">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=2d4795b7">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anyuak Music · Listen to Anyuak (Anywaa) songs, gospel and podcasts</title><meta name="theme-color" content="#f6f6f6">
 <meta name="description" content="Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy and podcasts from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://anyuakmusic.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Anyuak Music">
 <meta property="og:title" content="Anyuak Music"><meta property="og:description" content="Anyuak Music is the home of Anyuak (Anywaa) music. Stream new songs, gospel, comedy and podcasts from Anyuak artists in Gambella, Kenya, the USA, Canada, Australia and everywhere Anyuak live. Free to listen.">
@@ -29,7 +28,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script src="/am-firebase.js?v=bb0091cc"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: clean, professional, warm — a private social network for one people.
    IDEA: a real phone app: feed first, friends and private talk, radio on the side.
@@ -4690,11 +4689,13 @@ audio.addEventListener('error',()=>{if(amAdPlaying){amAdEnd();return}if(mode!=='
 audio.addEventListener('error',()=>{if(amAdPlaying){amAdEnd();return}if(mode!=='lib'||!cur)return;if(cur.src||!cur.asset||unwTried[cur.id]||UNW[cur.id]){const s=cur;if(amWD.errFor===s.id)return;amWD.errFor=s.id;msg('“'+(s.title||'This song')+'” can’t play right now. Playing the next song.');setTimeout(()=>{if(cur&&cur.id===s.id)$('pNext').click()},1200)}});
 /* watchdog: a song that never starts, or freezes, gets one retry and is then skipped, so the player never sits there 'playing' silence */
 var amWD={id:'',t0:0,lastCT:-1,lastMove:0,retried:false,started:false,errFor:''};
+/* a dropped connection mid-song: pick up at the same second, once, straight away */
+audio.addEventListener('error',()=>{try{if(mode!=='lib'||!cur||amWD.id!==cur.id||amWD.errFor===cur.id||audio.src===SILENT)return;const t=audio.currentTime||0;if(t<1)return;amWD.errFor=cur.id;const src=audio.src;setTimeout(()=>{try{if(!cur||amWD.id!==cur.id)return;audio.src=src;audio.load();audio.currentTime=t;audio.play().catch(()=>{})}catch(e){}},600)}catch(e){}});
 function amWatchStart(){amWD={id:cur&&cur.id,t0:Date.now(),lastCT:-1,lastMove:Date.now(),retried:false,started:false,errFor:''}}
 audio.addEventListener('playing',()=>{amWD.started=true;amWD.lastMove=Date.now()});
 audio.addEventListener('timeupdate',()=>{if(audio.currentTime!==amWD.lastCT){amWD.lastCT=audio.currentTime;amWD.lastMove=Date.now();if(audio.currentTime>0.3)amWD.started=true}});
-setInterval(()=>{try{if(mode!=='lib'||!cur||audio.paused||amWD.id!==cur.id)return;if(navigator.onLine===false){amWD.lastMove=Date.now();return}
-  const now=Date.now(),late=!amWD.started&&now-amWD.t0>15000,frozen=amWD.started&&now-amWD.lastMove>15000;if(!late&&!frozen)return;
+setInterval(()=>{try{if(mode!=='lib'||!cur||audio.paused||amWD.id!==cur.id||audio.seeking)return;if(navigator.onLine===false){amWD.lastMove=Date.now();return}
+  const now=Date.now(),late=!amWD.started&&now-amWD.t0>12000,frozen=amWD.started&&now-amWD.lastMove>(amWD.retried?9000:6500);if(!late&&!frozen)return;
   if(!amWD.retried){amWD.retried=true;amWD.t0=now;amWD.lastMove=now;const t=audio.currentTime||0;try{audio.load();if(t>1)audio.currentTime=t;audio.play().catch(()=>{})}catch(e){}return}
   const s=cur;amWD.id='';msg('“'+(s.title||'This song')+'” isn’t loading. Playing the next song.');$('pNext').click()}catch(e){}},2500);
 /* ===== lock screen, Control Center & CarPlay: song info and cover ===== */
@@ -4727,6 +4728,7 @@ audio.addEventListener('play',()=>{amIntr=0});
 function amResume(force){if(!amIntr||!audio.paused||mode!=='lib'||!cur)return;if(Date.now()-amIntr>15*6e4){amIntr=0;return}audio.play().then(()=>{amIntr=0}).catch(()=>{})}
 window.amInterruptEnded=function(){amResume(1)};setInterval(()=>{if(amIntr&&Date.now()-amIntr>2500)amResume()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(amResume,350)});window.addEventListener('focus',()=>setTimeout(amResume,350));window.addEventListener('pageshow',()=>setTimeout(amResume,350));
+try{if('serviceWorker' in navigator&&/(^|\.)anyuakmusic\.com$/.test(location.hostname))window.addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),3000))}catch(e){}
 var msLast=0;function msPos(){try{if(navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(audio.duration)&&audio.duration>0)navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate||1,position:Math.min(audio.currentTime,audio.duration)})}catch(e){}}
 audio.addEventListener('play',()=>{try{msUpdate()}catch(e){}});
 audio.addEventListener('pause',()=>{try{navigator.mediaSession&&(navigator.mediaSession.playbackState='paused')}catch(e){}});
@@ -4903,6 +4905,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=bd98996b">
+<link rel="stylesheet" href="/am-type.css?v=2d4795b7">
 </body>
 </html>

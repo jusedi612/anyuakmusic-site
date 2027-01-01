@@ -1177,3 +1177,15 @@ html body .hacts .fbtn.ghostb{background:transparent!important;color:inherit!imp
 html.noir body .hacts .fbtn.ghostb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;color:#f2eee8!important}
 html body .hacts .fbtn.on{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)!important;color:inherit!important}
 html.noir body .hacts .fbtn.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;color:#f2eee8!important}
+/* record: slides with `translate`, spins with `rotate`, so pausing, buffering or changing song never snaps it back */
+@media (max-width:1023px){
+  html body .np-vinyl,html body.isplaying .np-vinyl{transform:none!important;translate:26% 0;transition:translate .7s cubic-bezier(.2,.8,.2,1)!important;animation:amRot 4s linear infinite!important;animation-play-state:paused!important}
+  html body.isplaying .np-vinyl{translate:50% 0}
+}
+@media (min-width:1024px){
+  html body .np-vinyl,html body.isplaying .np-vinyl{transform:none!important;translate:0 0;transition:translate .7s cubic-bezier(.2,.8,.2,1)!important;animation:amRot 4s linear infinite!important;animation-play-state:paused!important}
+  html body.isplaying .np-vinyl{translate:38% 0}
+}
+html body.isplaying:not(.isloading) .np-vinyl{animation-play-state:running!important}
+@keyframes amRot{from{rotate:0deg}to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){html body .np-vinyl{animation:none!important}}
