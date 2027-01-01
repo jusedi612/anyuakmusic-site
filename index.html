@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798795879">
+<meta name="am-build" content="1798796126">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=2d4795b7">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=ee85fa72">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3069,9 +3069,9 @@ function renderMusic(){const q=($('libQ').value||'').trim().toLowerCase(),match=
       if(!R.songs.length&&!R.artists.length&&!R.pls.length&&!PP.length){$('muList').innerHTML=`<div class="empty">No results for “${esc(raw)}”. Check the spelling or try another word.</div>`;return}
       const top=raw.trim().startsWith('@')?null:R.top;let html='';
       if(top){html+=`<div class="sec-h"><h3>Top result</h3></div><button class="topres" ${top.kind==='song'?`data-psong="${esc(top.item.id)}" data-rs="${esc(raw)}"`:top.kind==='artist'?`data-artistpage="${esc(artistOf(top.item))}" data-rs="${esc(raw)}"`:`data-pl="${top.item.k}" data-from="search" data-rs="${esc(raw)}"`}>
-        <span class="tc${top.kind==='artist'?' round':''}">${top.kind==='playlist'?top.item.cov:cover(top.kind==='artist'?{...top.item,title:artistOf(top.item)}:top.item)}</span>
+        <span class="tc${top.kind==='artist'?' round':''}">${top.kind==='playlist'?top.item.cov:top.kind==='artist'?(()=>{const a=artistOf(top.item),r=artReg&&artReg[akey(a)],ph=r&&r.by&&profs[r.by]&&profs[r.by].photo;return ph?`<span class="cover"><img src="${BLOB(ph)}" alt="" loading="lazy"></span>`:cover({...top.item,title:a})})():cover(top.item)}</span>
         <b>${esc(top.kind==='artist'?artistOf(top.item):top.kind==='playlist'?top.item.name:top.item.title)}</b>
-        <span class="small"><span class="kind">${top.kind==='song'?'Song':top.kind==='artist'?'Artist':'Playlist'}</span>${top.kind==='song'?' · '+esc(artistOf(top.item)):''}</span>
+        <span class="small"><span class="kind">${top.kind==='song'?'Song':top.kind==='artist'?'Artist':'Playlist'}</span>${top.kind==='song'?' · '+esc(artistOf(top.item)):top.kind==='artist'?(()=>{const a=artistOf(top.item),n=music.filter(m=>artistOf(m)===a).length;return ' · '+n+(n===1?' song':' songs')})():''}</span>
         <span class="tplay">${PLAYSVG}</span></button>`}
       if(R.songs.length)html+=`<div class="sec-h" style="margin-top:22px"><h3>Songs</h3></div>`+R.songs.slice(0,8).map((s,i)=>rowHTML(s,i,true)).join('');
       if(R.artists.length)html+=`<div class="sec-h" style="margin-top:22px"><h3>Artists</h3></div><div class="hscroll">`+R.artists.map(m=>`<button class="hcard round" data-artistpage="${esc(artistOf(m))}" data-rs="${esc(raw)}"><span class="pc">${cover({...m,title:artistOf(m)})}</span><b>${esc(artistOf(m))}${vbadge(artistOf(m))}</b><span class="small">Artist</span></button>`).join('')+`</div>`;
@@ -4942,6 +4942,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=2d4795b7">
+<link rel="stylesheet" href="/am-type.css?v=ee85fa72">
 </body>
 </html>
