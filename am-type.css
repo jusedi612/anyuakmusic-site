@@ -1235,3 +1235,10 @@ html body .bar-r .act-bell svg{width:25px!important;height:25px!important}
 .ac-rel .ac-play:active{transform:scale(.92)}
 .ac-rel .ac-b .ac-play{padding:0!important;min-width:38px!important;min-height:38px!important}
 .ac-rel .ac-b .ac-play svg{width:16px!important;height:16px!important;margin:0 0 0 2px!important;display:block}
+/* chat composer: the + is a perfect circle with the icon dead centre, the same height as the message box */
+html body #dmForm .dm-pic{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-height:40px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;aspect-ratio:1/1;display:grid!important;place-items:center!important;line-height:0;box-shadow:none!important;transition:transform .12s ease,background .15s}
+html body #dmForm .dm-pic svg{width:20px!important;height:20px!important;margin:0!important;display:block}
+html body #dmForm .dm-pic svg path{stroke-width:1.8}
+html body #dmForm .dm-pic:active{transform:scale(.92)}
+html body #dmForm .dm-box{min-height:40px!important}
+html body #dmMic{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;display:grid;place-items:center}

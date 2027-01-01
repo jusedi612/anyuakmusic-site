@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com; connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://anyuakmusic.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://anyuakmusic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://anyuak-music.firebaseapp.com https://*.google.com https://www.recaptcha.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.facebook.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="am-build" content="1798797811">
+<meta name="am-build" content="1798798174">
 <script id="am-frame-guard">try{if(window.top!==window.self){document.documentElement.style.display="none";window.top.location.replace(window.self.location.href)}}catch(e){document.documentElement.style.display="none"}</script>
 <script>try{var t=localStorage.getItem("am-theme")||"light";if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.remove("noir");if(t==="noir"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("noir")}catch(e){}var d=document.documentElement.classList.contains("noir"),m=document.querySelectorAll("meta[name=theme-color]");</script><style>html.noir,html.noir body{background:#0b0a09}html.noir .tabbar{background:#0d0c0a}</style>
-<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=b7c5cc20">
+<link rel="preload" as="style" href="/am-desktop.css?v=72696944"><link rel="preload" as="style" href="/am-noir.css?v=d04322e2"><link rel="preload" as="style" href="/am-type.css?v=a993ab04">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -4516,6 +4516,9 @@ async function mxBackfill(loud){if(mxBusy){if(loud)msg('Studio check is already 
   if(loud||fail)msg(ok?('Studio check done · '+ok+' song'+(ok===1?'':'s')+' leveled and balanced'+(fail?' · '+fail+' couldn’t be read':'')):'Those songs couldn’t be measured on this device')}
 [6000,25000].forEach(t=>setTimeout(()=>{try{if(db&&me&&mxPending().length)mxBackfill(false)}catch(e){}},t));
 /* ===== tidy titles: drop download-site tags like (480p), (128k), MyAnyuakTV ===== */
+/* no emojis in names and titles: the app's look stays clean (chat messages keep theirs) */
+const noEmo=t=>typeof t!=='string'?t:t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu,'').replace(/\s{2,}/g,' ').trim();
+const noEmoObj=(o,keys)=>{if(!o)return o;let c=null;for(const k of keys){if(typeof o[k]==='string'){const v=noEmo(o[k]);if(v!==o[k]){c=c||{...o};c[k]=v}}}return c||o};
 function cleanTitle(t){let s=String(t||'');const o=s;
   s=s.replace(/\.(mp3|m4a|mp4|wav|aac|webm)$/i,'')
      .replace(/[\(\[]\s*(\d{3,4}p|\d{2,3}\s?k(bps)?|hd|hq|4k|official( music)? (video|audio)|lyrics?( video)?|audio|video|visuali[sz]er)\s*[\)\]]/gi,'')
@@ -4936,12 +4939,12 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
   if(!db){['feed','evList','muList'].forEach(i=>$(i).innerHTML='<div class="empty">Log in to see and join the community.<br><button class="am-sign" onclick="AMSignUp()">Sign up free</button><button class="am-sign am-sign2" onclick="AMSignIn()">Log in</button></div>');return}
   let rT;const later=()=>{clearTimeout(rT);rT=setTimeout(()=>{resolveNames([...events,...posts,...music,...stations,...cmts,...dms,...camps,...gifts].map(x=>x.by));renderAll();if(view()==='chat')markSeen()},60)};
   const sub=(ref,set)=>ref.onSnapshot(s=>{set(s.docs.map(x=>({id:x.id,...x.data()})),s);later()},()=>{});
-  db.collection('profiles').onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());profs=o;
+  db.collection('profiles').onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=noEmoObj(x.data(),['name','bio','town','un']));profs=o;
     if(!s.metadata||!s.metadata.fromCache){const was=profReady;profReady=true;if(!was)route()}later()},()=>{profReady=false});
   sub(db.collection('posts'),v=>{postsRaw=v;posts=v.filter(x=>!blocked.has(x.by))});if(me)sub(db.collection('blocks').where('by','==',me),v=>{blockDocs=v;blocked=new Set(v.map(b=>b.who));posts=postsRaw.filter(x=>!blocked.has(x.by));relApply()});if(canEdit)sub(db.collection('reports'),v=>{reports=v});sub(db.collection('events'),v=>events=v);sub(db.collection('ads'),v=>{amAdsList=v;try{amAdsRefresh()}catch(e){}});/* instant start: the last song list is kept on the phone and shown at once; the live list replaces it a moment later */
-  const muApply=(v,live)=>{window.__muReady=true;if(live&&!muApply.t){muApply.t=1;setTimeout(amTagAdminUploads,1500);setTimeout(()=>{try{amFastFix()}catch(e){}},12000);setTimeout(()=>{try{amAacFix()}catch(e){}},30000);setTimeout(amMxFill,9000);setTimeout(()=>{try{amPrewarm()}catch(e){}},2500)}musicRaw=v.map(m=>m.title?{...m,title:cleanTitle(m.title)}:m);canonC=null;relApply();try{amReadyNow()}catch(e){}};
+  const muApply=(v,live)=>{window.__muReady=true;if(live&&!muApply.t){muApply.t=1;setTimeout(amTagAdminUploads,1500);setTimeout(()=>{try{amFastFix()}catch(e){}},12000);setTimeout(()=>{try{amAacFix()}catch(e){}},30000);setTimeout(amMxFill,9000);setTimeout(()=>{try{amPrewarm()}catch(e){}},2500)}musicRaw=v.map(m=>noEmoObj(m.title?{...m,title:cleanTitle(m.title)}:m,['title','artist','feat','prod','eng','genre']));canonC=null;relApply();try{amReadyNow()}catch(e){}};
   try{if(!window.__muReady){const c=JSON.parse(lsGet('am-mu-cache')||'null');if(c&&c.length)muApply(c,false)}}catch(e){}
-  sub(db.collection('music'),v=>{muApply(v,true);try{const j=JSON.stringify(v);if(j.length<400000)lsSet('am-mu-cache',j)}catch(e){}});sub(db.collection('albums'),v=>{albumsRaw=v;relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+1});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
+  sub(db.collection('music'),v=>{muApply(v,true);try{const j=JSON.stringify(v);if(j.length<400000)lsSet('am-mu-cache',j)}catch(e){}});sub(db.collection('albums'),v=>{albumsRaw=v.map(a=>noEmoObj(a,['title','artist']));relApply()});sub(db.collection('artists'),v=>{const o={};v.forEach(a=>{if(a.key)o[a.key]=a});artReg=o;canonC=null});sub(db.collection('claims'),v=>{artClaims=v});sub(db.collection('verifs'),v=>{verifs=v});sub(db.collection('plays'),v=>{playsRaw=v;plCount={};v.forEach(p=>{plCount[p.song]=(plCount[p.song]||0)+1});try{if(!$('np').hidden)syncNP()}catch(e){}});sub(db.collection('stations'),v=>stations=v);
   sub(db.collection('cmts'),v=>cmts=v);sub(db.collection('follows'),v=>{const gone=['a:demo artist','a:demo beats','a:demo vocals'];follows=v.filter(f=>!gone.includes(f.key));v.forEach(f=>{if(gone.includes(f.key)&&f.by===me&&f.id){try{db.doc('follows/'+f.id).delete()}catch(e){}}})});sub(db.collection('clikes'),v=>clikes=v);sub(db.collection('likes'),v=>likes=v);sub(db.collection('rsvp'),v=>rsvps=v);sub(db.collection('vo'),v=>vos=v);sub(db.collection('donations'),v=>camps=v);sub(db.collection('gifts'),v=>gifts=v);sub(db.collection('slikes'),v=>{sLikes=v;syncNP();renderAddTo()});if(me)sub(db.collection('pls').where('by','==',me),v=>{myPls=v;renderAddTo();syncNP()});sub(db.collection('pls'),v=>allPls=v.filter(x=>!x.private||x.by===me));
   if(me){let fa=[],fb=[];sub(db.collection('friends').where('a','==',me),v=>{fa=v;friends=[...fa,...fb]});sub(db.collection('friends').where('b','==',me),v=>{fb=v;friends=[...fa,...fb]});
     let a=[],b=[];sub(db.collection('msgs').where('to','==',me),v=>{a=v.filter(x=>!blocked.has(x.by));dms=[...a,...b];setTimeout(amWatch,0)});sub(db.collection('msgs').where('by','==',me),v=>{b=v.filter(x=>x.pair!=='all');dms=[...a,...b]});
@@ -4954,6 +4957,6 @@ const timer=setTimeout(()=>{if(!db)['feed','evList','muList'].forEach(i=>$(i).in
 </script>
 <link rel="stylesheet" href="/am-desktop.css?v=72696944">
 <link rel="stylesheet" href="/am-noir.css?v=d04322e2">
-<link rel="stylesheet" href="/am-type.css?v=b7c5cc20">
+<link rel="stylesheet" href="/am-type.css?v=a993ab04">
 </body>
 </html>
